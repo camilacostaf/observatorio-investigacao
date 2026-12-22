@@ -13,7 +13,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar
+from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar, pagina_inesperada
 
 BOLSA = re.compile(r"\bbolsas?\b(?! de interessados)|fellowship|research grant", re.I)
 CONTRATO = re.compile(r"contrata|investigador|assistente de investigação|bolsa de interessados|researcher|recrutamento", re.I)
@@ -54,11 +54,12 @@ def descobrir_vinculo(titulo):
 # Cada função devolve um dicionário por anúncio aberto, só com o que a página informa.
 
 def ler_algoritmi(baixar, hoje):
-    pagina = ler_html(baixar("https://algoritmi.uminho.pt/open-positions/"))
+    html = baixar("https://algoritmi.uminho.pt/open-positions/")
+    pagina = ler_html(html)
     nomes = [limpar(aba.text) for aba in pagina.select(".elementor-tab-desktop-title")]
     abas = pagina.select(".elementor-tabs-content-wrapper > .elementor-tab-content")
     if nomes[:2] != ["Open", "Closed"] or len(abas) < 2:
-        raise ValueError("Algoritmi: as listas Open e Closed mudaram. Verificar o site.")
+        raise pagina_inesperada("Algoritmi", html)
     for cartao in abas[0].select(".news-card"):
         titulo = limpar(cartao.select_one(".news-title").text)
         abertura, prazo = ler_datas(cartao.select_one(".news-date").text)
@@ -77,9 +78,10 @@ def ler_algoritmi(baixar, hoje):
 
 def ler_lab2pt(baixar, hoje):
     endereco = "https://lab2pt.net/opportunities"
-    anuncios = ler_html(baixar(endereco)).select("a[href^='/opportunities/']")
+    html = baixar(endereco)
+    anuncios = ler_html(html).select("a[href^='/opportunities/']")
     if not anuncios:
-        raise ValueError("Lab2PT: nenhum anúncio na página. Verificar o site.")
+        raise pagina_inesperada("Lab2PT", html)
     for anuncio in anuncios:
         for imagem in anuncio.select("noscript"):
             imagem.decompose()
@@ -97,10 +99,11 @@ def ler_lab2pt(baixar, hoje):
 
 
 def ler_cbma(baixar, hoje):
-    pagina = ler_html(baixar("https://cbma.uminho.pt/opportunities/"))
+    html = baixar("https://cbma.uminho.pt/opportunities/")
+    pagina = ler_html(html)
     anuncios = [a for a in pagina.select(".post-table-column-2") if a.select_one(".t-entry-title a")]
     if not anuncios:
-        raise ValueError("CBMA: nenhum anúncio na página. Verificar o site.")
+        raise pagina_inesperada("CBMA", html)
     for anuncio in anuncios:
         link = anuncio.select_one(".t-entry-title a")
         achado = re.search(r"until (\d{1,2})/([a-z]{3})\w*/(\d{4})", limpar(anuncio.text), re.I)
@@ -119,9 +122,10 @@ def ler_cbma(baixar, hoje):
 
 def ler_cipsi(baixar, hoje):
     endereco = "https://cipsi.uminho.pt/oportunidades"
-    blocos = [b for b in ler_html(baixar(endereco)).select(".views-row") if b.select_one("a[href]")]
+    html = baixar(endereco)
+    blocos = [b for b in ler_html(html).select(".views-row") if b.select_one("a[href]")]
     if not blocos:
-        raise ValueError("CIPsi: nenhum anúncio na página. Verificar o site.")
+        raise pagina_inesperada("CIPsi", html)
     for bloco in blocos:
         caminho = bloco.select_one("a[href]")["href"]
         situacao = limpar(next(bloco.stripped_strings))

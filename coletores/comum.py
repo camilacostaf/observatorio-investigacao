@@ -1,6 +1,7 @@
 """O que é igual para todos os coletores: formato, regras e arquivos brutos."""
 
 import csv
+import re
 import ssl
 from datetime import date
 from pathlib import Path
@@ -45,6 +46,14 @@ def criar_cliente():
 def limpar(texto):
     """Troca quebras de linha e espaços repetidos por um espaço só."""
     return " ".join((texto or "").split())
+
+
+def pagina_inesperada(fonte, html):
+    """Erro que diz o que o site respondeu, para se poder investigar pelo registro."""
+    titulo = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    titulo = limpar(titulo.group(1))[:80] if titulo else "sem título"
+    return ValueError(f"{fonte}: a página não tem o que esperávamos. Verificar o site. "
+                      f"(título: {titulo!r}, {len(html)} caracteres)")
 
 
 def ler_data(texto):
