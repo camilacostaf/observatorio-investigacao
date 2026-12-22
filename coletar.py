@@ -15,9 +15,9 @@ from pathlib import Path
 
 import banco
 from coletores import (
-    cecs, diario_republica, fct, ihc, iscte, minho, nova_fct, tecnico, ubi,
-    ulisboa, utad)
-from coletores.apply import COIMBRA, PORTO
+    cecs, diario_republica, fct, ihc, iscte, minho, nova_fct, tecnico, uac, ubi,
+    uevora, ulisboa, utad)
+from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
 
@@ -44,6 +44,9 @@ COLETORES = {
     "nova-fct": nova_fct,
     "utad": utad,
     "ubi": ubi,
+    "uevora": uevora,
+    "uac": uac,
+    "aberta": ABERTA,
 }
 
 

@@ -65,7 +65,7 @@ CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
 # (Ref. Edital n.º 1220/2026) ou (Ref. Aviso n.º 25721/2025/2)
 ATO_DO_DIARIO = re.compile(r"\(Ref\. (Edital|Aviso)[^\d)]*(\d+)/(\d{4})(?:/2)?\)$", re.I)
 USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa", "Universidade da Beira Interior",
-                         "NOVA FCT"}
+                         "NOVA FCT", "Universidade dos Açores"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"

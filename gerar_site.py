@@ -119,6 +119,22 @@ FONTES = {
         "link": "https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento",
         "cobre": "Docentes e investigadores com candidaturas abertas. As bolsas ficam de fora.",
     },
+    "Universidade de Évora, bolsas": {
+        "nome": "Universidade de Évora",
+        "link": "https://www.uevora.pt/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id",
+        "cobre": "Bolsas de investigação com candidaturas abertas. Docentes e investigadores "
+                 "ficam de fora.",
+    },
+    "Universidade dos Açores": {
+        "nome": "Universidade dos Açores",
+        "link": "https://uac.pt/pt-pt/recrutamento",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
+    "Universidade Aberta (Apply)": {
+        "nome": "Universidade Aberta",
+        "link": "https://apply.uab.pt/search?filters=public_status%3A%3D%3D%3Aopen",
+        "cobre": "Todos os procedimentos com candidaturas abertas, com área e prazo.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.
@@ -151,7 +167,7 @@ def separar_titulo(titulo):
     final = re.fullmatch(r"(.+) \(Ref\. (.+)\)", titulo)  # como escrevemos no Iscte
     if final:
         return final.group(2), "", final.group(1)
-    partes = re.match(r"([A-Z][A-Z0-9-]*\d) - ([^:]+?)(?:: (.+))?$", titulo)
+    partes = re.match(r"([A-Z][A-Za-z0-9-]*\d) - ([^:]+?)(?:: (.+))?$", titulo)
     if not partes:
         return "", "", titulo
     referencia, categoria, assunto = partes.groups()

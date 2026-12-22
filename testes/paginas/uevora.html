@@ -1,0 +1,47 @@
+<form action="/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id" class="search-form search-form-canal_agenda" id="search-form" method="post" name="search-form">
+<div class="search-filters-wrapper p-3 p-md-4">
+<!-- barra de pesquisa principal -->
+<div class="row mb-3">
+<div class="col-12">
+<div class="input-group input-group-lg">
+<input aria-label="Pesquisar" class="search-term form-control search-filter filter-param" name="q" placeholder="Título, palavras-chave" type="search" value=""/>
+</div>
+</div>
+</div>
+<!-- filtros do subtipo, etc -->
+<div class="row mb-3">
+<!-- filtro tipo de Evento -->
+<div class="col-12 col-md-6 col-lg-3 mb-2 mb-lg-0">
+<select aria-label="Tipo de evento" class="custom-select search-filter filter-param" id="filter-subtipo" name="subtipo">
+<option value="">Todos os tipos</option>
+</select>
+</div>
+<!-- filtro período Rápido -->
+<!-- Filtro: Intervalo de Datas (De / Até) -->
+<div class="col-12 col-lg-9">
+<div class="input-group">
+<div class="input-group-prepend">
+<label class="input-group-text bg-white text-muted" for="filter-data-inicial" id="basic-addon-de">De</label>
+</div>
+<input aria-describedby="basic-addon-de" class="input-datepicker data data-de form-control filter-param" id="filter-data-inicial" name="data_inicial" type="date" value="2026-12-21"/>
+<div class="input-group-prepend input-group-append">
+<label class="input-group-text bg-white text-muted" for="filter-data-final" id="basic-addon-ate">Até</label>
+</div>
+<input aria-describedby="basic-addon-ate" class="input-datepicker data data-ate form-control filter-param" id="filter-data-final" name="data_final" type="date"/>
+</div>
+</div>
+</div>
+<!-- botão de ação -->
+<div class="row">
+<div class="col-12 d-flex justify-content-end">
+<button class="search-button btn btn-primary font-weight-bold px-4 w-md-auto" type="submit">
+<i class="fas fa-search fa-magnifying-glass mr-1"></i> Pesquisar
+       	    </button>
+</div>
+</div>
+</div>
+<input class="search-timestamp filter-param" name="searchtimestamp" type="hidden" value="1797955858"/>
+<input class="search-key filter-param" name="searchkey" type="hidden" value="7a79f8e3dfebbe867f97393ac6ac221c"/>
+<input class="page filter-param" name="page" type="hidden" value="1"/>
+</form>
+<div class="d-none" data-id_canal="108" id="parametros-canal"></div>

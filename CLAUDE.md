@@ -73,7 +73,7 @@ O valor pago fica fora da primeira versão.
 
 - **Nunca apagar uma vaga encerrada.** O site esconde as vencidas; o banco guarda todas.
 - Guardar a data em que cada fonte entrou. No balanço, comparar só fontes cobertas durante todo o período: fonte nova não é crescimento de vagas.
-- Não inventar dados. Prazo ou área desconhecidos ficam vazios ou "a confirmar".
+- Não inventar dados. Prazo ou área desconhecidos ficam vazios ou "a confirmar". Prazo impossível (anterior à publicação) também fica vazio, com aviso.
 - Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
@@ -135,8 +135,11 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [!] Algarve: https://www.ualg.pt/procedimentos-concursais (tem prazo e estado, mas o robots.txt bloqueia robôs de IA, como o do CEB; o nosso não é um deles. Decidir com a Camila)
 - [x] Beira Interior: https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento (desde 22/12/2026; docentes e investigadores; ler só as tabelas "a decorrer"; não abrir /Ficheiros/)
 - [x] UTAD, bolsas: https://www.campus.utad.pt/bolsasinvestigacao/lista (desde 22/12/2026)
-- [ ] Évora: https://www.uevora.pt/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id (a lista só aparece depois de uma busca; examinar)
-- [ ] UTAD docentes, Madeira, Açores, Universidade Aberta
+- [x] Évora, bolsas: https://www.uevora.pt/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id (desde 22/12/2026; a lista vem de uma segunda chamada, igual à do navegador; a resposta traz nomes de utilizadores do site, não guardar)
+- [x] Açores: https://uac.pt/pt-pt/recrutamento (desde 22/12/2026; docentes, investigadores e bolsas; não ler as listas de candidatos)
+- [x] Universidade Aberta: https://apply.uab.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; zero é normal)
+- [ ] Madeira: não há página de vagas. As bolsas do CQM saem em https://www.uma.pt/noticia/, mas o robô só recebe o título, sem texto nem prazo
+- [ ] Docentes e investigadores da UTAD e de Évora: falta localizar a página
 
 ### Lote 4: politécnicos
 - [ ] Lisboa, Porto, Leiria, Coimbra, Setúbal, Bragança, Viseu, Viana do Castelo, Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave

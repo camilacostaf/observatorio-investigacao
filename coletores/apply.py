@@ -1,4 +1,4 @@
-"""Coletor das universidades que usam o sistema Apply: Porto e Coimbra."""
+"""Coletor das universidades que usam o sistema Apply: Porto, Coimbra e Aberta."""
 
 import json
 import sys
@@ -88,6 +88,7 @@ class Apply:
     instituicao: str
     cidade: str
     endereco: str
+    ACEITA_ZERO: bool = False  # numa universidade pequena, zero pode ser verdade
 
     @property
     def FONTE(self):
@@ -152,7 +153,7 @@ class Apply:
                       f"Nova leitura em {pausa_para_reler} segundos.", file=sys.stderr)
                 time.sleep(pausa_para_reler)
                 vagas, total = self.percorrer_paginas(cliente, hoje, pausa)
-        if not vagas:
+        if not vagas and not (self.ACEITA_ZERO and total == 0):
             raise RuntimeError(f"{self.sigla} devolveu zero vagas. Verificar o site.")
         if len(vagas) != total:
             print(f"AVISO: {self.sigla} anuncia {total} vagas, mas lemos {len(vagas)}.",
@@ -162,3 +163,5 @@ class Apply:
 
 PORTO = Apply("porto", "Universidade do Porto", "Porto", "https://www.apply.up.pt")
 COIMBRA = Apply("coimbra", "Universidade de Coimbra", "Coimbra", "https://www.apply.uc.pt")
+ABERTA = Apply("aberta", "Universidade Aberta", "Lisboa", "https://apply.uab.pt",
+               ACEITA_ZERO=True)

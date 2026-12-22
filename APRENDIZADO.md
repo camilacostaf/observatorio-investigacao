@@ -336,3 +336,28 @@
 ### Como eu explicaria numa entrevista
 
 > Um erro de digitação num registro antigo derrubava a coleta inteira. Em vez de afrouxar a validação, mudei onde ela se aplica: rigor total nos concursos abertos, e os encerrados nem são lidos.
+
+## Etapa 7, parte 6: Évora, Açores e Universidade Aberta (22/12/2026)
+
+### O que foi feito
+
+- `coletores/uevora.py`: bolsas de investigação.
+- `coletores/uac.py`: docentes, investigadores e bolsas dos Açores.
+- `coletores/apply.py`: a Universidade Aberta entrou com poucas linhas, porque usa o mesmo sistema do Porto.
+- Entraram 5 vagas abertas: 3 dos Açores, 1 de Évora e 1 da Aberta. São 136 testes no total.
+
+### Conceitos novos
+
+- **Reaproveitar código:** a Aberta precisou só de um nome, uma cidade e um endereço. Separar o que muda (os dados da universidade) do que não muda (a leitura) compensou agora.
+- **Pedido em dois tempos:** a página de Évora chega sem lista, e o navegador faz uma segunda chamada (POST). O coletor faz os mesmos dois pedidos. Em Aveiro não podemos, porque o robots.txt bloqueia o endereço.
+- **Validação cruzada:** comparar dois campos para achar um erro. Nos Açores, um concurso publicado em novembro de 2026 tinha prazo em janeiro de 2026.
+
+### Decisões
+
+- Prazo impossível fica vazio e gera aviso. É quase certo que seja 2027, mas quase certo não é dado.
+- A cidade só é preenchida nos Açores quando o anúncio diz o campus, porque há três.
+- A Madeira fica pendente: as notícias chegam ao robô sem texto e sem prazo.
+
+### Como eu explicaria numa entrevista
+
+> Encontrei um prazo onze meses anterior à própria publicação. Em vez de corrigir por suposição, criei uma regra que compara as duas datas, deixa o campo vazio e avisa. O erro fica visível e o dado publicado continua confiável.

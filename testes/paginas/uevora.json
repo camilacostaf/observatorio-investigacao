@@ -1,0 +1,80 @@
+{
+ "result": {
+  "data": [
+   {
+    "ViewNoticiaCanalEstadoDatas": {
+     "id": "80738",
+     "noticia_id": "48187",
+     "canais_id": "108",
+     "created": "07/12/2026",
+     "modified": "07/12/2026",
+     "destaque_pagina": false,
+     "destaque_canal": false,
+     "destaque_segundo_nivel": false,
+     "destaque_link_externo": null,
+     "destaque_ordem": "0",
+     "destaque_sem_link": false,
+     "destaque_link_externo_en": null,
+     "estado": "published",
+     "data_publicacao": "07/12/2026",
+     "data_inicio_agenda": "2026-12-07 00:00:00",
+     "data_fim": "2026-12-31 00:00:00"
+    },
+    "Noticia": {
+     "id": "48187",
+     "tipo": "evento",
+     "data": "07/12/2026",
+     "nome": "Bolsa de Investigação para Licenciado  1 vaga- EMISSPIG+ ",
+     "created": "07/12/2026",
+     "modified": "09/12/2026",
+     "subtipo": null,
+     "entidade": "42645",
+     "email_enviado": false,
+     "vinculo": null,
+     "categoria": "concursos_bolsas_id",
+     "tem_versao_en": true,
+     "CategoriaNoticia": {
+      "id": "concursos_bolsas_id",
+      "nome": "Concursos Bolsas I&D",
+      "ativa": true,
+      "created": "03/02/2020",
+      "modified": "03/02/2020",
+      "nome_en": "R&D Scholarships Contests"
+     },
+     "Conteudo": [
+      {
+       "id": "808341",
+       "noticia_id": "48187",
+       "atributo_id": "18",
+       "valor": "MED",
+       "created": "07/12/2026",
+       "modified": "09/12/2026",
+       "valor_sem_html": "MED",
+       "valor_en": null,
+       "valor_sem_html_en": null,
+       "AtributoTipoNoticia": {
+        "id": "18",
+        "tipo_noticia_id": "evento",
+        "identificador": "local",
+        "descricao": null,
+        "nome": "Local da UE",
+        "tipo": "input",
+        "obrigatorio": false,
+        "ordem": "11",
+        "created": "01/03/2011",
+        "modified": "27/08/2020",
+        "pesquisavel": true,
+        "dicionario": null
+       },
+       "ViewConteudoMedia": []
+      }
+     ]
+    }
+   }
+  ],
+  "state": 0
+ },
+ "finalparams": {
+  "total_count": "1"
+ }
+}
