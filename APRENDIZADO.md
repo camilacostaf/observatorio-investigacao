@@ -229,3 +229,33 @@
 ### Como eu explicaria numa entrevista
 
 > Quando acrescentei fontes sem nenhuma vaga aberta no dia, usei cópias arquivadas da página para testar o caso que importava. E distingui "zero vagas" de "o site mudou", conferindo a estrutura da página antes de aceitar o zero.
+
+## Etapa 7, parte 2: Minho e CECS (22/12/2026)
+
+### O que foi feito
+
+- `coletores/minho.py`: portal de recrutamento da Universidade do Minho (docentes e investigadores).
+- `coletores/cecs.py`: vagas que o CECS anuncia nas suas notícias. Entrou uma bolsa, com prazo em 20/01/2027.
+- Pessoal técnico do Minho e do Iscte sai pela categoria da própria fonte, e não só pelas palavras do título.
+- 86 testes no total.
+
+### Conceitos novos
+
+- **API:** endereço que devolve os dados organizados (em JSON), sem a página à volta. O WordPress oferece uma de origem. É mais estável do que ler HTML.
+- **Cadeia de certificados:** o certificado de um site é assinado por uma entidade, que é assinada por outra em que o computador confia. O CECS não envia o elo do meio. Juntámos esse elo público ao projeto e a verificação continua ligada.
+- **Conferir por uma fonte independente:** a Plataforma 9 citava uma bolsa do DINÂMIA'CET até 20/12. Ela estava no portal do Iscte com o mesmo prazo, sinal de que o coletor lê o lugar certo.
+
+### Decisões
+
+- "Até 20 de janeiro", numa notícia de dezembro, é janeiro do ano seguinte: o primeiro dia com essa data depois da publicação.
+- Anúncio do CECS sem prazo legível fica com o prazo vazio e sai depois de 30 dias.
+- O Minho mostra quantos processos existem. Se o número não bater com os cartões lidos, a coleta avisa.
+
+### Limites
+
+- Só vimos um processo no portal do Minho, técnico e já fechado. O teste de investigador usa esse cartão com o texto de um aviso real do Diário.
+- As bolsas da maior parte dos centros do Minho ainda não são coletadas.
+
+### Como eu explicaria numa entrevista
+
+> Um site falhava na verificação do certificado. Em vez de desligar a verificação, que é o atalho comum, examinei a cadeia, vi que faltava o certificado intermediário e incluí-o. Depois confirmei que certificados falsos continuavam a ser recusados.

@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 import banco
-from coletores import diario_republica, fct, ihc, iscte
+from coletores import cecs, diario_republica, fct, ihc, iscte, minho
 from coletores.apply import COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 
@@ -28,6 +28,8 @@ COLETORES = {
     "iscte": iscte.UNIVERSIDADE,
     "iscte-centros": iscte.CENTROS,
     "ihc": ihc,
+    "minho": minho,
+    "cecs": cecs,
 }
 
 

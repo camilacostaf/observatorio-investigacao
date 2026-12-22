@@ -58,6 +58,17 @@ FONTES = {
         "link": "https://ihc.fcsh.unl.pt/oportunidades/",
         "cobre": "Bolsas e contratos divulgados pelo instituto, na NOVA FCSH.",
     },
+    "Universidade do Minho": {
+        "nome": "Universidade do Minho",
+        "link": "https://recrutamento.uminho.pt/portal-recrutamento/frontoffice/concursos.xhtml",
+        "cobre": "Docentes e investigadores com candidaturas abertas. As bolsas ficam de fora, "
+                 "porque cada centro publica as suas.",
+    },
+    "CECS": {
+        "nome": "Centro de Estudos de Comunicação e Sociedade (CECS)",
+        "link": "https://www.cecs.uminho.pt/",
+        "cobre": "Bolsas e contratos anunciados nas notícias do centro, na Universidade do Minho.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

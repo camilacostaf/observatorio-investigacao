@@ -64,7 +64,8 @@ class Iscte:
                 if not prazo:
                     raise ValueError(f"{self.FONTE}: situação desconhecida: {situacao[:60]!r}")
                 vaga = self.ler_cartao(cartao, SECOES[nome], ler_data(prazo.group(1)), hoje)
-                if not vaga["titulo"].lower().startswith("cancelado"):
+                # O que ficou como "outro" é pessoal técnico, que não entra no observatório.
+                if vaga["vinculo"] != "outro" and not vaga["titulo"].lower().startswith("cancelado"):
                     vagas.append(vaga)
         if not cartoes:
             raise ValueError(f"{self.FONTE}: nenhum anúncio na página. Verificar o site.")

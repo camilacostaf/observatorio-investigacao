@@ -86,6 +86,11 @@ def e_tecnica(vaga):
     return vaga["vinculo"] == "outro" and bool(TECNICA.search(vaga["titulo"]))
 
 
+def so_letras_e_numeros(texto):
+    """"CTTI-PI-49/26-ISISE(1)" e "CTTI-PI-49-26-ISISE(1)" ficam iguais."""
+    return re.sub(r"[^a-z0-9]", "", simplificar(texto))
+
+
 def achar_repetidas(vagas):
     """Liga cada ato do Diário da República à mesma vaga no site da universidade.
 
@@ -102,6 +107,10 @@ def achar_repetidas(vagas):
         edital = re.search(r"\(Ref\. Edital n\.º (\d+)/(\d{4})\)$", v["titulo"])
         if edital and v["fonte"] == "Iscte":
             por_edital["dr-edital-{}-{}".format(*edital.groups())] = v["id"]
+    # O Minho escreve a mesma referência com pontuação diferente nos dois lugares.
+    do_minho = {
+        so_letras_e_numeros(v["titulo"].rsplit("(Ref. ", 1)[-1]): v["id"]
+        for v in vagas if v["id"].startswith("minho-")}
     repetidas = {}
     for vaga in vagas:
         if not vaga["id"].startswith("dr-"):
@@ -110,6 +119,11 @@ def achar_repetidas(vagas):
         principal = por_edital.get(vaga["id"].rsplit("-", 1)[0])
         if principal:
             repetidas[vaga["id"]] = principal
+        if vaga["instituicao"] == "Universidade do Minho":
+            titulo = so_letras_e_numeros(vaga["titulo"])
+            for referencia, principal in do_minho.items():
+                if referencia in titulo:
+                    repetidas[vaga["id"]] = principal
         for referencia in re.findall(r"[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+-\d+", vaga["titulo"]):
             principal = por_referencia.get((vaga["instituicao"], referencia))
             if principal:

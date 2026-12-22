@@ -35,7 +35,7 @@ def test_guarda_so_as_abertas_no_formato_comum():
     for vaga in vagas:
         comum.validar(vaga)
     assert [v["vinculo"] for v in vagas] == [
-        "docência", "docência", "outro", "contrato", "bolsa", "bolsa", "bolsa", "bolsa"]
+        "docência", "docência", "contrato", "bolsa", "bolsa", "bolsa", "bolsa"]
     primeira = vagas[0]
     assert primeira["id"] == "iscte-769"
     assert primeira["prazo"] == "2026-07-20"

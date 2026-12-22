@@ -109,13 +109,14 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] ICS-ULisboa: https://www.ics.ulisboa.pt/info/concursos (robots.txt permite, com espera de 10 segundos; em 22/12/2026 sem processos, falta ver como uma vaga aberta aparece)
 - [x] CIES, DINÂMIA'CET, CEI e CIS (Iscte): pelos dois portais do Iscte, ver Lote 3. O endereço cies.iscte.pt tem o certificado inválido
 - [ ] CES: https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios (em 22/12/2026 a página não mostrava nenhuma vaga)
-- [ ] CEIS20 (Coimbra)
+- [!] CEIS20 (Coimbra): www.uc.pt recusa o robô (erro 403). Não contornar
 - [x] IHC: https://ihc.fcsh.unl.pt/oportunidades/ (desde 22/12/2026; mantém vencidas na lista)
 - [ ] CICS.NOVA: sem página de vagas, saem entre as notícias
 - [!] CRIA: o site recusa o robô (erro 403). Não contornar; pedir autorização. As bolsas do CRIA-Iscte entram pelo Iscte
 - [ ] Instituto de Sociologia da U.Porto
-- [ ] ICS e CECS (Minho): https://www.ics.uminho.pt/pt/Extensao/Paginas/Oportunidades-no-ICS.aspx
-- [ ] Plataforma 9: https://plataforma9.com/financiamento.htm
+- [x] CECS (Minho): API do WordPress em https://www.cecs.uminho.pt/wp-json/wp/v2/posts (desde 22/12/2026; o servidor não envia o certificado intermediário, ver `comum.py`)
+- [ ] ICS (Minho): https://www.ics.uminho.pt/pt/Extensao/Paginas/Oportunidades-no-ICS.aspx (em 22/12/2026 só mostrava anúncios antigos, sem ano)
+- [ ] Plataforma 9: https://plataforma9.com/financiamento.htm (agregador: serve para conferir se perdemos vagas; decidir com a Camila se vira fonte)
 
 ### Lote 3: outras universidades públicas
 - [ ] Lisboa: https://www.ulisboa.pt/info/recrutamento
@@ -123,7 +124,8 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] NOVA FCT: https://www.fct.unl.pt/faculdade/concursos/investigadores
 - [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/
-- [ ] Minho: https://recrutamento.uminho.pt/
+- [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
+- [ ] Minho, centros com bolsas: https://algoritmi.uminho.pt/open-positions/, https://www.jusgov.uminho.pt/centre/vacancies/, Lab2PT, CIPsi, CMEMS, CBMA, ICVS
 - [ ] Aveiro: https://www.ua.pt/pt/recrutamento
 - [x] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs (desde 22/12/2026; não abrir /content/files/, bloqueado no robots.txt; zero abertas é normal)
 - [ ] Algarve: https://www.ualg.pt/procedimentos-concursais
