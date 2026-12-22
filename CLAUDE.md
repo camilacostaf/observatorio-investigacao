@@ -133,7 +133,8 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [!] ISCSP: https://www.iscsp.ulisboa.pt/pt/investigacao/apoios-a-investigacao/bolsas-de-i-d (o prazo só está nos PDF de /uploads/, bloqueado no robots.txt. Pedir autorização)
 - [x] Ciências (ULisboa) e FCiências.ID: https://concursus.ciencias.ulisboa.pt/concursos (desde 22/12/2026; bolsas e contratos de doutorados, os docentes vêm do portal central; os dados vêm em JSON dentro da página; ler só as 6 primeiras páginas, cerca de três meses)
 - [x] Lisbon Public Law, centro de Direito da ULisboa: https://lisbonpubliclaw.pt/open-calls/ (desde 22/12/2026; a "Bolsa de Jovens Investigadores" é uma lista de consultores, não uma bolsa; a descrição traz o nome de quem coordena, não abrir)
-- [ ] ISEG: sem lista única, as bolsas saem entre as notícias dos centros. ADVANCE e CEsA sem bolsas abertas em 22/12/2026; o CSG (https://csg.rc.iseg.ulisboa.pt/vacancies/) tem o certificado vencido, tentar de novo
+- [x] ISEG, consórcio REM (Economia e Matemática): https://rem.rc.iseg.ulisboa.pt/jobs/ (desde 22/12/2026; zero é normal, a última vaga fechou em abril de 2025)
+- [ ] ISEG, o que falta: o CSG (https://csg.rc.iseg.ulisboa.pt/vacancies/) e o ADVANCE tinham o certificado vencido em 22/12/2026, tentar de novo. O CEsA abre, sem bolsas abertas nesse dia. As notícias do ISEG anunciam bolsas, mas quase nunca dizem o prazo
 - [ ] Direito, outros centros: no CIDP (https://www.cidp.pt/) não localizei lista de bolsas de investigação
 - [x] NOVA FCT: https://www.fct.unl.pt/recrutamento/concursos-abertos (desde 22/12/2026; docentes e investigadores; robots.txt pede 10 segundos)
 - [x] NOVA FCSH, bolsas: https://www.fcsh.unl.pt/faculdade/concursos_para_bolseiros/ (desde 22/12/2026; bolsas de todos os centros, com área e prazo na lista; as do IHC ficam de fora porque já vêm do site dele; robots.txt pede 15 segundos, e lemos uma página só)
@@ -185,7 +186,7 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] i3S: https://www.i3s.up.pt/job-opportunities (desde 22/12/2026; inclui IBMC, INEB e Ipatimup; datas no formato AA.MM.DD)
 - [x] GIMM: https://gimm.pt/jobs/?status=open (desde 22/12/2026; mantém vencidas como abertas; as sem prazo na lista ficam de fora)
 - [ ] ITQB: https://www.itqb.unl.pt/jobs/ (conferido de novo em 22/12/2026: o site novo tem o tipo `opportunities` em /wp-json/wp/v2/opportunities, mas as vagas só têm título e data, sem texto, prazo nem edital. Ver de novo de tempos em tempos)
-- [ ] Ipatimup: https://www.ipatimup.pt/emprego (a página é montada por JavaScript; parte das vagas sai no i3S)
+- [x] Ipatimup: https://www.ipatimup.pt/emprego (desde 22/12/2026; os dados vêm em JSON dentro da página; nesse dia só havia um assistente técnico. Quando aparecer a primeira vaga de investigação, ver se ela também sai no i3S)
 - [x] IEETA: https://www.ieeta.pt/join-us/ (desde 22/12/2026; só bolsas; primeira fonte de Aveiro)
 - [x] LIP: https://www.lip.pt/?section=about&page=recruitment (desde 22/12/2026; os concursos vêm em JSON dentro da página; pode ter nomes de júri, não guardar; não assumir que tudo é Física)
 - [x] IPMA: https://www.ipma.pt/pt/recrutamento/bolsas/ e /investigacao/ (desde 22/12/2026; o RSS de bolsas não traz o prazo)
@@ -199,7 +200,7 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] Católica, Instituto de Estudos Políticos: https://iep.lisboa.ucp.pt/pt-pt/concursos (desde 22/12/2026; um ou dois concursos por ano; não ler as listas de candidatos; robots.txt pede 10 segundos)
 - [ ] Católica, outras faculdades: as páginas centrais de concursos deram 404 em 22/12/2026. Medicina tem https://fm.ucp.pt/pt-pt/about-overview/apresentacao/despachos-e-concursos, sem prazos. As outras publicam nas notícias
 - [x] Lusófona: https://www.ulusofona.pt/api/search/vagas (desde 22/12/2026; a mesma chamada que a página /vagas faz; concursos internos de promoção ficam de fora)
-- [ ] Europeia: recrutamento num portal da Oracle, por examinar
+- [ ] Europeia: https://emer.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs (portal da Oracle, com lista em JSON; estava sem nenhuma vaga em 22/12/2026, por isso não dá para aprender o formato. Ver de novo de tempos em tempos)
 - [ ] Fernando Pessoa: https://www.ufp.pt/trabalhe-connosco/ (em 22/12/2026 só um assistente dentário, sem prazo na página)
 - [ ] Autónoma, Portucalense e Lusíada: não localizei página de vagas a partir da página inicial
 - [x] Gulbenkian: https://gulbenkian.pt/bolsas-lista/ (desde 22/12/2026; só os dois programas para investigar em Portugal, escolhidos à mão em `coletores/fundacoes.py`)

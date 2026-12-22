@@ -16,8 +16,9 @@ from pathlib import Path
 import banco
 from coletores import (
     catolica_iep, cecs, ces, champalimaud, ciencias, diario_republica, fct, gimm, i3s, ics,
-    ieeta, ihc, inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law, lnec,
-    lusofona, minho, nova_fcsh, nova_fct, nova_ims, politecnica_beja, politecnica_braganca,
+    ieeta, ihc, inesc_id, inesc_tec, iniav, ipatimup, ipma, iscte, iseg_rem, isep, leiria,
+    lip, lisbon_public_law, lnec, lusofona, minho, nova_fcsh, nova_fct, nova_ims,
+    politecnica_beja, politecnica_braganca,
     politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
     politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_santarem_docentes, politecnica_setubal, politecnica_viana, tecnico, uac,
@@ -77,6 +78,7 @@ COLETORES = {
     "inesc-tec": inesc_tec,
     "inesc-id": inesc_id,
     "i3s": i3s,
+    "ipatimup": ipatimup,
     "gimm": gimm,
     "champalimaud": champalimaud,
     "ieeta": ieeta,
@@ -96,6 +98,7 @@ COLETORES = {
     "medicina": MEDICINA,
     "psicologia": PSICOLOGIA,
     "ciencias": ciencias,
+    "iseg-rem": iseg_rem,
     "lisbon-public-law": lisbon_public_law,
     "isep": isep,
     "politecnica-beja": politecnica_beja,

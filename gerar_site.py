@@ -256,6 +256,16 @@ FONTES = {
         "link": "https://www.iniav.pt/bolsas-estagios",
         "cobre": "Bolsas e concursos para investigadores.",
     },
+    "Ipatimup": {
+        "nome": "Ipatimup",
+        "link": "https://www.ipatimup.pt/emprego",
+        "cobre": "Bolsas e contratos de investigação. Parte das vagas do instituto sai no i3S.",
+    },
+    "REM (ISEG)": {
+        "nome": "REM, centros de Economia e Matemática do ISEG",
+        "link": "https://rem.rc.iseg.ulisboa.pt/jobs/",
+        "cobre": "Bolsas e contratos do consórcio, na Universidade de Lisboa.",
+    },
     "JusGov": {
         "nome": "JusGov (Universidade do Minho)",
         "link": "https://www.jusgov.uminho.pt/centre/vacancies/",

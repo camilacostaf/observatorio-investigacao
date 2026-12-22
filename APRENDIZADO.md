@@ -812,3 +812,21 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Duas das três fontes estavam vazias no dia em que as liguei. Para não confundir "sem vagas" com "coletor avariado", testei a leitura com datas anteriores, em que eu sabia que havia vagas abertas.
+
+## Etapa 7, parte 26: Ipatimup e REM do ISEG (22/12/2026)
+
+### O que foi feito
+
+- Duas fontes novas: Ipatimup e REM, o consórcio de Economia e Matemática do ISEG. São 68 fontes. Nenhuma tinha vagas de investigação abertas nesse dia.
+- O REM foi testado com datas passadas e encontrou as vagas que estavam abertas. No Ipatimup só havia um assistente técnico, por isso as vagas de investigação do teste são inventadas.
+- O portal da Universidade Europeia estava vazio. Não escrevi o coletor, porque não havia nenhum exemplo para conferir.
+
+### Conceitos novos
+
+- **Dados embutidos na página:** a do Ipatimup parece vazia para um robô, porque é o JavaScript que a desenha. Mas os dados já vêm nela, em JSON. Antes de procurar outro caminho, vale ler o código da página.
+- **Regra pela data, e não pelo título da secção:** o REM separa vagas abertas e antigas em blocos. Só vimos o bloco das antigas, então o coletor olha a data de fecho, que existe nos dois.
+- **Não programar às cegas:** sem um exemplo real, um coletor pode devolver zero para sempre sem ninguém notar. É melhor deixar a fonte anotada.
+
+### Como eu explicaria numa entrevista
+
+> Escolhi não integrar uma fonte que estava vazia. Sem dados para validar, o risco de um erro silencioso era maior do que o benefício. Ficou registada para nova verificação.
