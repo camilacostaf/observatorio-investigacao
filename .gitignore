@@ -1,0 +1,27 @@
+# Ambiente virtual: é pesado e cada computador recria o seu
+.venv/
+
+# Arquivos que o Python e o pytest geram sozinhos
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Senhas e chaves: nunca podem ir para um repositório público
+.env
+.env.*
+
+# Configurações pessoais do Claude Code
+.claude/settings.local.json
+
+# Arquivos temporários do SQLite.
+# O banco (.db) não está aqui de propósito: o histórico precisa ser
+# guardado, e na etapa 2 decidimos onde.
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Arquivos do sistema e do editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

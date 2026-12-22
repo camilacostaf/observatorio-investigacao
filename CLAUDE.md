@@ -1,0 +1,165 @@
+# Observatório das vagas de investigação em Portugal
+
+Nome provisório. Este arquivo orienta o Claude Code em todas as sessões deste projeto.
+
+## O que estamos construindo
+
+Um site gratuito que:
+
+1. reúne num só lugar as bolsas e vagas de investigação em Portugal, de **todas as áreas e todas as fontes possíveis**;
+2. guarda o histórico para publicar, no fim de 2027, um balanço do que as vagas dizem sobre a carreira científica no país.
+
+Diferencial: cobrir bem ciências sociais, humanidades, politécnicos e regiões que outros agregadores deixam de fora, e transformar os dados em análise.
+
+## Quem é a Camila e como trabalhar com ela
+
+- Tem base de Python e SQL, conhece o básico de GitHub e está em transição para engenharia de dados.
+- É doutora em Sociologia: use isso nas decisões de classificação e análise.
+- **Você escreve o código. Ela quer entender tudo o que foi feito.**
+- Ela quer terminar o mais rápido possível. Seja didático, mas objetivo.
+- Fale em português do Brasil.
+
+## Formato de cada etapa (obrigatório)
+
+Trabalhe em uma etapa por vez, nesta ordem:
+
+1. **Antes de programar:** diga em até 5 linhas o que vamos fazer, por que é necessário e onde isso fica no caminho dos dados.
+2. **Tecnologias:** para cada ferramenta nova, explique o que é, por que a escolhemos e qual seria a alternativa.
+3. **Código:** escreva em partes pequenas, com nomes claros. Comente o motivo das decisões, não o óbvio.
+4. **Rodar e mostrar:** execute e mostre o resultado real (linhas da tabela, contagens). Nunca diga que funciona sem ter rodado.
+5. **Percorrer o código:** explique os trechos principais em linguagem simples.
+6. **Conferir o entendimento:** faça 2 perguntas curtas, sendo uma do tipo "o que aconteceria se...". Corrija com gentileza e explique de novo se for preciso.
+7. **Diário:** acrescente em `APRENDIZADO.md` o que foi feito, os conceitos novos e como ela explicaria a etapa numa entrevista.
+8. **Commit** com mensagem clara. Pergunte antes do primeiro push e antes de publicar o site.
+
+Não comece a etapa seguinte sem o "ok" dela. Se ela pedir para acelerar, encurte as explicações, mas mantenha os passos 1, 4 e 7.
+
+## Tecnologias
+
+- **Python**: coleta e limpeza (`httpx`, `beautifulsoup4`, `feedparser` para RSS)
+- **SQLite**: banco de dados num único arquivo, sem servidor
+- **SQL**: consultas e análises
+- **pytest**: testes dos coletores com páginas salvas, sem depender da internet
+- **GitHub Actions**: roda tudo uma vez por dia
+- **GitHub Pages**: publica o site estático
+- **HTML, CSS e JavaScript simples**: página com filtros, sem framework
+
+Não acrescente ferramentas pesadas (Airflow, Spark, Docker, nuvem paga) sem explicar por que o projeto passou a precisar delas.
+
+## Caminho dos dados
+
+fontes → coletores → dados brutos → limpeza → remoção de repetidas → SQLite → site e análises
+
+Todos os coletores entregam o **mesmo formato**:
+
+| Campo | Observação |
+|---|---|
+| `id` | estável entre coletas |
+| `titulo` | |
+| `instituicao`, `unidade`, `cidade` | |
+| `vinculo` | bolsa, contrato, docência ou outro. Separar bolsa de contrato é essencial |
+| `area` | com a categoria "a confirmar" quando houver dúvida |
+| `grau_exigido` | licenciatura, mestrado, doutoramento ou desconhecido |
+| `data_abertura`, `prazo` | formato AAAA-MM-DD |
+| `link_oficial` | |
+| `fonte` | |
+| `primeira_vez_visto`, `ultima_vez_visto` | |
+
+O valor pago fica fora da primeira versão.
+
+## Regras dos dados
+
+- **Nunca apagar uma vaga encerrada.** O site esconde as vencidas; o banco guarda todas.
+- Guardar a data em que cada fonte entrou. No balanço, comparar só fontes cobertas durante todo o período: fonte nova não é crescimento de vagas.
+- Não inventar dados. Prazo ou área desconhecidos ficam vazios ou "a confirmar".
+- Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
+- O balanço descreve **vagas publicadas**, não quem foi contratado.
+- Não recolher dados pessoais de júris ou candidatos.
+
+## Regras de coleta
+
+- Verificar o `robots.txt` e os termos de cada site antes de programar o coletor.
+- Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia.
+- Não contornar bloqueios, logins ou CAPTCHAs.
+- **LinkedIn:** não coletar, os termos proíbem robôs. Usar só para divulgar.
+- **Euraxess europeu:** o robots.txt bloqueia a busca. Pedir autorização ou acesso oficial.
+- **BEP:** confirmar o acesso. Avaliar o projeto de dados abertos https://empregopublico.github.io/ e a sua licença.
+
+## Mapa de fontes
+
+Situação: `[ ]` por fazer, `[~]` em curso, `[x]` funcionando, `[!]` depende de autorização.
+Só há endereço nas fontes já localizadas. Confirmar todos antes de programar.
+
+### Lote 1: primeiro site no ar
+- [ ] Universidade do Porto: https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen (robots.txt libera; confirmar paginação)
+- [ ] Universidade do Porto, notícias: https://noticias.up.pt/oportunidades/?prazo=abertas
+- [ ] Universidade de Coimbra: https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen
+- [ ] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml
+- [ ] FCT / AI²: https://www.fct.pt/concursos/
+
+### Lote 2: ciências sociais e humanidades (diferencial)
+- [ ] ICS-ULisboa
+- [ ] CIES-Iscte: https://cies.iscte.pt/np4/321/
+- [ ] DINÂMIA'CET, CEI-Iscte
+- [ ] CES e CEIS20 (Coimbra)
+- [ ] CICS.NOVA, CRIA, IHC
+- [ ] Instituto de Sociologia da U.Porto
+- [ ] ICS e CECS (Minho): https://www.ics.uminho.pt/pt/Extensao/Paginas/Oportunidades-no-ICS.aspx
+- [ ] Plataforma 9: https://plataforma9.com/financiamento.htm
+
+### Lote 3: outras universidades públicas
+- [ ] Lisboa: https://www.ulisboa.pt/info/recrutamento
+- [ ] Técnico: https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/
+- [ ] NOVA FCT: https://www.fct.unl.pt/faculdade/concursos/investigadores
+- [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/
+- [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/
+- [ ] Minho: https://recrutamento.uminho.pt/
+- [ ] Aveiro: https://www.ua.pt/pt/recrutamento
+- [ ] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs
+- [ ] Algarve: https://www.ualg.pt/procedimentos-concursais
+- [ ] Beira Interior: https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento
+- [ ] Évora, UTAD, Madeira, Açores, Universidade Aberta
+
+### Lote 4: politécnicos
+- [ ] Lisboa, Porto, Leiria, Coimbra, Setúbal, Bragança, Viseu, Viana do Castelo, Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave
+
+### Lote 5: centros e laboratórios
+- [ ] INESC TEC: https://www.inesctec.pt/pt/oportunidades/listagem
+- [ ] INESC-ID: https://www.inesc-id.pt/team/positions/
+- [ ] i3S: https://www.i3s.up.pt/job-opportunities
+- [ ] GIMM: https://gimm.pt/jobs/?status=open
+- [ ] ITQB: https://www.itqb.unl.pt/jobs/
+- [ ] Ipatimup: https://www.ipatimup.pt/opportunities/
+- [ ] IEETA: https://www.ieeta.pt/join-us/
+- [ ] INL, LIP, Algoritmi
+- [ ] Champalimaud, LNEC, LNEG, IPMA, INIAV, INSA
+
+### Lote 6: privadas e fundações
+- [ ] Católica: https://www.porto.ucp.pt/pt-pt/concursos-de-recrutamento e https://fch.lisboa.ucp.pt/pt-pt/concursos-de-recrutamento
+- [ ] Lusófona, Autónoma, Europeia, Portucalense, Fernando Pessoa, Lusíada
+- [ ] Gulbenkian, "la Caixa", FLAD, Francisco Manuel dos Santos, Fundação Oriente
+
+### Dependem de autorização
+- [!] Euraxess
+- [!] BEP
+
+Fontes novas podem ser acrescentadas a qualquer momento.
+
+## Etapas
+
+- [ ] **0. Preparar:** pasta, ambiente virtual, Git e repositório público
+- [ ] **1. Primeiro coletor:** Porto, do HTML até uma tabela
+- [ ] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
+- [ ] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
+- [ ] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
+- [ ] **5. Limpar e classificar:** vínculo, área e vagas repetidas
+- [ ] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
+- [ ] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
+- [ ] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre
+- [ ] **9. Balanço de 2027**
+
+## Referência
+
+O projeto aberto Atalaia (https://github.com/Diogo-JSDias/atalaya, licença MIT) faz algo parecido. Pode ser consultado para entender como uma fonte funciona. Se algum código for reaproveitado, manter o aviso da licença e dar crédito no README.
+
+No README, registrar com transparência que o código foi desenvolvido com o Claude Code.
