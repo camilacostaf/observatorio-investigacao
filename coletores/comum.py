@@ -26,6 +26,10 @@ DATAS = ["data_abertura", "prazo", "primeira_vez_visto", "ultima_vez_visto"]
 VINCULOS = {"bolsa", "contrato", "docência", "outro", "a confirmar"}
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun",
          "jul", "ago", "set", "out", "nov", "dez"]
+# Nos centros, os contratos misturam investigadores com gestores, técnicos e assistentes.
+# Só os de investigação entram no observatório.
+DE_INVESTIGACAO = re.compile(
+    r"investigador|researcher|pós-?dout|post-?doc|doutorad[oa]|ph\.?d|scientist", re.I)
 GRAUS = {"licenciatura", "mestrado", "doutoramento", "desconhecido"}
 
 

@@ -24,8 +24,9 @@ REGRAS = [
                  r"|ciencias? animal|zootecnia|ciencias? do solo|pescas?|aquicultura"
                  r"|producao aquatica"),
     ({SOCIAIS, EXATAS}, r"antropologia biologica"),
-    ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
-                   r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|tecnologias industriais|ele(c)?trotecni\w*"
+    ({ENGENHARIA}, r"gestao industrial|(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
+                   r"|\w+ engineering|(bio|neuro)engenharia|bioengineering|biotecnolog\w*"
+                   r"|tecnologias industriais|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
                    r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
     ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
@@ -38,19 +39,20 @@ REGRAS = [
     ({SAUDE}, r"medicina|medicas?|saude|enfermagem|farmac\w*|biomedic\w*|neuroci\w*|neuroimuno\w*"
               r"|analises clinicas|diagnostico e terapeutica"
               r"|neuroimag\w*|neuropsico\w*|doencas?|clinicas?|nutricao|fisioterapia"
-              r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"),
+              r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"
+              r"|medicine|health sciences?|immunology|neurosciences?|neurology"),
     ({SOCIAIS}, r"ciencias sociais|sociolog\w*|antropolog\w*|psicolog\w*|economi\w*|gestao"
                 r"|direito|educacao|ciencias? politicas?|politicas publicas|jornalismo"
                 r"|comunicacao|ciencias? da informacao|ciencias documentais|geografia|demografia|criminologia"
                 r"|relacoes internacionais|servico social|turismo|contabilidade|marketing"
-                r"|estudos (de genero|urbanos|europeus)"),
+                r"|communication sciences?|estudos (de genero|urbanos|europeus)"),
     ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
                r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
                r"|geologia|geociencias|oceanografia|ciencias do ambiente|ciencias? ambienta(l|is)|computacao"
                r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"
                r"|programacao|sistemas (computacionais|inteligentes)|sistemas de informacao|tecnologias de informacao|biological sciences"
                r"|biology|microbiology|ecology|genetics|chemistry|biochemistry|physics"
-               r"|mathematics|environmental sciences?|computer science"),
+               r"|mathematics|environmental sciences?|computer science|informatics"),
 ]
 REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 

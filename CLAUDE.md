@@ -160,14 +160,14 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [!] Tomar, hoje Universidade Politécnica de Tomar: https://portal2.ipt.pt (o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila)
 
 ### Lote 5: centros e laboratórios
-- [ ] INESC TEC: https://www.inesctec.pt/pt/oportunidades/listagem
-- [ ] INESC-ID: https://www.inesc-id.pt/team/positions/
-- [ ] i3S: https://www.i3s.up.pt/job-opportunities
-- [ ] GIMM: https://gimm.pt/jobs/?status=open
-- [ ] ITQB: https://www.itqb.unl.pt/jobs/
-- [ ] Ipatimup: https://www.ipatimup.pt/opportunities/
-- [ ] IEETA: https://www.ieeta.pt/join-us/
-- [ ] INL, LIP, Algoritmi
+- [x] INESC TEC: https://inesctec.pt/opportunities/sitemap.xml (desde 22/12/2026; a lista usa /api/, bloqueado no robots.txt; o mapa do site é permitido. Ler da mais nova para trás e parar após 45 vencidas seguidas; a página traz o nome do orientador, não guardar)
+- [x] INESC-ID: https://www.inesc-id.pt/team/positions/ (desde 22/12/2026; já publicou um prazo no ano 4216)
+- [x] i3S: https://www.i3s.up.pt/job-opportunities (desde 22/12/2026; inclui IBMC, INEB e Ipatimup; datas no formato AA.MM.DD)
+- [x] GIMM: https://gimm.pt/jobs/?status=open (desde 22/12/2026; mantém vencidas como abertas; as sem prazo na lista ficam de fora)
+- [ ] ITQB: https://www.itqb.unl.pt/jobs/ (em 22/12/2026 a lista chegava vazia e a página da vaga só tinha o título, sem prazo)
+- [ ] Ipatimup: https://www.ipatimup.pt/emprego (a página é montada por JavaScript; parte das vagas sai no i3S)
+- [x] IEETA: https://www.ieeta.pt/join-us/ (desde 22/12/2026; só bolsas; primeira fonte de Aveiro)
+- [ ] INL, LIP (o Algoritmi está no Lote 3)
 - [ ] Champalimaud, LNEC, LNEG, IPMA, INIAV, INSA
 
 ### Lote 6: privadas e fundações

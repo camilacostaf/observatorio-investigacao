@@ -431,3 +431,29 @@
 ### Como eu explicaria numa entrevista
 
 > A página tinha dezenas de vagas e o leitor de HTML devolvia zero, porque as etiquetas estavam fora de ordem. Em vez de confiar na estrutura, usei um marco que não falhava, o título de cada concurso, e testei com datas passadas para cobrir formatos que não apareciam naquele dia.
+
+## Etapa 7, parte 10: centros e laboratórios (22/12/2026)
+
+### O que foi feito
+
+- `coletores/inesc_tec.py`, `coletores/inesc_id.py`, `coletores/i3s.py`, `coletores/gimm.py` e `coletores/ieeta.py`.
+- 36 vagas abertas: 16 do INESC TEC, 11 do i3S, 5 do INESC-ID, 2 do GIMM e 2 do IEETA. Nenhuma estava no banco. São 195 testes no total.
+- As politécnicas de Coimbra e do Cávado e Ave falharam na primeira coleta do GitHub e responderam numa coleta seguinte.
+
+### Conceitos novos
+
+- **Mapa do site (sitemap):** um arquivo que o próprio site publica para os robôs, com o endereço de cada página. No INESC TEC a lista está bloqueada, mas o mapa é oferecido.
+- **Critério de parada:** o mapa tem 1041 vagas desde 2024. Lemos da mais nova para trás e paramos após 45 vencidas seguidas.
+- **Medir antes de fixar um limite:** comecei com 15, depois 30, e as duas margens eram um palpite. A medição mostrou uma vaga aberta atrás de 41 vencidas.
+- **Site de mentira nos testes:** `MockTransport` responde no lugar do site. Assim testamos quando o coletor para, sem internet.
+
+### Decisões
+
+- Dos contratos dos centros, só entram os de investigação. Gestores, técnicos e assistentes ficam de fora.
+- Prazo no ano 4216 (INESC-ID) fica vazio, com aviso no registro.
+- No GIMM, vaga sem prazo na lista fica de fora: duas das três que abrimos tinham vencido em maio.
+- ITQB e Ipatimup ficam por fazer: as páginas não mostram as vagas a um robô simples.
+
+### Como eu explicaria numa entrevista
+
+> Precisava ler só as vagas abertas entre mais de mil, sem sobrecarregar o site. Usei a numeração sequencial e um critério de parada. O primeiro limite parecia bom e perdia uma vaga em dezesseis. Só descobri porque medi além do ponto onde o programa parava.

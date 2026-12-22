@@ -189,6 +189,31 @@ FONTES = {
         "link": "https://ipca.pt/procedimentos-concursais/",
         "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
     },
+    "INESC TEC": {
+        "nome": "INESC TEC",
+        "link": "https://www.inesctec.pt/pt/oportunidades/listagem",
+        "cobre": "Bolsas e contratos de investigação.",
+    },
+    "INESC-ID": {
+        "nome": "INESC-ID",
+        "link": "https://www.inesc-id.pt/team/positions/",
+        "cobre": "Bolsas e contratos de investigação.",
+    },
+    "i3S": {
+        "nome": "i3S",
+        "link": "https://www.i3s.up.pt/job-opportunities",
+        "cobre": "Bolsas e contratos de investigação do i3S, IBMC, INEB e Ipatimup.",
+    },
+    "GIMM": {
+        "nome": "GIMM",
+        "link": "https://gimm.pt/jobs/?status=open",
+        "cobre": "Bolsas e contratos de investigação. As vagas sem prazo na lista ficam de fora.",
+    },
+    "IEETA (Universidade de Aveiro)": {
+        "nome": "IEETA (Universidade de Aveiro)",
+        "link": "https://www.ieeta.pt/join-us/",
+        "cobre": "Só bolsas de investigação.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

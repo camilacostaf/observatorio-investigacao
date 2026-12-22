@@ -15,7 +15,7 @@ from pathlib import Path
 
 import banco
 from coletores import (
-    cecs, diario_republica, fct, ihc, iscte, leiria, minho, nova_fct,
+    cecs, diario_republica, fct, gimm, i3s, ieeta, ihc, inesc_id, inesc_tec, iscte, leiria, minho, nova_fct,
     politecnica_braganca, politecnica_castelo_branco, politecnica_cavado_ave,
     politecnica_coimbra, politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_setubal, politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
@@ -59,6 +59,11 @@ COLETORES = {
     "politecnica-castelo-branco": politecnica_castelo_branco,
     "politecnica-guarda": politecnica_guarda,
     "politecnica-cavado-ave": politecnica_cavado_ave,
+    "inesc-tec": inesc_tec,
+    "inesc-id": inesc_id,
+    "i3s": i3s,
+    "gimm": gimm,
+    "ieeta": ieeta,
 }
 
 

@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: trinta e uma fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: trinta e seis fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -65,6 +65,11 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Universidade Politécnica de Castelo Branco | 22/12/2026 |
 | Universidade Politécnica da Guarda | 22/12/2026 |
 | Universidade Politécnica do Cávado e do Ave | 22/12/2026 |
+| INESC TEC | 22/12/2026 |
+| INESC-ID | 22/12/2026 |
+| i3S | 22/12/2026 |
+| GIMM | 22/12/2026 |
+| IEETA (Universidade de Aveiro) | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 
