@@ -26,6 +26,14 @@ DATAS = ["data_abertura", "prazo", "primeira_vez_visto", "ultima_vez_visto"]
 VINCULOS = {"bolsa", "contrato", "docência", "outro", "a confirmar"}
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun",
          "jul", "ago", "set", "out", "nov", "dez"]
+MESES_EM_INGLES = ["jan", "feb", "mar", "apr", "may", "jun",
+                   "jul", "aug", "sep", "oct", "nov", "dec"]
+_MES = rf"(?P<{{0}}>{'|'.join(MESES_EM_INGLES)})[a-z]*\.?"
+# "14/12/2026", "30 November 2026", "15 Dec. 2026", "October 29, 2026", "November 30 th , 2026"
+DATA_EM_INGLES = re.compile(
+    r"\b(?:(?P<d1>\d{1,2})/(?P<m1>\d{1,2})/(?P<a1>\d{4})"
+    rf"|(?P<d2>\d{{1,2}}) {_MES.format('m2')} (?P<a2>\d{{4}})"
+    rf"|{_MES.format('m3')} (?P<d3>\d{{1,2}}) ?(?:st|nd|rd|th)? ?, ?(?P<a3>\d{{4}}))\b", re.I)
 # Nos centros, os contratos misturam investigadores com gestores, técnicos e assistentes.
 # Só os de investigação entram no observatório, incluindo os assistentes de investigação
 # (mas não os assistentes técnicos ou administrativos).
@@ -67,6 +75,17 @@ def ler_data(texto):
     """"12 de Novembro de 2026" ou "30 Outubro 2026" vira AAAA-MM-DD."""
     dia, mes, ano = texto.lower().replace(" de ", " ").split()
     return date(int(ano), MESES.index(mes[:3]) + 1, int(dia)).isoformat()
+
+
+def achar_datas_em_ingles(texto):
+    """Devolve todas as datas do texto, pela ordem em que aparecem, em AAAA-MM-DD."""
+    datas = []
+    for achada in DATA_EM_INGLES.finditer(texto):
+        dia, mes, ano = next(grupo for n in "123" if (
+            grupo := achada.group(f"d{n}", f"m{n}", f"a{n}"))[0])
+        mes = int(mes) if mes.isdigit() else MESES_EM_INGLES.index(mes[:3].lower()) + 1
+        datas.append(date(int(ano), mes, int(dia)).isoformat())
+    return datas
 
 
 def validar(vaga):

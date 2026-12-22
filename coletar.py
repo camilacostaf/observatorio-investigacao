@@ -15,8 +15,8 @@ from pathlib import Path
 
 import banco
 from coletores import (
-    catolica_iep, cecs, ces, ciencias, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
-    inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law, lnec,
+    catolica_iep, cecs, ces, champalimaud, ciencias, diario_republica, fct, gimm, i3s, ics,
+    ieeta, ihc, inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law, lnec,
     lusofona, minho, nova_fcsh, nova_fct, nova_ims, politecnica_beja, politecnica_braganca,
     politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
     politecnica_guarda, politecnica_lisboa, politecnica_santarem,
@@ -25,7 +25,7 @@ from coletores import (
 from coletores.apply import ABERTA, COIMBRA, NOVA_FCSH, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
-from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
+from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, ICVS, JUSGOV, LAB2PT
 from coletores.politecnica_porto import ESE, ESS
 from coletores.ulisboa_faculdades import EDUCACAO, IGOT, LETRAS, MEDICINA, PSICOLOGIA
 
@@ -50,6 +50,8 @@ COLETORES = {
     "lab2pt": LAB2PT,
     "cbma": CBMA,
     "cipsi": CIPSI,
+    "jusgov": JUSGOV,
+    "icvs": ICVS,
     "ulisboa": ulisboa,
     "tecnico": tecnico,
     "nova-fct": nova_fct,
@@ -76,6 +78,7 @@ COLETORES = {
     "inesc-id": inesc_id,
     "i3s": i3s,
     "gimm": gimm,
+    "champalimaud": champalimaud,
     "ieeta": ieeta,
     "lip": lip,
     "ipma": ipma,

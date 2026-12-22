@@ -256,6 +256,22 @@ FONTES = {
         "link": "https://www.iniav.pt/bolsas-estagios",
         "cobre": "Bolsas e concursos para investigadores.",
     },
+    "JusGov": {
+        "nome": "JusGov (Universidade do Minho)",
+        "link": "https://www.jusgov.uminho.pt/centre/vacancies/",
+        "cobre": "Bolsas do Centro de Investigação em Justiça e Governação.",
+    },
+    "ICVS": {
+        "nome": "ICVS (Universidade do Minho)",
+        "link": "https://icvs.uminho.pt/join-us/",
+        "cobre": "Bolsas e contratos do Instituto de Investigação em Ciências da Vida e Saúde.",
+    },
+    "Fundação Champalimaud": {
+        "nome": "Fundação Champalimaud",
+        "link": "https://www.fchampalimaud.org/open-positions",
+        "cobre": "Bolsas e contratos de investigação. Algumas vagas ficam abertas até serem "
+                 "preenchidas, sem data-limite.",
+    },
     "LNEC": {
         "nome": "LNEC",
         "link": "https://www.lnec.pt/careers/bic",

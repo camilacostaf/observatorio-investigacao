@@ -29,7 +29,7 @@ NOMES_DE_POLITECNICO = (
 NOMES_DE_CENTRO = (
     "INESC", "i3S", "GIMM", "LIP", "IPMA", "INIAV", "Instituto Nacional de Saúde",
     "Instituto Português do Mar", "Instituto Nacional de Investigação Agrária",
-    "Laboratório Nacional")
+    "Laboratório Nacional", "Fundação Champalimaud")
 NOMES_DE_PRIVADA = ("Universidade Católica", "Universidade Lusófona", "Fundação")
 
 

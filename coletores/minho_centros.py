@@ -1,10 +1,12 @@
-"""Coletores de quatro centros de investigação da Universidade do Minho.
+"""Coletores de seis centros de investigação da Universidade do Minho.
 
 As bolsas não passam pelo portal da universidade: cada centro publica as suas,
 com o seu próprio site. O que muda entre eles é só a função que lê a página.
 """
 
+import json
 import re
+import sys
 import time
 from dataclasses import dataclass
 from datetime import date
@@ -13,14 +15,15 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar, pagina_inesperada
+from coletores.comum import (
+    MESES_EM_INGLES, PAUSA_SEGUNDOS, achar_datas_em_ingles, criar_cliente, ler_data, limpar,
+    pagina_inesperada)
+from limpeza import CONTRATO_DO_MINHO
 
 BOLSA = re.compile(r"\bbolsas?\b(?! de interessados)|fellowship|research grant", re.I)
 CONTRATO = re.compile(r"contrata|investigador|assistente de investigação|bolsa de interessados|researcher|recrutamento", re.I)
-TECNICO = re.compile(r"técnic[oa]\b", re.I)
+TECNICO = re.compile(r"técnic[oa]\b|technician", re.I)
 DATA = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})")
-MESES_EM_INGLES = ["jan", "feb", "mar", "apr", "may", "jun",
-                   "jul", "aug", "sep", "oct", "nov", "dec"]
 # "para Licenciado em Engenharia Informática ou áreas afins"
 FORMACAO = re.compile(
     r"\bpara (licenciad|mestre|doutor)\w*(?:\(a\))?s? em (.+?)(?: ou (?:outras )?áreas? .+)?$", re.I)
@@ -152,6 +155,86 @@ def ler_cipsi(baixar, hoje):
         }
 
 
+JUSGOV_BOLSA = re.compile(
+    r"atribuição de \d+ \(\w+\) (bolsas? de .+?)"
+    r"(?:, (?:com o apoio|apoiad|financiad)|, do Centro|\.(?: |$)|$)", re.I)
+JUSGOV_PRAZO = re.compile(
+    r"(?:prazo de candidatura|data limite)[^:]*: ?(\d{1,2} de \w+ de \d{4})", re.I)
+
+
+def ler_jusgov(baixar, hoje):
+    endereco = "https://www.jusgov.uminho.pt/centre/vacancies/"
+    html = baixar(endereco)
+    pagina = ler_html(html)
+    passadas = pagina.find(string=re.compile("Past Opportunities"))
+    if not pagina.find(string=re.compile("Current Opportunities")) or not passadas:
+        raise pagina_inesperada("JusGov", html)
+    # As vagas atuais são as caixas que vêm antes do título "Past Opportunities".
+    for caixa in reversed(passadas.find_all_previous(class_="content-box-column")):
+        nome = limpar(caixa.select_one(".content-box-heading").text)
+        texto = limpar(caixa.select_one(".content-container").get_text(" "))
+        prazo = JUSGOV_PRAZO.search(texto)
+        prazo = ler_data(prazo[1]) if prazo else next(
+            iter(achar_datas_em_ingles(texto.partition("Deadline")[2])), "")
+        if not prazo:
+            print(f"AVISO: JusGov: vaga sem prazo legível: {nome[:100]}", file=sys.stderr)
+            continue
+        bolsa = JUSGOV_BOLSA.search(texto)
+        referencia = re.search(r"Refer(?:ência|ence): ?(\S+(?: ?\(\d+\))?)", texto)
+        referencia = referencia[1].replace(" ", "") if referencia else ""
+        area = re.search(r"Doutoramento em (.+?)(?: ou d|[,–.])", texto)
+        edital = next((a["href"] for a in caixa.select(".content-container a[href]")
+                       if "jusgov.uminho.pt" in a["href"]), endereco)
+        yield {
+            "chave": re.sub(r"[^a-z0-9]+", "-", (referencia or nome).lower()).strip("-"),
+            "titulo": (bolsa[1] if bolsa else nome) + (
+                f" (Ref. {referencia})" if referencia else ""),
+            "link_oficial": edital, "prazo": prazo, "area": area[1].strip() if area else "",
+        }
+
+
+ICVS_PRAZO = re.compile(r"submission of the applications, namely(.{5,40})"
+                        r"|(?:Dates for application|Applications): ?(.{5,60})", re.I)
+# "ICVS/EMED announces the award of 1 (one) Research Fellowship..." fica sem o começo.
+ICVS_COMECO = re.compile(
+    r"^.*?(?:award of|looking for|opening of a|recruitment of an?) (?:\d+ \(\w+\) )?", re.I)
+
+
+def ler_icvs(baixar, hoje):
+    endereco = "https://icvs.uminho.pt/wp-json/wp/v2/job?per_page=20"
+    anuncios = json.loads(baixar(endereco))
+    if not anuncios:
+        raise ValueError("ICVS: a lista veio vazia. Verificar o site.")
+    for anuncio in anuncios:
+        resumo, texto = (limpar(ler_html(anuncio[campo]["rendered"]).get_text(" "))
+                         for campo in ("excerpt", "content"))
+        achado = ICVS_PRAZO.search(f"{texto} {resumo}")
+        datas = achar_datas_em_ingles(achado[1] or achado[2]) if achado else []
+        titulo, _, referencia = resumo.partition(" | Ref. ")
+        titulo = re.split(r"\. |, within", ICVS_COMECO.sub("", titulo))[0].strip()
+        titulo = titulo[:1].upper() + titulo[1:]
+        if not datas:
+            # Vários anúncios antigos não têm prazo. Só os recentes merecem aviso.
+            if (date.fromisoformat(hoje) - date.fromisoformat(anuncio["date"][:10])).days < 45:
+                print(f"AVISO: ICVS: vaga sem prazo legível: {titulo[:100]}", file=sys.stderr)
+            continue
+        contrato = CONTRATO_DO_MINHO.search(texto)
+        referencia = referencia or (contrato.group() if contrato else "")
+        area = re.search(
+            r"scientific area(?: of|:) (.+?)(?:,| Project:| Dates| City:|\.)", texto, re.I)
+        grau = re.search(r"\bfor (master|bachelor)|(doctoral researcher)", titulo, re.I)
+        yield {
+            "chave": str(anuncio["id"]),
+            "titulo": f"{titulo} (Ref. {referencia})" if referencia else titulo,
+            "link_oficial": anuncio["link"],
+            "data_abertura": anuncio["date"][:10],
+            "prazo": datas[-1],
+            "area": area[1] if area else "",
+            "grau_exigido": {"master": "mestrado", "bachelor": "licenciatura"}.get(
+                (grau[1] or "").lower(), "doutoramento") if grau else "desconhecido",
+        }
+
+
 @dataclass(frozen=True)
 class Centro:
     FONTE: str
@@ -180,7 +263,8 @@ class Centro:
 
     def completar(self, anuncio, hoje):
         return {
-            "id": f"{self.prefixo}-{anuncio['link_oficial'].rstrip('/').split('/')[-1]}",
+            "id": f"{self.prefixo}-" + (
+                anuncio.get("chave") or anuncio["link_oficial"].rstrip("/").split("/")[-1]),
             "titulo": anuncio["titulo"],
             "instituicao": "Universidade do Minho",
             "unidade": self.unidade,
@@ -202,3 +286,7 @@ LAB2PT = Centro(
     "Lab2PT", "lab2pt", "Laboratório de Paisagens, Património e Território", ler_lab2pt)
 CBMA = Centro("CBMA", "cbma", "Centro de Biologia Molecular e Ambiental", ler_cbma)
 CIPSI = Centro("CIPsi", "cipsi", "Centro de Investigação em Psicologia", ler_cipsi)
+JUSGOV = Centro(
+    "JusGov", "jusgov", "Centro de Investigação em Justiça e Governação", ler_jusgov)
+ICVS = Centro(
+    "ICVS", "icvs", "Instituto de Investigação em Ciências da Vida e Saúde", ler_icvs)

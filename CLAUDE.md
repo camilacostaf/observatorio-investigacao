@@ -141,8 +141,7 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] NOVA FCSH, investigadores: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (sem prazos na lista, e quase todos são avisos do Diário, que já coletamos)
 - [x] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (desde 22/12/2026; docentes; a lista não mostra o prazo, que é calculado a partir do edital do Diário em PDF; se aparecer uma bolsa ou um investigador sem edital do Diário, o robô avisa e não a guarda)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
-- [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
-- [ ] Minho, centros por fazer: JusGov (https://www.jusgov.uminho.pt/centre/vacancies/, sem vagas abertas em 22/12/2026) e ICVS
+- [x] Minho, centros: Algoritmi, Lab2PT, CBMA, CIPsi, JusGov e ICVS (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou; no JusGov, só as caixas antes de "Past Opportunities"; o texto do ICVS traz nomes de orientadores, não guardar)
 - [!] Minho, CEB: o robots.txt bloqueia robôs de IA. Pedir autorização
 - [!] Minho, CMEMS: a ligação segura do site falhou em 22/12/2026. Tentar de novo
 - [!] Aveiro: https://www.ua.pt/pt/recrutamento (a página chega vazia e é montada por JavaScript; o robots.txt bloqueia /api/. Pedir autorização)
@@ -193,7 +192,7 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] INIAV: https://www.iniav.pt/bolsas-estagios e /procedimentos-concursais-e-de-mobilidade (desde 22/12/2026)
 - [!] INSA: https://www.insa.min-saude.pt/category/institucional/instrumentos-de-gestao/recrutamento/ (o robots.txt permite e o site responde ao computador da Camila, mas recusa os pedidos do GitHub com erro 403. Coletor pronto e desligado em `coletores/insa.py`. Não contornar; pedir autorização)
 - [x] LNEC: https://www.lnec.pt/careers/bic e /careers/application_c (desde 22/12/2026; a lista vem em JSON de /api/documents/, pedida como o navegador faz; a área das bolsas vem do aviso em PDF; não abrir as atas nem as listas de candidatos; já publicou um prazo em 2006)
-- [ ] Champalimaud: https://www.fchampalimaud.org/open-positions (a lista é montada por JavaScript)
+- [x] Champalimaud: https://www.fchampalimaud.org/open-positions (desde 22/12/2026; a lista vem em JSON, pedida como a página faz; algumas vagas não têm data-limite, "até ser preenchida"; a lista mantém vagas esquecidas, até de 2023, por isso só lemos as publicadas nos últimos 180 dias; os psicólogos com contrato ficam de fora pela regra `DE_INVESTIGACAO`)
 - [!] INL e LNEG: o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila
 
 ### Lote 6: privadas e fundações

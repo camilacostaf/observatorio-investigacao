@@ -45,7 +45,7 @@ REGRAS = [
               r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"
               r"|medicine|health sciences?|immunology|neurosciences?|neurology"),
     ({SOCIAIS}, r"ciencias sociais|sociolog\w*|antropolog\w*|psicolog\w*|economi\w*|gestao"
-                r"|direito|educacao|ciencias? politicas?|politicas publicas|jornalismo"
+                r"|direito|ciencias (juridicas|criminais)|educacao|ciencias? politicas?|politicas publicas|jornalismo"
                 r"|comunicacao|ciencias? da informacao|ciencias documentais|geografia|demografia|criminologia"
                 r"|relacoes internacionais|servico social|turismo|contabilidade|marketing"
                 r"|communication sciences?|estudos (de genero|urbanos|europeus)"),

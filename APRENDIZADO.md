@@ -793,3 +793,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Uma melhoria passou em todos os testes e não apareceu em produção, porque a coleta reutilizava o arquivo do dia. Encontrei a causa comparando o banco com o que eu esperava. Corrigi o dado bruto e criei uma recarga idempotente dos últimos sete dias, que não duplica nada.
+
+## Etapa 7, parte 25: JusGov, ICVS e Fundação Champalimaud (22/12/2026)
+
+### O que foi feito
+
+- Três fontes novas: os centros de Direito (JusGov) e de Saúde (ICVS) do Minho, e a Fundação Champalimaud. São 66 fontes.
+- No teste com os sites reais, a Champalimaud trouxe quatro bolsas. O JusGov e o ICVS não tinham vagas abertas nesse dia.
+- A correção da parte 24 funcionou na coleta oficial: as vagas do Diário já têm prazo no site.
+
+### Conceitos novos
+
+- **Testar com o passado:** quando uma fonte está sem vagas, um resultado de zero não prova que o coletor funciona. Rodei o leitor sobre a página de hoje, fingindo que era novembro, e ele encontrou as vagas que estavam abertas.
+- **Dado velho que parece atual:** a lista da Champalimaud ainda mostrava uma vaga de 2023. Estar na lista não prova que está aberta. Só contam as publicadas nos últimos 180 dias.
+- **Vaga sem data-limite:** "aberta até ser preenchida" é informação, e não uma falha. O prazo fica vazio, e a vaga sai do site quando sair da lista.
+- **POST:** pedido que leva dados no corpo, em vez de só um endereço. A página da Champalimaud usa um para dizer quantas vagas quer. Aqui serve só para ler.
+
+### Como eu explicaria numa entrevista
+
+> Duas das três fontes estavam vazias no dia em que as liguei. Para não confundir "sem vagas" com "coletor avariado", testei a leitura com datas anteriores, em que eu sabia que havia vagas abertas.
