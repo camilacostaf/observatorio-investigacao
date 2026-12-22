@@ -169,6 +169,26 @@ FONTES = {
                 "candidaturas-abertas/",
         "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
     },
+    "Universidade Politécnica de Santarém": {
+        "nome": "Universidade Politécnica de Santarém",
+        "link": "https://www.unisantarem.pt/idi/bolsas-de-investigacao/",
+        "cobre": "Só bolsas de investigação.",
+    },
+    "Universidade Politécnica de Castelo Branco": {
+        "nome": "Universidade Politécnica de Castelo Branco",
+        "link": "https://www.ipcb.pt/conhecer/recursos-humanos/concursos/",
+        "cobre": "Docentes e bolsas de investigação com candidaturas abertas.",
+    },
+    "Universidade Politécnica da Guarda": {
+        "nome": "Universidade Politécnica da Guarda",
+        "link": "https://recrutamento.politecnicoguarda.pt/processos-ativos",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
+    "Universidade Politécnica do Cávado e do Ave": {
+        "nome": "Universidade Politécnica do Cávado e do Ave",
+        "link": "https://ipca.pt/procedimentos-concursais/",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

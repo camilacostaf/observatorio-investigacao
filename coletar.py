@@ -16,8 +16,9 @@ from pathlib import Path
 import banco
 from coletores import (
     cecs, diario_republica, fct, ihc, iscte, leiria, minho, nova_fct,
-    politecnica_braganca, politecnica_coimbra, politecnica_lisboa, politecnica_setubal,
-    politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
+    politecnica_braganca, politecnica_castelo_branco, politecnica_cavado_ave,
+    politecnica_coimbra, politecnica_guarda, politecnica_lisboa, politecnica_santarem,
+    politecnica_setubal, politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
 from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
@@ -54,6 +55,10 @@ COLETORES = {
     "politecnica-braganca": politecnica_braganca,
     "politecnica-viana": politecnica_viana,
     "politecnica-setubal": politecnica_setubal,
+    "politecnica-santarem": politecnica_santarem,
+    "politecnica-castelo-branco": politecnica_castelo_branco,
+    "politecnica-guarda": politecnica_guarda,
+    "politecnica-cavado-ave": politecnica_cavado_ave,
 }
 
 

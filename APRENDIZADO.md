@@ -407,3 +407,27 @@
 ### Como eu explicaria numa entrevista
 
 > Um coletor passou em todos os testes e falhou na produção, porque o site não respondia ao servidor do GitHub. As outras fontes foram gravadas na mesma, e o aviso apareceu no registro. Testar o código não substitui observar onde ele roda.
+
+## Etapa 7, parte 9: Santarém, Castelo Branco, Guarda, Cávado e Ave (22/12/2026)
+
+### O que foi feito
+
+- `coletores/politecnica_santarem.py`, `coletores/politecnica_castelo_branco.py`, `coletores/politecnica_guarda.py` e `coletores/politecnica_cavado_ave.py`.
+- Entraram 4 vagas abertas: 2 do Cávado e Ave, 1 de Santarém e 1 de Castelo Branco. A Guarda não tinha nenhuma. São 178 testes no total.
+- A politécnica de Coimbra respondeu ao GitHub na segunda coleta oficial.
+
+### Conceitos novos
+
+- **HTML malformado:** no Cávado e Ave as etiquetas fecham fora de ordem, e o BeautifulSoup via as listas vazias. A saída foi cortar o texto em cada título de concurso e ler cada pedaço à parte.
+- **Reaproveitar código:** a Guarda usa o mesmo sistema de Leiria, então o coletor importa de lá a leitura das datas.
+- **Testar em outra data:** o coletor recebe o dia como parâmetro. Dá para perguntar o que ele leria em julho e conferir formatos que hoje não têm vaga aberta.
+
+### Decisões
+
+- Bolsa já anunciada, mas com candidaturas a partir de amanhã, só entra amanhã.
+- Prazo prorrogado: vale a data mais tarde.
+- Beja fica por fazer (o prazo só está nos PDF). Portalegre e Tomar dependem de autorização ou de decisão.
+
+### Como eu explicaria numa entrevista
+
+> A página tinha dezenas de vagas e o leitor de HTML devolvia zero, porque as etiquetas estavam fora de ordem. Em vez de confiar na estrutura, usei um marco que não falhava, o título de cada concurso, e testei com datas passadas para cobrir formatos que não apareciam naquele dia.

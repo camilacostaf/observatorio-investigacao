@@ -142,16 +142,22 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] Docentes e investigadores da UTAD e de Évora: falta localizar a página
 
 ### Lote 4: politécnicos
-Os oito já examinados apresentam-se como universidades: usar o nome atual e guardar o antigo aqui. No balanço, comparar "politécnicos" pela lista deste lote, não pelo nome.
+Todos os examinados apresentam-se como universidades: usar o nome atual e guardar o antigo aqui. No balanço, comparar "politécnicos" pela lista deste lote, não pelo nome.
 - [x] Leiria, hoje Universidade de Leiria e Oeste: https://recrutamento.ipleiria.pt/processos-ativos (desde 22/12/2026; uma bolsa pode sair em duas listas)
 - [x] Lisboa, hoje Universidade Politécnica de Lisboa: https://www.upl.pt/servicos/recursos-humanos/recrutamento/pessoal-docente e https://www.upl.pt/id-inovacao/bolsas/bolsas-de-investigacao (desde 22/12/2026; várias vagas sem prazo ficam de fora)
-- [~] Coimbra, hoje Universidade Politécnica de Coimbra: https://www.ipc.pt/sobre/rh/procedimentos-concursais/ (coletor pronto; em 22/12/2026 o site não respondeu ao GitHub, só ao computador da Camila. Se continuar, é bloqueio: não contornar, pedir autorização. Texto corrido, o código repete-se quando o concurso reabre)
+- [x] Coimbra, hoje Universidade Politécnica de Coimbra: https://www.ipc.pt/sobre/rh/procedimentos-concursais/ (desde 22/12/2026; o site não respondeu à primeira coleta do GitHub e respondeu à segunda. Se voltar a falhar sempre, pode ser bloqueio: não contornar, pedir autorização. Texto corrido, o código repete-se quando o concurso reabre)
 - [ ] Porto, hoje Universidade Técnica do Porto: a página central só tem dirigentes. As escolas ESE (https://www.ese.ipp.pt/anuncios/concursos) e ESS (https://www.ess.ipp.pt/e2s/recrutamento) publicam docentes e bolsas, mas sem prazo, e a ESE mantém em "abertos" uma bolsa de 2025. ISCAP e ESTG não tinham vagas de investigação em 22/12/2026; no ISEP não localizei a lista. O portal de candidaturas exige login e CAPTCHA: não usar
 - [x] Bragança, hoje Universidade Politécnica de Bragança: https://concursos.unipb.pt/ (desde 22/12/2026; a lista vem em JSON, pedida como o navegador faz; os docentes convidados estão noutro portal)
 - [x] Viana do Castelo, hoje Universidade Politécnica de Viana do Castelo: https://www.ipvc.pt/ipvc/servicos/recursos-humanos/procedimentos-concursais/ (desde 22/12/2026; editais sem prazo ficam de fora)
 - [x] Setúbal, hoje Universidade Politécnica de Setúbal: https://www.unips.pt/conhecer/organizacao/gestao-pessoas/recrutamento/candidaturas-abertas/ (desde 22/12/2026; sem vagas nossas nesse dia, conferir quando aparecer a primeira)
 - [ ] Viseu, hoje Universidade Politécnica de Viseu: https://univiseu.pt/rh-docpublicos/ (docentes sem prazo; falta localizar a lista de bolsas)
-- [ ] Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave
+- [x] Santarém, hoje Universidade Politécnica de Santarém: https://www.unisantarem.pt/idi/bolsas-de-investigacao/ (desde 22/12/2026; só bolsas; falta localizar os docentes)
+- [x] Castelo Branco, hoje Universidade Politécnica de Castelo Branco: https://www.ipcb.pt/conhecer/recursos-humanos/concursos/ (desde 22/12/2026; docentes e bolsas na mesma página)
+- [x] Guarda, hoje Universidade Politécnica da Guarda: https://recrutamento.politecnicoguarda.pt/processos-ativos (desde 22/12/2026; mesmo sistema de Leiria; zero é normal)
+- [x] Cávado e Ave, hoje Universidade Politécnica do Cávado e do Ave: https://ipca.pt/procedimentos-concursais/ (desde 22/12/2026; três listas; não abrir os PDF, bloqueados no robots.txt)
+- [ ] Beja, hoje Universidade Politécnica de Beja: https://www.ipbeja.pt/servicos/srh/Paginas/ProcedimentosConcursaisBolseiros.aspx (publica bolsas, uma em 21/12/2026, mas o prazo só está nos PDF; robots.txt pede 10 segundos)
+- [!] Portalegre, hoje Universidade Politécnica de Portalegre: o repositório https://pae.ipportalegre.pt tem no robots.txt "Disallow: /" para todos. Pedir autorização
+- [!] Tomar, hoje Universidade Politécnica de Tomar: https://portal2.ipt.pt (o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila)
 
 ### Lote 5: centros e laboratórios
 - [ ] INESC TEC: https://www.inesctec.pt/pt/oportunidades/listagem

@@ -25,7 +25,7 @@ REGRAS = [
                  r"|producao aquatica"),
     ({SOCIAIS, EXATAS}, r"antropologia biologica"),
     ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
-                   r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|ele(c)?trotecni\w*"
+                   r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|tecnologias industriais|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
                    r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
     ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
@@ -69,7 +69,8 @@ USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa", "Universidade da Bei
                          "NOVA FCT", "Universidade dos Açores",
                          "Universidade Politécnica de Coimbra",
                          "Universidade Politécnica de Bragança",
-                         "Universidade Politécnica de Viana do Castelo"}
+                         "Universidade Politécnica de Viana do Castelo",
+                         "Universidade Politécnica do Cávado e do Ave"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"

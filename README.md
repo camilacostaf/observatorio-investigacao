@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: vinte e seis fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: trinta e uma fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -57,10 +57,14 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Universidade Aberta | 22/12/2026 |
 | Universidade de Leiria e Oeste | 22/12/2026 |
 | Universidade Politécnica de Lisboa | 22/12/2026 |
-| Universidade Politécnica de Coimbra | a primeira coleta falhou em 22/12/2026 |
+| Universidade Politécnica de Coimbra | 22/12/2026 |
 | Universidade Politécnica de Bragança | 22/12/2026 |
 | Universidade Politécnica de Viana do Castelo | 22/12/2026 |
 | Universidade Politécnica de Setúbal | 22/12/2026 |
+| Universidade Politécnica de Santarém | 22/12/2026 |
+| Universidade Politécnica de Castelo Branco | 22/12/2026 |
+| Universidade Politécnica da Guarda | 22/12/2026 |
+| Universidade Politécnica do Cávado e do Ave | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 
