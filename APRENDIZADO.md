@@ -586,3 +586,20 @@ O Diário da República só mostra a edição do dia. Uma falha de um dia perde 
 ### Como eu explicaria numa entrevista
 
 > Quando uma fonte nova entrava, o aviso que já tínhamos do Diário da República passava a ser marcado como repetido dela. Se eu excluísse a fonte nova da comparação, a vaga sumia e parecia uma queda. Resolvi contando a vaga pela primeira fonte comparável que a mostrou, e escrevi um teste para esse caso.
+
+## Etapa 7, parte 14: pedidos de autorização (22/12/2026)
+
+### O que foi feito
+
+- Nove pedidos de autorização, um por instituição: INSA, "la Caixa", Aveiro, Portalegre, Algarve, Tomar, CEB, LNEG e INL. Estão num arquivo que não vai para o GitHub. O envio é meu.
+- Cada pedido diz o motivo certo: o servidor recusou, o robots.txt proíbe, ou só bloqueia robôs de IA.
+- Procurei os contactos no gov.pt, em documentos oficiais e na busca. Não usei o nosso robô nos sites que o limitam.
+
+### Conceitos novos
+
+- **Pedir em vez de contornar:** a autorização por escrito dá mais segurança do que um acesso disfarçado, que pode ser cortado a qualquer momento.
+- **`.gitignore` para correspondência:** nem tudo o que está na pasta do projeto deve ser público.
+
+### Como eu explicaria numa entrevista
+
+> Nove instituições recusavam ou limitavam robôs. Preparei um pedido para cada uma, a dizer o que o programa recolhe, com que frequência e o que não guarda, e deixei essas fontes desligadas até haver resposta.

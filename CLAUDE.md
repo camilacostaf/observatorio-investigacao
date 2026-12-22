@@ -91,6 +91,7 @@ O valor pago fica fora da primeira versão.
 - Verificar o `robots.txt` e os termos de cada site antes de programar o coletor.
 - Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia. Quem falhar tem só uma segunda tentativa, no fim da coleta.
 - Não contornar bloqueios, logins ou CAPTCHAs.
+- **Pedidos de autorização:** os textos e as respostas ficam em `pedidos-de-autorizacao.md`, só no computador da Camila. Quem envia é ela. Só ligar uma fonte `[!]` depois de um sim registado ali.
 - **LinkedIn:** não coletar, os termos proíbem robôs. Usar só para divulgar.
 - **Euraxess europeu:** o robots.txt bloqueia a busca. Pedir autorização ou acesso oficial.
 - **BEP:** confirmar o acesso. Avaliar o projeto de dados abertos https://empregopublico.github.io/ e a sua licença.

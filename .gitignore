@@ -28,3 +28,6 @@ desktop.ini
 # Gerado pelo gerar_site.py a partir do banco
 site/dados.json
 site/numeros.json
+
+# Cartas às instituições: correspondência da Camila, não é parte do código
+pedidos-de-autorizacao.md
