@@ -170,15 +170,23 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] LIP: https://www.lip.pt/?section=about&page=recruitment (desde 22/12/2026; os concursos vêm em JSON dentro da página; pode ter nomes de júri, não guardar; não assumir que tudo é Física)
 - [x] IPMA: https://www.ipma.pt/pt/recrutamento/bolsas/ e /investigacao/ (desde 22/12/2026; o RSS de bolsas não traz o prazo)
 - [x] INIAV: https://www.iniav.pt/bolsas-estagios e /procedimentos-concursais-e-de-mobilidade (desde 22/12/2026)
-- [x] INSA: https://www.insa.min-saude.pt/category/institucional/instrumentos-de-gestao/recrutamento/ (desde 22/12/2026)
+- [!] INSA: https://www.insa.min-saude.pt/category/institucional/instrumentos-de-gestao/recrutamento/ (o robots.txt permite e o site responde ao computador da Camila, mas recusa os pedidos do GitHub com erro 403. Coletor pronto e desligado em `coletores/insa.py`. Não contornar; pedir autorização)
 - [ ] LNEC: https://www.lnec.pt/careers/bic e /careers/application_c (em 22/12/2026 só tinham o título; falta ver como uma vaga aparece)
 - [ ] Champalimaud: https://www.fchampalimaud.org/open-positions (a lista é montada por JavaScript)
 - [!] INL e LNEG: o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila
 
 ### Lote 6: privadas e fundações
-- [ ] Católica: https://www.porto.ucp.pt/pt-pt/concursos-de-recrutamento e https://fch.lisboa.ucp.pt/pt-pt/concursos-de-recrutamento
-- [ ] Lusófona, Autónoma, Europeia, Portucalense, Fernando Pessoa, Lusíada
-- [ ] Gulbenkian, "la Caixa", FLAD, Francisco Manuel dos Santos, Fundação Oriente
+- [x] Católica, Instituto de Estudos Políticos: https://iep.lisboa.ucp.pt/pt-pt/concursos (desde 22/12/2026; um ou dois concursos por ano; não ler as listas de candidatos; robots.txt pede 10 segundos)
+- [ ] Católica, outras faculdades: as páginas centrais de concursos deram 404 em 22/12/2026. Medicina tem https://fm.ucp.pt/pt-pt/about-overview/apresentacao/despachos-e-concursos, sem prazos. As outras publicam nas notícias
+- [x] Lusófona: https://www.ulusofona.pt/api/search/vagas (desde 22/12/2026; a mesma chamada que a página /vagas faz; concursos internos de promoção ficam de fora)
+- [ ] Europeia: recrutamento num portal da Oracle, por examinar
+- [ ] Fernando Pessoa: https://www.ufp.pt/trabalhe-connosco/ (em 22/12/2026 só um assistente dentário, sem prazo na página)
+- [ ] Autónoma, Portucalense e Lusíada: não localizei página de vagas a partir da página inicial
+- [x] Gulbenkian: https://gulbenkian.pt/bolsas-lista/ (desde 22/12/2026; só os dois programas para investigar em Portugal, escolhidos à mão em `coletores/fundacoes.py`)
+- [x] Fundação Oriente: https://www.foriente.pt/a-fundacao/bolsas (desde 22/12/2026; doutoramento e investigação; abre de 1 a 31/01/2027)
+- [!] "la Caixa": o robots.txt permite, mas o site recusa o robô (erro 403). Coletor pronto e desligado em `coletores/fundacoes.py`. Não contornar; pedir autorização
+- [ ] FLAD: as bolsas que vi são para períodos nos EUA, fora do âmbito
+- [ ] Francisco Manuel dos Santos: não localizei bolsas nem vagas a partir da página inicial
 
 ### Dependem de autorização
 - [!] Euraxess

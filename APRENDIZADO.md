@@ -479,3 +479,27 @@
 ### Como eu explicaria numa entrevista
 
 > Seria fácil classificar tudo o que vem de um laboratório de física como Física. Olhei os anúncios e havia bolsas de ciência de dados sobre temas políticos. Preferi deixar "a confirmar" a criar um erro que ninguém ia notar no balanço.
+
+## Etapa 7, parte 12: privadas e fundações (22/12/2026)
+
+### O que foi feito
+
+- `coletores/lusofona.py`, `coletores/catolica_iep.py` e `coletores/fundacoes.py` (Gulbenkian e Fundação Oriente).
+- Entrou 1 vaga aberta, da Gulbenkian. As outras três fontes não tinham vagas nossas abertas nesse dia. As bolsas da Fundação Oriente abrem em 1 de janeiro.
+- O INSA saiu da coleta diária: o site recusou os pedidos do GitHub. A "la Caixa" também recusou o robô. São 228 testes e 43 fontes no total.
+
+### Conceitos novos
+
+- **Erro 403:** o servidor entendeu o pedido e recusou-o. É diferente de um site lento (tempo esgotado), que merece nova tentativa.
+- **O robots.txt não é tudo:** ele diz o que o dono permite, mas o servidor pode recusar na mesma. Valem as duas respostas, e a recusa ganha.
+- **A mesma página responde diferente conforme quem pede:** o INSA respondeu ao meu computador e recusou o GitHub. Testar só no computador não chega.
+- **Função que cria coletores:** as fundações diferem só nos programas e na forma de escrever as datas, por isso partilham o resto do código.
+
+### Decisões
+
+- Concursos internos de promoção da Lusófona ficam de fora, porque só aceitam quem já trabalha lá.
+- Das fundações, só entram bolsas de investigação em Portugal. Ficam de fora as de estudo, artes e estadias no estrangeiro.
+
+### Como eu explicaria numa entrevista
+
+> Dois sites recusaram o robô, apesar de o robots.txt permitir. Seria possível disfarçá-lo de navegador, mas preferi desligar essas fontes, registrar o motivo e pedir autorização.

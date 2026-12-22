@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: quarenta fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: quarenta e três fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -73,7 +73,10 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | LIP | 22/12/2026 |
 | IPMA | 22/12/2026 |
 | INIAV | 22/12/2026 |
-| Instituto Nacional de Saúde Doutor Ricardo Jorge | 22/12/2026 |
+| Universidade Lusófona | 22/12/2026 |
+| Católica, Instituto de Estudos Políticos | 22/12/2026 |
+| Fundação Calouste Gulbenkian | 22/12/2026 |
+| Fundação Oriente | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 

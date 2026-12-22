@@ -1,0 +1,122 @@
+{
+ "data": {
+  "count": 7,
+  "pages": 1,
+  "paging": 10,
+  "ads": [
+   {
+    "ad_start_date": "2026-12-18 00:00:00",
+    "ad_end_date": "2027-02-10 00:00:00",
+    "ad_ref": "20261217/001",
+    "ad_title": "Concurso Interno para Professor Associado na área disciplinar de Engenharia e Gestão Industrial da FE da Universidade Lusófona - Centro Univ. Lisboa",
+    "ad_intro": "Está aberto, a partir do dia 29.12.2026 até ao dia 10.02.2027, concurso interno de progressão à categoria de Professor A",
+    "type": {
+     "ad_type_id": 8,
+     "ad_type_name": "Concurso Interno",
+     "ad_type_name_en": "Open Call"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-12-16 00:00:00",
+    "ad_end_date": "2027-01-16 00:00:00",
+    "ad_ref": "20261216/001",
+    "ad_title": "Técnico/a Superior de Biblioteca",
+    "ad_intro": "Estamos à procura de um(a) Técnico(a) Superior de Biblioteca que queira contribuir para uma experiência de aprendizagem ",
+    "type": {
+     "ad_type_id": 6,
+     "ad_type_name": "Administrativo e Staff",
+     "ad_type_name_en": "Administrativo e Staff"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-12-11 00:00:00",
+    "ad_end_date": "2027-01-10 00:00:00",
+    "ad_ref": "20261211/001",
+    "ad_title": "O maior Hospital Pecuário da Península Ibérica procura Técnico/a de Manutenção Polivalente. Junte-se à nossa equipa!",
+    "ad_intro": "O Hospital Veterinário dedicado às espécies pecuárias, da Faculdade de Medicina Veterinária da Universidade Lusófona pro",
+    "type": {
+     "ad_type_id": 6,
+     "ad_type_name": "Administrativo e Staff",
+     "ad_type_name_en": "Administrativo e Staff"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-12-04 00:00:00",
+    "ad_end_date": "2026-12-31 00:00:00",
+    "ad_ref": "20261204/001",
+    "ad_title": "Serviço Integrado de Gestão de Alunos (SIGA)",
+    "ad_intro": "A Universidade Lusófona é um centro de excelência académica, comprometida com o desenvolvimento integral dos nossos alun",
+    "type": {
+     "ad_type_id": 6,
+     "ad_type_name": "Administrativo e Staff",
+     "ad_type_name_en": "Administrativo e Staff"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-12-03 00:00:00",
+    "ad_end_date": "2026-12-31 00:00:00",
+    "ad_ref": "20261203/001",
+    "ad_title": "Junta-te à equipa do SIGA - Serviço Integrado de Gestão de Alunos! Procuramos Alunos/as",
+    "ad_intro": "Se procuras uma oportunidade para desenvolver as tuas competências, ganhar experiência prática e ter um papel ativo na v",
+    "type": {
+     "ad_type_id": 6,
+     "ad_type_name": "Administrativo e Staff",
+     "ad_type_name_en": "Administrativo e Staff"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-11-20 00:00:00",
+    "ad_end_date": "2027-01-11 00:00:00",
+    "ad_ref": "20261119/001",
+    "ad_title": "Concurso Interno para Professor Associado na área disciplinar de Biotecnologia/Química da FE da Universidade Lusófona - Centro Univ. Lisboa",
+    "ad_intro": "Está aberto, a partir do dia 24.11.2026 até ao dia 11.01.2027, concurso interno de progressão à categoria de Professor A",
+    "type": {
+     "ad_type_id": 8,
+     "ad_type_name": "Concurso Interno",
+     "ad_type_name_en": "Open Call"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   },
+   {
+    "ad_start_date": "2026-04-28 00:00:00",
+    "ad_end_date": "2026-12-31 00:00:00",
+    "ad_ref": "20260428/001",
+    "ad_title": "Estágio (EXCLUSIVO PARA ALUNOS ULUSÓFONA - LISBOA/PORTO OU IPLUSO) - Comunicação Digital e Produção de Conteúdos",
+    "ad_intro": "•\tApoio à criação, produção e divulgação de conteúdos institucionais da Universidade Lusófona (Lisboa e Porto) e IPLUSO,",
+    "type": {
+     "ad_type_id": 10,
+     "ad_type_name": "Estágio (com bolsa educativa)",
+     "ad_type_name_en": "Internship"
+    },
+    "ies": {
+     "ad_ies_id": 1,
+     "ad_ies_name": "ULusófona - Centro Universitário Lisboa"
+    }
+   }
+  ]
+ },
+ "error": 0
+}

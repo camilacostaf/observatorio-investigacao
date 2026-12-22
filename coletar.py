@@ -15,13 +15,14 @@ from pathlib import Path
 
 import banco
 from coletores import (
-    cecs, diario_republica, fct, gimm, i3s, ieeta, ihc, inesc_id, inesc_tec, iniav, insa, ipma,
-    iscte, leiria, lip, minho, nova_fct,
+    catolica_iep, cecs, diario_republica, fct, gimm, i3s, ieeta, ihc, inesc_id, inesc_tec, iniav,
+    ipma, iscte, leiria, lip, lusofona, minho, nova_fct,
     politecnica_braganca, politecnica_castelo_branco, politecnica_cavado_ave,
     politecnica_coimbra, politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_setubal, politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
 from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
+from coletores.fundacoes import gulbenkian, oriente
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
 
 DADOS = Path(__file__).parent / "dados"
@@ -68,7 +69,12 @@ COLETORES = {
     "lip": lip,
     "ipma": ipma,
     "iniav": iniav,
-    "insa": insa,
+    # INSA (insa.py) e "la Caixa" (fundacoes.la_caixa) estão prontos, mas os sites recusam
+    # o robô com erro 403. Só entram aqui com autorização.
+    "lusofona": lusofona,
+    "catolica-iep": catolica_iep,
+    "gulbenkian": gulbenkian,
+    "oriente": oriente,
 }
 
 

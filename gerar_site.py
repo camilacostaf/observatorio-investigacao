@@ -229,11 +229,25 @@ FONTES = {
         "link": "https://www.iniav.pt/bolsas-estagios",
         "cobre": "Bolsas e concursos para investigadores.",
     },
-    "Instituto Nacional de Saúde Doutor Ricardo Jorge": {
-        "nome": "Instituto Nacional de Saúde Doutor Ricardo Jorge",
-        "link": "https://www.insa.min-saude.pt/category/institucional/instr"
-                "umentos-de-gestao/recrutamento/",
-        "cobre": "Bolsas e concursos para investigadores.",
+    "Universidade Lusófona": {
+        "nome": "Universidade Lusófona",
+        "link": "https://www.ulusofona.pt/vagas",
+        "cobre": "Docentes, investigadores e bolsas.",
+    },
+    "Católica, Instituto de Estudos Políticos": {
+        "nome": "Católica, Instituto de Estudos Políticos",
+        "link": "https://iep.lisboa.ucp.pt/pt-pt/concursos",
+        "cobre": "Só este instituto. As outras faculdades da Católica ainda não estão cobertas.",
+    },
+    "Fundação Calouste Gulbenkian": {
+        "nome": "Fundação Calouste Gulbenkian",
+        "link": "https://gulbenkian.pt/bolsas-gulbenkian/",
+        "cobre": "Só as bolsas para investigar em Portugal.",
+    },
+    "Fundação Oriente": {
+        "nome": "Fundação Oriente",
+        "link": "https://www.foriente.pt/a-fundacao/bolsas",
+        "cobre": "Bolsas de doutoramento e de investigação.",
     },
 }
 
