@@ -24,6 +24,7 @@ from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
+from coletores.ulisboa_faculdades import EDUCACAO, IGOT, LETRAS, MEDICINA, PSICOLOGIA
 
 DADOS = Path(__file__).parent / "dados"
 ESPERA_SEGUNDOS = 60  # antes de tentar de novo as fontes que falharam
@@ -75,6 +76,11 @@ COLETORES = {
     "catolica-iep": catolica_iep,
     "gulbenkian": gulbenkian,
     "oriente": oriente,
+    "letras": LETRAS,
+    "educacao": EDUCACAO,
+    "igot": IGOT,
+    "medicina": MEDICINA,
+    "psicologia": PSICOLOGIA,
 }
 
 

@@ -30,7 +30,7 @@ REGRAS = [
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
                    r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
     ({SOCIAIS, HUMANIDADES}, r"ciencias sociais e humanas"),
-    ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
+    ({HUMANIDADES}, r"ciencias da linguagem|humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
                     r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
                     r"|musica|teatro|cinema|danca|patrimonios?|museolog\w*|traducao|teologia"
                     r"|religi\w*|etica|poetica|hermeneutica"

@@ -249,6 +249,32 @@ FONTES = {
         "link": "https://www.foriente.pt/a-fundacao/bolsas",
         "cobre": "Bolsas de doutoramento e de investigação.",
     },
+    "ULisboa, Faculdade de Letras (bolsas)": {
+        "nome": "ULisboa, Faculdade de Letras (bolsas)",
+        "link": "https://www.letras.ulisboa.pt/pt/investigacao/investigar-em-le"
+                "tras/bolsas-de-investigacao",
+        "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
+    },
+    "ULisboa, Instituto de Educação (bolsas)": {
+        "nome": "ULisboa, Instituto de Educação (bolsas)",
+        "link": "https://www.ie.ulisboa.pt/recrutamento",
+        "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
+    },
+    "ULisboa, Instituto de Geografia e Ordenamento do Território (bolsas)": {
+        "nome": "ULisboa, Instituto de Geografia e Ordenamento do Território (bolsas)",
+        "link": "https://www.igot.ulisboa.pt/recrutamento",
+        "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
+    },
+    "ULisboa, Faculdade de Medicina (bolsas)": {
+        "nome": "ULisboa, Faculdade de Medicina (bolsas)",
+        "link": "https://www.medicina.ulisboa.pt/fmul/organizacao/recrutamento/bolsas/",
+        "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
+    },
+    "ULisboa, Faculdade de Psicologia (bolsas)": {
+        "nome": "ULisboa, Faculdade de Psicologia (bolsas)",
+        "link": "https://www.psicologia.ulisboa.pt/sobre/rh/bolsas/",
+        "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

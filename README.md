@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: quarenta e três fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: quarenta e oito fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -77,6 +77,11 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Católica, Instituto de Estudos Políticos | 22/12/2026 |
 | Fundação Calouste Gulbenkian | 22/12/2026 |
 | Fundação Oriente | 22/12/2026 |
+| ULisboa, Faculdade de Letras (bolsas) | 22/12/2026 |
+| ULisboa, Instituto de Educação (bolsas) | 22/12/2026 |
+| ULisboa, Instituto de Geografia e Ordenamento do Território (bolsas) | 22/12/2026 |
+| ULisboa, Faculdade de Medicina (bolsas) | 22/12/2026 |
+| ULisboa, Faculdade de Psicologia (bolsas) | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 

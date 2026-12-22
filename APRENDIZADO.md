@@ -503,3 +503,26 @@
 ### Como eu explicaria numa entrevista
 
 > Dois sites recusaram o robô, apesar de o robots.txt permitir. Seria possível disfarçá-lo de navegador, mas preferi desligar essas fontes, registrar o motivo e pedir autorização.
+
+## Etapa 7, parte 13: bolsas das faculdades de Lisboa (22/12/2026)
+
+### O que foi feito
+
+- `coletores/ulisboa_faculdades.py`, com cinco fontes: Letras, Instituto de Educação, IGOT, Medicina e Psicologia.
+- Entraram 2 bolsas abertas, as duas do IGOT. São 245 testes e 48 fontes no total.
+- NOVA FCSH, ICS-ULisboa, CES e ISCSP foram conferidos e continuam por fazer: ou não mostram prazo, ou não tinham vagas.
+
+### Conceitos novos
+
+- **Uma função para ler, outra para decidir:** cada faculdade tem a sua função que só lê a página. As regras (é bolsa? está aberta hoje?) ficam num lugar só, iguais para todas.
+- **`yield`:** a função entrega um anúncio de cada vez, em vez de montar a lista inteira antes de devolver.
+- **Data incompleta:** em "20 de dezembro a 5 de janeiro de 2027", o ano da abertura não está escrito. Se a abertura ficar depois do prazo, só pode ser do ano anterior.
+
+### Decisões
+
+- Das faculdades, só lemos bolsas. Os docentes já vêm do portal central, e ler dos dois lados contaria a mesma vaga duas vezes.
+- As bolsas do IGOT ficam com a área "a confirmar": geografia humana é ciência social, geografia física é ciência natural, e a lista não diz qual é.
+
+### Como eu explicaria numa entrevista
+
+> O portal central da universidade parecia completo, mas nenhuma das bolsas das faculdades estava lá. Comparei as duas listas antes de programar, e por isso acrescentei só o que faltava, sem duplicar.
