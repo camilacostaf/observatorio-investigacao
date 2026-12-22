@@ -109,9 +109,9 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] FCT / AI²: https://www.fct.pt/concursos/ (desde 22/12/2026; só bolsas e emprego científico; zero é normal fora de época)
 
 ### Lote 2: ciências sociais e humanidades (diferencial)
-- [ ] ICS-ULisboa: https://www.ics.ulisboa.pt/info/concursos (robots.txt permite, com espera de 10 segundos; em 22/12/2026 as quatro secções diziam "Neste momento não há processos a decorrer"; falta ver como uma vaga aberta aparece)
+- [x] ICS-ULisboa: https://www.ics.ulisboa.pt/info/concursos (desde 22/12/2026; bolsas e contratos a termo, os de carreira vêm do portal da ULisboa e do Diário; texto corrido, conferir quando aparecer a primeira vaga; os títulos trazem o nome de quem coordena, não guardar)
 - [x] CIES, DINÂMIA'CET, CEI e CIS (Iscte): pelos dois portais do Iscte, ver Lote 3. O endereço cies.iscte.pt tem o certificado inválido
-- [ ] CES: https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios (robots.txt permite esta página; em 22/12/2026 não mostrava nenhuma vaga, falta ver como uma aparece)
+- [x] CES: https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios (desde 22/12/2026; zero é normal; conferir quando aparecer a primeira vaga; a descrição traz o nome de quem coordena, não guardar)
 - [!] CEIS20 (Coimbra): www.uc.pt recusa o robô (erro 403). Não contornar
 - [x] IHC: https://ihc.fcsh.unl.pt/oportunidades/ (desde 22/12/2026; mantém vencidas na lista)
 - [ ] CICS.NOVA: sem página de vagas, saem entre as notícias
@@ -125,7 +125,8 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] Lisboa: https://www.ulisboa.pt/info/recrutamento (desde 22/12/2026; o robots.txt pede 10 segundos entre pedidos)
 - [x] Técnico, bolsas: https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/ (desde 22/12/2026; a tabela tem o nome do responsável, não guardar)
 - [x] Lisboa, bolsas publicadas só nas faculdades: Letras, Instituto de Educação, IGOT, Medicina e Psicologia (desde 22/12/2026; ver `coletores/ulisboa_faculdades.py`; docentes e investigadores vêm do portal central)
-- [ ] Lisboa, faculdades por fazer: ISCSP (https://www.iscsp.ulisboa.pt/pt/investigacao/apoios-a-investigacao/bolsas-de-i-d, sem prazo na lista), Ciências, ISEG e Direito (não localizei a lista de bolsas a partir da página inicial)
+- [!] ISCSP: https://www.iscsp.ulisboa.pt/pt/investigacao/apoios-a-investigacao/bolsas-de-i-d (o prazo só está nos PDF de /uploads/, bloqueado no robots.txt. Pedir autorização)
+- [ ] Lisboa, faculdades por fazer: Ciências, ISEG e Direito (não localizei a lista de bolsas a partir da página inicial)
 - [x] NOVA FCT: https://www.fct.unl.pt/recrutamento/concursos-abertos (desde 22/12/2026; docentes e investigadores; robots.txt pede 10 segundos)
 - [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (conferido de novo em 22/12/2026: sem prazos, e quase todos são avisos do Diário, que já coletamos; robots.txt pede 15 segundos)
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)

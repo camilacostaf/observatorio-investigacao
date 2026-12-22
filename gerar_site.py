@@ -92,6 +92,17 @@ FONTES = {
         "link": "https://cipsi.uminho.pt/oportunidades",
         "cobre": "Bolsas e contratos do centro, na Universidade do Minho.",
     },
+    "CES": {
+        "nome": "Centro de Estudos Sociais (CES)",
+        "link": "https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios",
+        "cobre": "Bolsas e contratos de investigação do centro, na Universidade de Coimbra.",
+    },
+    "ICS-ULisboa": {
+        "nome": "Instituto de Ciências Sociais da Universidade de Lisboa (ICS)",
+        "link": "https://www.ics.ulisboa.pt/info/concursos",
+        "cobre": "Bolsas e contratos a termo. Os concursos de carreira vêm do portal da "
+                 "Universidade de Lisboa e do Diário da República.",
+    },
     "Universidade de Lisboa": {
         "nome": "Universidade de Lisboa",
         "link": "https://www.ulisboa.pt/info/recrutamento",

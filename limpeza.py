@@ -6,6 +6,7 @@ várias: fica com todas as que aceita.
 
 import re
 import unicodedata
+from datetime import date
 
 A_CONFIRMAR = "a confirmar"
 EXATAS = "Ciências exatas e naturais"
@@ -64,6 +65,7 @@ AREA_NA_FRASE = re.compile(
     r"(?:, (?:da|do|na|no|em regime|com ênfase)\b| do Departamento\b|\.| \(Ref\.|;|$)", re.I)
 
 # CTTI-PI-49/26-ISISE(1) no Diário, CTTI-PI-49-26-ISISE(1) noutros lugares
+DE_CARREIRA = re.compile(r"indeterminado|carreira|auxiliar|principal|coordenador|promoção", re.I)
 CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
 
 # (Ref. Edital n.º 1220/2026) ou (Ref. Aviso n.º 25721/2025/2)
@@ -111,6 +113,31 @@ def so_letras_e_numeros(texto):
     return re.sub(r"[^a-z0-9]", "", simplificar(texto))
 
 
+def juntar_contratos_do_ics(vagas):
+    """Os contratos a termo do ICS-ULisboa saem no site do instituto e no Diário.
+
+    O site não diz o número do ato. Ligamos cada ato a um contrato que surgiu na mesma
+    quinzena, um para um: o par pode trocar entre vagas gémeas, mas a contagem fica certa.
+    """
+    def dia(vaga):
+        return date.fromisoformat(vaga["primeira_vez_visto"])
+
+    livres = [v for v in vagas if v["fonte"] == "ICS-ULisboa" and v["vinculo"] == "contrato"]
+    repetidas = {}
+    for ato in vagas:
+        if not (ato["id"].startswith("dr-")
+                and ato["instituicao"] == "Universidade de Lisboa"
+                and ato["vinculo"] == "contrato"
+                and "Instituto de Ciências Sociais" in (ato["unidade"] or "")
+                and not DE_CARREIRA.search(ato["titulo"])):
+            continue
+        par = next((v for v in livres if abs((dia(v) - dia(ato)).days) <= 15), None)
+        if par:
+            livres.remove(par)
+            repetidas[ato["id"]] = par["id"]
+    return repetidas
+
+
 def achar_repetidas(vagas):
     """Liga cada ato do Diário da República à mesma vaga no site da universidade.
 
@@ -128,7 +155,7 @@ def achar_repetidas(vagas):
         ato = ATO_DO_DIARIO.search(v["titulo"])
         if ato and v["fonte"] in USAM_NUMERO_DO_DIARIO:
             por_ato[(ato.group(1).lower(), ato.group(2), ato.group(3))] = v["id"]
-    repetidas = {}
+    repetidas = juntar_contratos_do_ics(vagas)
     # O mesmo contrato do Minho pode sair no portal, no site do centro e no Diário.
     # A referência é igual, só a pontuação muda. Fica o que informa mais.
     por_contrato = {}

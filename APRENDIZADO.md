@@ -603,3 +603,26 @@ O Diário da República só mostra a edição do dia. Uma falha de um dia perde 
 ### Como eu explicaria numa entrevista
 
 > Nove instituições recusavam ou limitavam robôs. Preparei um pedido para cada uma, a dizer o que o programa recolhe, com que frequência e o que não guarda, e deixei essas fontes desligadas até haver resposta.
+
+## Etapa 7, parte 15: CES e ICS-ULisboa (22/12/2026)
+
+### O que foi feito
+
+- Coletores do CES e do ICS-ULisboa. Hoje os dois estão sem vagas, e a coleta real leu zero, como as páginas dizem.
+- Para saber como uma vaga aparece, usei versões antigas das páginas, guardadas pelo Internet Archive.
+- O ISCSP ficou de fora: o prazo só está em PDF, numa pasta que o robots.txt bloqueia. Há um pedido escrito para lá também.
+- São 50 fontes e 279 testes.
+
+### Conceitos novos
+
+- **Internet Archive:** guarda cópias antigas de páginas públicas. Serve para testar um coletor quando o site está vazio.
+- **Resumo (hash):** transforma um título de 600 letras num código curto. O mesmo título dá sempre o mesmo código, e um diferente dá outro.
+- **Um para um:** cada aviso do Diário só pode ser explicado por um contrato do ICS. Sem isso, um contrato esconderia vários avisos.
+
+### Limite conhecido
+
+O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que surgiram (15 dias). O par pode trocar, mas a contagem fica certa.
+
+### Como eu explicaria numa entrevista
+
+> Dois sites importantes estavam sem vagas, e eu não tinha com que testar. Fui buscar versões antigas das páginas ao Internet Archive, escrevi o coletor com elas e pus avisos para o caso de o formato mudar.

@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: quarenta e oito fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: cinquenta fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
