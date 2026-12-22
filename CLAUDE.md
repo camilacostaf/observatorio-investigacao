@@ -77,6 +77,7 @@ O valor pago fica fora da primeira versão.
 - Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
+- **Assistentes de investigação entram, como contrato, em todas as fontes** (decisão da Camila, 22/12/2026). Assistentes técnicos e administrativos não. A regra comum é `DE_INVESTIGACAO`, em `coletores/comum.py`.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - **Consulta nova:** um arquivo `.sql` em `consultas/`, chamado em `observatorio.py`. Nas análises, instituição nova que cair em "Outras" pede um nome nas listas desse arquivo.

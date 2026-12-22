@@ -49,9 +49,9 @@ def ler_lista(html, lista, hoje):
             titulo += f", projeto {projeto[1].rstrip(' .')}" if projeto else ""
             referencia = codigo[1]
         else:
-            cargo = re.search(r"Investigador(?:/a)? \w+", descricao)
+            cargo = re.search(r"Investigador(?:/a)? \w+|Assistente de [Ii]nvestigação", descricao)
             if not cargo or not DE_INVESTIGACAO.search(descricao):
-                continue  # técnicos e assistentes
+                continue  # técnicos e assistentes técnicos
             area = re.search(r"área científica (?:INIAV, I\. ?P\., )?(?:de |da )?(.+?), n[oa] ",
                              descricao)
             area = area[1] if area else "a confirmar"

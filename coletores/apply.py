@@ -18,6 +18,7 @@ MAXIMO_DE_PAGINAS = 50  # evita um ciclo sem fim se o site mudar
 VINCULOS = {
     "bolsas": "bolsa",
     "investigadores": "contrato",
+    "investigador": "contrato",  # "Investigador de nível inicial", em Coimbra
     "docentes": "docência",
     "pessoal": "outro",  # pessoal técnico e administrativo
     "corpo": "outro",

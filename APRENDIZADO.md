@@ -626,3 +626,20 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Dois sites importantes estavam sem vagas, e eu não tinha com que testar. Fui buscar versões antigas das páginas ao Internet Archive, escrevi o coletor com elas e pus avisos para o caso de o formato mudar.
+
+## Etapa 7, parte 16: assistentes de investigação (22/12/2026)
+
+### O que foi feito
+
+- A regra comum dos centros passou a aceitar "assistente de investigação" e "research assistant". Antes, essas vagas entravam pelo Diário, pelo Porto e pelo Iscte, mas ficavam de fora em dez coletores.
+- Em Coimbra, o tipo "Investigador de nível inicial" passou a ser contrato. Antes iria para "a confirmar".
+- Visitei os sites para ver o efeito: hoje não havia nenhuma vaga dessas aberta. Os números não mudam, mas a regra fica igual em todas as fontes.
+
+### Conceitos novos
+
+- **Critério igual em todas as fontes:** se a mesma vaga conta numa fonte e não conta noutra, a comparação mede o nosso critério, e não o mercado.
+- **Uma regra num só lugar:** o Iscte tinha a sua própria versão da regra. Agora todos usam a mesma.
+
+### Como eu explicaria numa entrevista
+
+> Percebi que um contrato de assistente de investigação era contado numa universidade e ignorado num laboratório. Passei a regra para um só lugar, testei com exemplos que devem e não devem entrar e medi o efeito nos sites reais: naquele dia, zero.

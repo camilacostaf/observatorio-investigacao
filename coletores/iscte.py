@@ -11,7 +11,8 @@ from datetime import date
 
 from bs4 import BeautifulSoup
 
-from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar
+from coletores.comum import (
+    DE_INVESTIGACAO, PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar)
 
 # A situação vem escrita em cada cartão. Só guardamos as abertas.
 ABERTA = re.compile(r"Prazo de candidaturas até (\d{1,2} de \w+ de \d{4})")
@@ -31,8 +32,6 @@ SECOES = {
     "Bolsas 3º ciclo": "bolsa",
     "Bolsas de I&D": "bolsa",
 }
-# Na secção de gestão também aparecem lugares de investigação.
-INVESTIGACAO = re.compile(r"investigador|assistente de investigação|research(er| assistant)", re.I)
 
 AREA_NO_TITULO = re.compile(
     r"\báreas? (?:disciplinar(?:es)?|científicas?) (?:de|da|do|em) (.+?)"
@@ -74,7 +73,8 @@ class Iscte:
     def ler_cartao(self, cartao, vinculo, prazo, hoje):
         link = cartao.select_one(".title a")
         titulo = limpar(link.text)
-        if vinculo == "outro" and INVESTIGACAO.search(titulo):
+        # Na secção de gestão também aparecem lugares de investigação.
+        if vinculo == "outro" and DE_INVESTIGACAO.search(titulo):
             vinculo = "contrato"
         # Centro, número de lugares e referência, separados por ícones. O centro pode faltar.
         detalhes = [limpar(t) for t in cartao.select_one(".subhead").stripped_strings]
