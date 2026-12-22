@@ -697,3 +697,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > O prazo de uma fonte só existia dentro de um PDF. Testei três editais antes de programar e descobri dois formatos de data. O robô lê o documento na memória, extrai só o necessário e descarta o resto, porque ali havia dados pessoais.
+
+## Etapa 7, parte 20: ESE e ESS do Politécnico do Porto (22/12/2026)
+
+### O que foi feito
+
+- Duas fontes novas: as bolsas da Escola Superior de Educação e da Escola Superior de Saúde do Porto. São 57 fontes.
+- No teste com os sites reais, a ESS trouxe uma bolsa e a ESE nenhuma. A ESE mostra duas em "Concursos abertos", mas os editais dizem que uma fechou em outubro e a outra em 2025.
+- A leitura de PDF saiu do coletor de Beja para um arquivo comum, `coletores/editais.py`.
+- Corrigida uma falha do coletor de Beja, que já estava no ar: um PDF protegido interromperia a coleta dessa fonte. Não chegou a acontecer.
+
+### Conceitos novos
+
+- **Texto sujo de PDF:** alguns editais devolvem "1 1 /202 6" em vez de "11/2026". O robô tira todos os espaços antes de procurar o prazo.
+- **Identificador estável:** se o `id` levasse o prazo, uma prorrogação pareceria uma vaga nova e inflaria o balanço. Ele leva a data de abertura, que não muda.
+- **O documento oficial vence a página:** quando a página diz "aberto" e o edital diz outra coisa, vale o edital.
+
+### Como eu explicaria numa entrevista
+
+> Um site listava como abertas bolsas que já tinham fechado. Passei a ler o prazo no documento oficial e juntei a leitura de PDF num módulo usado por três fontes, testado com frases reais de onze editais.

@@ -26,6 +26,7 @@ from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
+from coletores.politecnica_porto import ESE, ESS
 from coletores.ulisboa_faculdades import EDUCACAO, IGOT, LETRAS, MEDICINA, PSICOLOGIA
 
 DADOS = Path(__file__).parent / "dados"
@@ -89,6 +90,8 @@ COLETORES = {
     "lisbon-public-law": lisbon_public_law,
     "isep": isep,
     "politecnica-beja": politecnica_beja,
+    "ese": ESE,
+    "ess": ESS,
     "politecnica-santarem-docentes": politecnica_santarem_docentes,
 }
 

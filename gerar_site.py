@@ -303,6 +303,18 @@ FONTES = {
         "link": "https://www.isep.ipp.pt/New/ViewNew/5672",
         "cobre": "Só bolsas de investigação. Os docentes não vêm desta página.",
     },
+    "ESE do Porto (bolsas)": {
+        "nome": "Escola Superior de Educação do Porto (bolsas)",
+        "link": "https://www.ese.ipp.pt/anuncios/concursos/bolsas-de-investigacao-1/"
+                "bolsas-de-investigacao",
+        "cobre": "Só bolsas de investigação. O prazo e a área vêm do edital em PDF.",
+    },
+    "ESS do Porto (bolsas)": {
+        "nome": "Escola Superior de Saúde do Porto (bolsas)",
+        "link": "https://www.ess.ipp.pt/e2s/recrutamento/bolsas-de-investigacao/"
+                "bolsas-de-investigacao",
+        "cobre": "Só bolsas de investigação. O prazo e a área vêm do edital em PDF.",
+    },
     "Universidade Politécnica de Beja (bolsas)": {
         "nome": "Universidade Politécnica de Beja (bolsas)",
         "link": "https://www.ipbeja.pt/servicos/srh/Paginas/"
