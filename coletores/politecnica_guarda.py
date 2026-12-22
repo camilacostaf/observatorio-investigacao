@@ -16,22 +16,27 @@ ENDERECO = "https://recrutamento.politecnicoguarda.pt/processos-ativos"
 FONTE = "Universidade Politécnica da Guarda"
 ACEITA_ZERO = True  # sem concursos, a página diz isso por escrito
 
-FORA = re.compile(r"técnic[oa]|assistente operacional|dirigente|direção|chefe|mobilidade", re.I)
-VINCULOS = [("bolsa", r"bolsa"), ("docência", r"professor|docente|assistente convidad"),
+# O "Título de Especialista" é um título académico, não uma vaga.
+FORA = re.compile(r"técnic[oa]|assistente operacional|dirigente|direção|chefe|mobilidade"
+                  r"|título de especialista", re.I)
+# Uma "bolsa de recrutamento" é uma lista de candidatos a docente, não uma bolsa.
+VINCULOS = [("bolsa", r"bolsa(?! de (?:recrutamento|interessados))"),
+            ("docência", r"professor|docente|assistente convidad"),
             ("contrato", r"investigador|doutorad")]
 
 
-def ler_lista(html, hoje):
+def ler_lista(html, hoje, instituicao=FONTE, fonte=FONTE, endereco=ENDERECO,
+              prefixo="upg"):
     links = BeautifulSoup(html, "html.parser").select("a[href*='recruitment_process_id=']")
     if not links and SEM_CONCURSOS not in html:
-        raise pagina_inesperada(FONTE, html)
+        raise pagina_inesperada(fonte, html)
     vagas = {}
     for link in links:
         anuncio = link  # as datas podem estar dentro do link ou ao lado dele
         while anuncio and not anuncio.select_one(".application_end_date"):
             anuncio = anuncio.parent
         if not anuncio or len(anuncio.select(".application_end_date")) != 1:
-            raise pagina_inesperada(FONTE, html)
+            raise pagina_inesperada(fonte, html)
         abertura = ler_dia(anuncio, "application_begin_date")
         prazo = ler_dia(anuncio, "application_end_date")
         titulo = limpar(anuncio.select_one("h3").text)
@@ -40,19 +45,19 @@ def ler_lista(html, hoje):
         numero = re.search(r"recruitment_process_id=(\d+)", link["href"])[1]
         codigo = re.match(r"(PC\w+[-_]\d{4})\s*[-_–]\s*(.+)", titulo)
         vagas[numero] = {
-            "id": f"upg-{numero}",
+            "id": f"{prefixo}-{numero}",
             "titulo": f"{codigo[2]} (Ref. {codigo[1]})" if codigo else titulo,
-            "instituicao": FONTE,
+            "instituicao": instituicao,
             "unidade": "",
-            "cidade": "",  # tem uma escola em Seia
+            "cidade": "",  # têm escolas em mais de uma cidade
             "vinculo": next((v for v, padrao in VINCULOS if re.search(padrao, titulo, re.I)),
                             "a confirmar"),
             "area": "a confirmar",
             "grau_exigido": "desconhecido",
             "data_abertura": abertura,
             "prazo": prazo,
-            "link_oficial": urljoin(ENDERECO, link["href"]),
-            "fonte": FONTE,
+            "link_oficial": urljoin(endereco, link["href"]),
+            "fonte": fonte,
             "primeira_vez_visto": hoje,
             "ultima_vez_visto": hoje,
         }

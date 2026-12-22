@@ -160,12 +160,13 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] Bragança, hoje Universidade Politécnica de Bragança: https://concursos.unipb.pt/ (desde 22/12/2026; a lista vem em JSON, pedida como o navegador faz; os docentes convidados estão noutro portal)
 - [x] Viana do Castelo, hoje Universidade Politécnica de Viana do Castelo: https://www.ipvc.pt/ipvc/servicos/recursos-humanos/procedimentos-concursais/ (desde 22/12/2026; editais sem prazo ficam de fora)
 - [x] Setúbal, hoje Universidade Politécnica de Setúbal: https://www.unips.pt/conhecer/organizacao/gestao-pessoas/recrutamento/candidaturas-abertas/ (desde 22/12/2026; sem vagas nossas nesse dia, conferir quando aparecer a primeira)
-- [ ] Viseu, hoje Universidade Politécnica de Viseu: https://univiseu.pt/rh-docpublicos/ (docentes sem prazo; falta localizar a lista de bolsas)
-- [x] Santarém, hoje Universidade Politécnica de Santarém: https://www.unisantarem.pt/idi/bolsas-de-investigacao/ (desde 22/12/2026; só bolsas; falta localizar os docentes)
+- [ ] Viseu, hoje Universidade Politécnica de Viseu: https://univiseu.pt/rh-docpublicos/ (docentes sem prazo; o separador "Bolsas de Investigação" dessa página estava vazio em 22/12/2026; ver de novo de tempos em tempos)
+- [x] Santarém, hoje Universidade Politécnica de Santarém: https://www.unisantarem.pt/idi/bolsas-de-investigacao/ (desde 22/12/2026; só bolsas)
+- [x] Santarém, docentes: https://recrutamento.ipsantarem.pt/processos-ativos (desde 22/12/2026; mesmo sistema da Guarda; o "Título de Especialista" não é vaga; zero é normal. Quando aparecer o primeiro docente, ver se ele repete um edital do Diário)
 - [x] Castelo Branco, hoje Universidade Politécnica de Castelo Branco: https://www.ipcb.pt/conhecer/recursos-humanos/concursos/ (desde 22/12/2026; docentes e bolsas na mesma página)
 - [x] Guarda, hoje Universidade Politécnica da Guarda: https://recrutamento.politecnicoguarda.pt/processos-ativos (desde 22/12/2026; mesmo sistema de Leiria; zero é normal)
 - [x] Cávado e Ave, hoje Universidade Politécnica do Cávado e do Ave: https://ipca.pt/procedimentos-concursais/ (desde 22/12/2026; três listas; não abrir os PDF, bloqueados no robots.txt)
-- [ ] Beja, hoje Universidade Politécnica de Beja: https://www.ipbeja.pt/servicos/srh/Paginas/ProcedimentosConcursaisBolseiros.aspx (publica bolsas, uma em 21/12/2026, mas o prazo só está nos PDF; robots.txt pede 10 segundos)
+- [ ] Beja, hoje Universidade Politécnica de Beja: https://www.ipbeja.pt/servicos/srh/Paginas/ProcedimentosConcursaisBolseiros.aspx (publica bolsas, uma em 21/12/2026, mas o prazo só está no edital em PDF, que o robots.txt permite ler. Falta a Camila decidir se o projeto passa a ler PDF; a página da bolsa traz o nome de quem a publicou, não guardar; robots.txt pede 10 segundos)
 - [!] Portalegre, hoje Universidade Politécnica de Portalegre: o repositório https://pae.ipportalegre.pt tem no robots.txt "Disallow: /" para todos. Pedir autorização
 - [!] Tomar, hoje Universidade Politécnica de Tomar: https://portal2.ipt.pt (o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila)
 

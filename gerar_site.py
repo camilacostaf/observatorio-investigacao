@@ -303,6 +303,11 @@ FONTES = {
         "link": "https://www.isep.ipp.pt/New/ViewNew/5672",
         "cobre": "Só bolsas de investigação. Os docentes não vêm desta página.",
     },
+    "Universidade Politécnica de Santarém (docentes)": {
+        "nome": "Universidade Politécnica de Santarém (docentes)",
+        "link": "https://recrutamento.ipsantarem.pt/processos-ativos",
+        "cobre": "Docentes e investigadores. As bolsas vêm de outra página da universidade.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

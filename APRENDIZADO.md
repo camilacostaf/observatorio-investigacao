@@ -662,3 +662,20 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Um site publicava prazos sem o ano. Em vez de deixar o campo vazio ou supor o ano atual, defini uma regra explícita, a data mais próxima do dia da coleta, e testei os casos da virada do ano.
+
+## Etapa 7, parte 18: docentes de Santarém (22/12/2026)
+
+### O que foi feito
+
+- Nova fonte: o portal de docentes da Universidade Politécnica de Santarém. São 54 fontes. Hoje não tem vagas.
+- Na Guarda, uma "bolsa de recrutamento" de docentes deixaria de ser bem classificada: contaria como bolsa de investigação. Corrigido antes de acontecer.
+- Viseu e Beja ficaram por fazer. Em Viseu, a lista de bolsas está vazia. Em Beja, o prazo só está dentro do edital em PDF.
+
+### Conceitos novos
+
+- **Reaproveitar código:** Santarém usa o mesmo sistema da Guarda. Em vez de copiar o coletor, a função passou a receber o nome e o endereço da instituição. Uma correção serve para as duas.
+- **Aberto não quer dizer vaga:** o único processo aberto era a candidatura ao Título de Especialista, até 2028. É um título académico, e não um lugar para trabalhar.
+
+### Como eu explicaria numa entrevista
+
+> Duas instituições usavam o mesmo sistema, então transformei o que mudava entre elas em parâmetros. Ao testar com a página real, descobri que o único processo "aberto" não era uma vaga e criei uma regra para isso.
