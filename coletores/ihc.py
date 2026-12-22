@@ -42,7 +42,7 @@ def ler_lista(html, hoje):
         vagas.append({
             "id": "ihc-" + link["href"].rstrip("/").split("/")[-1],
             "titulo": titulo,
-            "instituicao": "Universidade Nova de Lisboa",
+            "instituicao": "Universidade NOVA de Lisboa",
             "unidade": "Instituto de História Contemporânea",
             "cidade": "",
             "vinculo": descobrir_vinculo(titulo),

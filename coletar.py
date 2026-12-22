@@ -17,7 +17,7 @@ import banco
 from coletores import (
     catolica_iep, cecs, ces, ciencias, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
     inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law,
-    lusofona, minho, nova_fct, politecnica_beja, politecnica_braganca,
+    lusofona, minho, nova_fcsh, nova_fct, politecnica_beja, politecnica_braganca,
     politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
     politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_santarem_docentes, politecnica_setubal, politecnica_viana, tecnico, uac,
@@ -90,6 +90,7 @@ COLETORES = {
     "lisbon-public-law": lisbon_public_law,
     "isep": isep,
     "politecnica-beja": politecnica_beja,
+    "nova-fcsh": nova_fcsh,
     "ese": ESE,
     "ess": ESS,
     "politecnica-santarem-docentes": politecnica_santarem_docentes,

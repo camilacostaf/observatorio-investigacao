@@ -303,6 +303,12 @@ FONTES = {
         "link": "https://www.isep.ipp.pt/New/ViewNew/5672",
         "cobre": "Só bolsas de investigação. Os docentes não vêm desta página.",
     },
+    "NOVA FCSH (bolsas)": {
+        "nome": "NOVA FCSH, Faculdade de Ciências Sociais e Humanas (bolsas)",
+        "link": "https://www.fcsh.unl.pt/faculdade/concursos_para_bolseiros/",
+        "cobre": "Bolsas dos centros da faculdade, como o CICS.NOVA, o IPRI e o CESEM. "
+                 "As do IHC vêm do site do instituto.",
+    },
     "ESE do Porto (bolsas)": {
         "nome": "Escola Superior de Educação do Porto (bolsas)",
         "link": "https://www.ese.ipp.pt/anuncios/concursos/bolsas-de-investigacao-1/"

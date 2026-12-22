@@ -23,7 +23,7 @@ def test_le_a_vaga_ate_o_ultimo_dia():
     comum.validar(vaga)
     assert vaga["titulo"] == "Investigador/a Júnior — Projecto PETROSINES"
     assert (vaga["prazo"], vaga["vinculo"], vaga["area"]) == ("2026-10-30", "contrato", "História")
-    assert vaga["instituicao"] == "Universidade Nova de Lisboa"
+    assert vaga["instituicao"] == "Universidade NOVA de Lisboa"
 
 
 def test_vaga_vencida_que_continua_na_lista_fica_de_fora():

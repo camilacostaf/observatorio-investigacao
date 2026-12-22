@@ -716,3 +716,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Um site listava como abertas bolsas que já tinham fechado. Passei a ler o prazo no documento oficial e juntei a leitura de PDF num módulo usado por três fontes, testado com frases reais de onze editais.
+
+## Etapa 7, parte 21: bolsas da NOVA FCSH (22/12/2026)
+
+### O que foi feito
+
+- Fonte nova: as bolsas da Faculdade de Ciências Sociais e Humanas da NOVA. São 58 fontes.
+- No teste com o site real vieram duas bolsas abertas: Ciência Política (IPRI) e Arqueologia (IEM). A página mostrava outras duas, que fecharam em 18/12.
+- O CICS.NOVA fica coberto por essa página e pelo Diário da República. O Instituto de Sociologia do Porto continua sem página de vagas localizada.
+- O nome "Universidade NOVA de Lisboa" passou a ser escrito igual em todas as fontes.
+
+### Conceitos novos
+
+- **Fonte que reúne outras:** uma página da faculdade cobre vários centros de uma vez. É menos código para manter do que um coletor por centro.
+- **Sobreposição entre fontes:** as bolsas do IHC poderiam sair nas duas páginas. O coletor da faculdade as deixa de fora, para não contar duas vezes.
+- **Nome padronizado:** "Nova" e "NOVA" seriam duas instituições diferentes numa contagem em SQL.
+
+### Como eu explicaria numa entrevista
+
+> Antes de escrever um coletor para cada centro de investigação, procurei a página que reunia todos. Depois tratei a sobreposição com uma fonte que já existia, para a mesma bolsa não ser contada duas vezes.

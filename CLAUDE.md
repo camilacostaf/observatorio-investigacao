@@ -116,9 +116,9 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] CES: https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios (desde 22/12/2026; zero é normal; conferir quando aparecer a primeira vaga; a descrição traz o nome de quem coordena, não guardar)
 - [!] CEIS20 (Coimbra): www.uc.pt recusa o robô (erro 403). Não contornar
 - [x] IHC: https://ihc.fcsh.unl.pt/oportunidades/ (desde 22/12/2026; mantém vencidas na lista)
-- [ ] CICS.NOVA: sem página de vagas, saem entre as notícias
+- [x] CICS.NOVA: pelas bolsas da NOVA FCSH (ver Lote 3) e pelo Diário, no caso dos investigadores. As notícias do centro (https://www.cics.nova.fcsh.unl.pt/wp-json/wp/v2/noticia) repetem essas vagas, mas uma bolsa do polo de Évora, em março de 2026, tinha o edital só ali: conferir de tempos em tempos
 - [!] CRIA: o site recusa o robô (erro 403). Não contornar; pedir autorização. As bolsas do CRIA-Iscte entram pelo Iscte
-- [ ] Instituto de Sociologia da U.Porto: https://isociologia.up.pt/ (robots.txt permite; não localizei página de vagas a partir da página inicial)
+- [ ] Instituto de Sociologia da U.Porto: https://isociologia.up.pt/ (conferido de novo em 22/12/2026: o menu, a página inicial e o mapa do site não têm página de vagas)
 - [x] CECS (Minho): API do WordPress em https://www.cecs.uminho.pt/wp-json/wp/v2/posts (desde 22/12/2026; o servidor não envia o certificado intermediário, ver `comum.py`)
 - [ ] ICS (Minho): https://www.ics.uminho.pt/pt/Extensao/Paginas/Oportunidades-no-ICS.aspx (em 22/12/2026 só mostrava anúncios antigos, sem ano)
 - [ ] Plataforma 9: https://plataforma9.com/financiamento.htm (agregador: serve para conferir se perdemos vagas; decidir com a Camila se vira fonte)
@@ -133,7 +133,8 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] ISEG: sem lista única, as bolsas saem entre as notícias dos centros. ADVANCE e CEsA sem bolsas abertas em 22/12/2026; o CSG (https://csg.rc.iseg.ulisboa.pt/vacancies/) tem o certificado vencido, tentar de novo
 - [ ] Direito, outros centros: no CIDP (https://www.cidp.pt/) não localizei lista de bolsas de investigação
 - [x] NOVA FCT: https://www.fct.unl.pt/recrutamento/concursos-abertos (desde 22/12/2026; docentes e investigadores; robots.txt pede 10 segundos)
-- [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (conferido de novo em 22/12/2026: sem prazos, e quase todos são avisos do Diário, que já coletamos; robots.txt pede 15 segundos)
+- [x] NOVA FCSH, bolsas: https://www.fcsh.unl.pt/faculdade/concursos_para_bolseiros/ (desde 22/12/2026; bolsas de todos os centros, com área e prazo na lista; as do IHC ficam de fora porque já vêm do site dele; robots.txt pede 15 segundos, e lemos uma página só)
+- [ ] NOVA FCSH, investigadores: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (sem prazos na lista, e quase todos são avisos do Diário, que já coletamos). A página de docentes, /concursos_para_docentes/, está por examinar
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
 - [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
