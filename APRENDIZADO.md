@@ -457,3 +457,25 @@
 ### Como eu explicaria numa entrevista
 
 > Precisava ler só as vagas abertas entre mais de mil, sem sobrecarregar o site. Usei a numeração sequencial e um critério de parada. O primeiro limite parecia bom e perdia uma vaga em dezesseis. Só descobri porque medi além do ponto onde o programa parava.
+
+## Etapa 7, parte 11: LIP e laboratórios do Estado (22/12/2026)
+
+### O que foi feito
+
+- `coletores/lip.py`, `coletores/ipma.py`, `coletores/iniav.py` e `coletores/insa.py`.
+- Entraram 6 vagas abertas: 3 do INSA, 2 do LIP e 1 do IPMA. O INIAV não tinha nenhuma nesse dia. São 210 testes no total.
+
+### Conceitos novos
+
+- **JSON dentro do HTML:** a página do LIP traz os concursos num bloco de dados que o navegador usa para desenhar a lista. Lemos esse bloco em vez do visual.
+- **RSS incompleto:** o IPMA oferece um RSS de bolsas, mas sem o prazo. Formato mais simples não serve se falta o campo essencial.
+- **Contagem como prova:** no IPMA, o coletor compara quantos prazos há na página com quantos anúncios leu. Se diferirem, interrompe.
+
+### Decisões
+
+- A área das vagas do LIP só entra quando o anúncio a diz. É um laboratório de física, mas tem bolsas de informática e de ciências sociais computacionais.
+- INL e LNEG bloqueiam robôs de IA: ficam à espera de decisão. LNEC e Champalimaud ficam por fazer.
+
+### Como eu explicaria numa entrevista
+
+> Seria fácil classificar tudo o que vem de um laboratório de física como Física. Olhei os anúncios e havia bolsas de ciência de dados sobre temas políticos. Preferi deixar "a confirmar" a criar um erro que ninguém ia notar no balanço.

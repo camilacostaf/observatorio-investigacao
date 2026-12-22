@@ -167,8 +167,13 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [ ] ITQB: https://www.itqb.unl.pt/jobs/ (em 22/12/2026 a lista chegava vazia e a página da vaga só tinha o título, sem prazo)
 - [ ] Ipatimup: https://www.ipatimup.pt/emprego (a página é montada por JavaScript; parte das vagas sai no i3S)
 - [x] IEETA: https://www.ieeta.pt/join-us/ (desde 22/12/2026; só bolsas; primeira fonte de Aveiro)
-- [ ] INL, LIP (o Algoritmi está no Lote 3)
-- [ ] Champalimaud, LNEC, LNEG, IPMA, INIAV, INSA
+- [x] LIP: https://www.lip.pt/?section=about&page=recruitment (desde 22/12/2026; os concursos vêm em JSON dentro da página; pode ter nomes de júri, não guardar; não assumir que tudo é Física)
+- [x] IPMA: https://www.ipma.pt/pt/recrutamento/bolsas/ e /investigacao/ (desde 22/12/2026; o RSS de bolsas não traz o prazo)
+- [x] INIAV: https://www.iniav.pt/bolsas-estagios e /procedimentos-concursais-e-de-mobilidade (desde 22/12/2026)
+- [x] INSA: https://www.insa.min-saude.pt/category/institucional/instrumentos-de-gestao/recrutamento/ (desde 22/12/2026)
+- [ ] LNEC: https://www.lnec.pt/careers/bic e /careers/application_c (em 22/12/2026 só tinham o título; falta ver como uma vaga aparece)
+- [ ] Champalimaud: https://www.fchampalimaud.org/open-positions (a lista é montada por JavaScript)
+- [!] INL e LNEG: o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila
 
 ### Lote 6: privadas e fundações
 - [ ] Católica: https://www.porto.ucp.pt/pt-pt/concursos-de-recrutamento e https://fch.lisboa.ucp.pt/pt-pt/concursos-de-recrutamento

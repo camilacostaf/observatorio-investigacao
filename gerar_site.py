@@ -214,6 +214,27 @@ FONTES = {
         "link": "https://www.ieeta.pt/join-us/",
         "cobre": "Só bolsas de investigação.",
     },
+    "LIP": {
+        "nome": "LIP",
+        "link": "https://www.lip.pt/?section=about&page=recruitment",
+        "cobre": "Bolsas e contratos de investigação.",
+    },
+    "IPMA": {
+        "nome": "IPMA",
+        "link": "https://www.ipma.pt/pt/recrutamento/bolsas/",
+        "cobre": "Bolsas e concursos para investigadores.",
+    },
+    "INIAV": {
+        "nome": "INIAV",
+        "link": "https://www.iniav.pt/bolsas-estagios",
+        "cobre": "Bolsas e concursos para investigadores.",
+    },
+    "Instituto Nacional de Saúde Doutor Ricardo Jorge": {
+        "nome": "Instituto Nacional de Saúde Doutor Ricardo Jorge",
+        "link": "https://www.insa.min-saude.pt/category/institucional/instr"
+                "umentos-de-gestao/recrutamento/",
+        "cobre": "Bolsas e concursos para investigadores.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.
