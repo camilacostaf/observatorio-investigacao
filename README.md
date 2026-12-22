@@ -112,7 +112,9 @@ A coleta oficial roda todos os dias no GitHub Actions e grava em `dados/`. No co
 | `coletores/` | um arquivo por sistema ou fonte, mais o formato comum |
 | `limpeza.py` | regras de área científica, vagas técnicas e repetidas |
 | `banco.py` | estrutura do banco e regras do histórico |
-| `gerar_site.py` | escolhe as vagas abertas e gera `site/dados.json` |
+| `gerar_site.py` | escolhe as vagas abertas e gera os dados do site |
+| `observatorio.py` | roda as consultas e resume as vagas por trimestre |
+| `consultas/` | as perguntas do observatório em SQL, uma por arquivo |
 | `site/` | páginas do site, em HTML, CSS e JavaScript simples |
 | `dados/brutos/` | o que cada fonte mostrou em cada dia |
 | `dados/observatorio.db` | banco SQLite com todas as vagas já vistas |

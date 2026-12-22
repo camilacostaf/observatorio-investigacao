@@ -6,7 +6,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", "gerar_site.py", "limpeza.py", ".github/workflows/publicar.yml"]
+    paths: ["site/**", "gerar_site.py", "limpeza.py", "observatorio.py", "consultas/**", ".github/workflows/publicar.yml"]
   workflow_dispatch:
 
 permissions:

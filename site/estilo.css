@@ -9,6 +9,11 @@
   --campo: #76848f;
   --acao: #17477e;
   --urgente: #b3261e;
+  /* Cores dos gráficos, conferidas para daltonismo. Só para marcas, nunca para texto. */
+  --bolsa: #257de0;
+  --contrato: #f47230;
+  --docencia: #00b894;
+  --outro: #9aa5af;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -81,6 +86,42 @@ td { font-variant-numeric: tabular-nums; }
 .texto h2 { font-size: 1.25rem; }
 .texto p { margin-top: 12px; }
 
+.periodo { display: grid; gap: 4px; max-width: 280px; margin-top: 24px; font-size: 0.875rem; font-weight: 600; }
+.periodo[hidden] { display: none; }
+.grafico { margin-top: 48px; max-width: 800px; }
+.grafico h2 { font-size: 1.25rem; }
+.grafico > p { margin-top: 4px; max-width: 65ch; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; margin-block: 16px 12px; font-size: 0.875rem; }
+.legenda li { display: flex; align-items: center; gap: 8px; }
+.legenda li::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--marca); }
+[data-vinculo="bolsa"] { --marca: var(--bolsa); }
+[data-vinculo="contrato"] { --marca: var(--contrato); }
+[data-vinculo="docência"] { --marca: var(--docencia); }
+[data-vinculo="outro"] { --marca: var(--outro); }
+
+.inteira { display: flex; gap: 2px; height: 28px; }
+.inteira span { flex-basis: 0; border-radius: 4px; background: var(--marca); color: var(--texto); padding-left: 8px; font-size: 0.875rem; font-weight: 600; line-height: 28px; }
+.inteira [data-vinculo="bolsa"] { color: #fff; }
+
+.barras { margin-top: 12px; }
+.linha { display: grid; grid-template-columns: 232px minmax(0, 1fr); align-items: center; min-height: 36px; }
+.linha:hover, .linha:focus-visible { background: var(--faixa); }
+.trilho { display: flex; align-items: center; gap: 8px; border-left: 1px solid var(--campo); padding-right: 64px; }
+.barra { display: flex; gap: 2px; height: 20px; min-width: 3px; flex-shrink: 0; }
+.barra span { flex-basis: 0; flex-grow: 1; background: var(--marca); }
+.barra span:last-child { border-radius: 0 4px 4px 0; }
+.valor { font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+details { margin-top: 12px; }
+summary { color: var(--acao); cursor: pointer; padding-block: 8px; width: fit-content; }
+details .rolar { margin-top: 8px; }
+details table { min-width: 480px; }
+caption { text-align: left; font-size: 0.875rem; color: var(--suave); padding-bottom: 8px; }
+details .numero { padding-right: 16px; }
+
+.dica { position: fixed; z-index: 1; padding: 8px 12px; background: var(--fundo); border: 1px solid var(--campo); border-radius: 4px; font-size: 0.875rem; pointer-events: none; max-width: 280px; }
+.dica [data-vinculo] { border-left: 3px solid var(--marca); padding-left: 8px; }
+
 footer { margin-top: 64px; padding-block: 24px 48px; font-size: 0.875rem; color: var(--suave); }
 footer p { max-width: 80ch; }
 footer p + p { margin-top: 8px; }
@@ -93,4 +134,5 @@ footer p + p { margin-top: 8px; }
   .dia time { font-size: 1.375rem; }
   .sem-prazo { padding-right: 0; }
   .vaga { display: block; }
+  .linha { grid-template-columns: 1fr; padding-block: 6px; }
 }

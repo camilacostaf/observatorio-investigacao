@@ -526,3 +526,32 @@
 ### Como eu explicaria numa entrevista
 
 > O portal central da universidade parecia completo, mas nenhuma das bolsas das faculdades estava lá. Comparei as duas listas antes de programar, e por isso acrescentei só o que faltava, sem duplicar.
+
+## Etapa 8, parte 1: primeiros números do observatório (22/12/2026)
+
+### O que foi feito
+
+- Pasta `consultas/`, com cinco perguntas em SQL, uma por arquivo.
+- `observatorio.py`, que roda as consultas por trimestre, e a página `site/numeros.html`, com quatro gráficos e as tabelas.
+- Primeiro retrato, com 215 vagas: 143 bolsas (66,5%), 53 de docência (24,7%) e 19 contratos (8,8%). Engenharia aceita 12 dos 19 contratos.
+- Mediana de dias para concorrer: 17 nas bolsas, 21 nos contratos e 47 na docência.
+- São 267 testes no total. Conferi os totais e as medianas também em Python, sem SQL, e deram iguais.
+
+### Conceitos novos
+
+- **`GROUP BY`:** junta as linhas com o mesmo valor e faz uma conta por grupo.
+- **`WITH`:** dá nome a um resultado intermediário, para ler a consulta por passos.
+- **Função de janela (`ROW_NUMBER() OVER`):** numera as linhas dentro de cada grupo sem as juntar. É como achamos a vaga do meio.
+- **Mediana:** o valor que fica no meio. Um concurso de 60 dias puxa a média para cima, mas quase não mexe na mediana.
+- **Função Python dentro do SQL:** `tipo_de_instituicao()` foi escrita em Python e usada na consulta.
+- **Viés de estoque:** quem olha num dia só vê mais as vagas que ficam abertas muito tempo.
+
+### Decisões
+
+- Não fiz gráfico de grau exigido (desconhecido em quase todas) nem de cidade (falta em cerca de um terço).
+- Os politécnicos são agrupados pela origem, não pelo nome atual.
+- Os gráficos são HTML e CSS simples, sem biblioteca.
+
+### Como eu explicaria numa entrevista
+
+> O primeiro gráfico dizia que dois terços das vagas são bolsas. Antes de publicar, perguntei o que poderia enganar: a docência fica aberta 47 dias e as bolsas 17, então num retrato de um dia a docência aparece mais do que devia. Escrevi isso na própria página.

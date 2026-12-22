@@ -13,6 +13,7 @@ from contextlib import closing
 from pathlib import Path
 
 import banco
+import observatorio
 
 RAIZ = Path(__file__).parent
 
@@ -359,6 +360,10 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     with closing(banco.abrir(RAIZ / "dados" / "observatorio.db")) as conexao:
         dados = montar_dados(conexao)
+        numeros = observatorio.montar_resumos(conexao)
     destino = RAIZ / "site" / "dados.json"
     destino.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
     print(f"{len(dados['vagas'])} vagas abertas de {len(dados['fontes'])} fontes em {destino.name}")
+    destino = RAIZ / "site" / "numeros.json"
+    destino.write_text(json.dumps(numeros, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(numeros['trimestres'])} trimestre(s) em {destino.name}")

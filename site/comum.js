@@ -1,4 +1,4 @@
-// Funções usadas pelas duas páginas.
+// Funções usadas pelas páginas do site.
 
 export async function carregarDados() {
   const resposta = await fetch("dados.json", { cache: "no-cache" });

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Números | Observatório das vagas de investigação</title>
+  <meta name="description" content="Quantas vagas de investigação em Portugal são bolsas, contratos ou docência, por área e tipo de instituição.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="numeros.js" type="module"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="nome" href="index.html">Observatório das vagas de investigação</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Vagas</a>
+      <a href="numeros.html" aria-current="page">Números</a>
+      <a href="fontes.html">Fontes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Que vínculo oferece a investigação em Portugal?</h1>
+    <p class="resumo" id="resumo">A carregar os números…</p>
+    <label class="periodo" id="periodo" hidden>Período <select></select></label>
+
+    <div id="graficos" hidden>
+      <section class="grafico">
+        <h2>Bolsa, contrato ou docência</h2>
+        <div id="vinculos"></div>
+      </section>
+      <section class="grafico">
+        <h2>Por área científica</h2>
+        <p id="frase-areas"></p>
+        <div id="areas"></div>
+        <p class="notas">Uma vaga que aceita várias áreas conta em todas, por isso a soma das áreas passa do total de vagas.</p>
+      </section>
+      <section class="grafico">
+        <h2>Por tipo de instituição</h2>
+        <p>Os antigos institutos politécnicos, que hoje usam o nome de universidade, estão no seu grupo de origem.</p>
+        <div id="instituicoes"></div>
+      </section>
+      <section class="grafico">
+        <h2>Dias para concorrer</h2>
+        <p>Metade das vagas dá este número de dias ou menos, da abertura ao prazo (mediana).</p>
+        <div id="dias"></div>
+        <p class="notas" id="nota-dias"></p>
+      </section>
+
+      <div class="texto">
+        <h2>Como ler estes números</h2>
+        <p id="cobertura"></p>
+        <p><strong>São anúncios, não pessoas.</strong> Um anúncio com dois lugares conta uma vez. E a vaga publicada não diz quem foi contratado, nem se alguém foi.</p>
+        <p><strong>As fontes não cobrem o país todo.</strong> A <a href="fontes.html">lista de fontes</a> mostra o que entra. As instituições que faltam podem ter outro perfil.</p>
+        <p><strong>O primeiro retrato favorece os prazos longos.</strong> No dia em que uma fonte entra, vemos as vagas que já estavam abertas. Uma vaga aberta durante mais tempo tem mais hipóteses de estar entre elas, e é o caso da docência. O peso das bolsas deve estar, por isso, um pouco subestimado.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Projeto independente, sem ligação às instituições listadas. As consultas SQL por trás destes gráficos estão no <a href="https://github.com/camilacostaf/observatorio-investigacao/tree/main/consultas">GitHub</a>. Código desenvolvido com o Claude Code. Encontrou um erro? <a href="https://github.com/camilacostaf/observatorio-investigacao/issues">Avise aqui</a>.</p>
+  </footer>
+</body>
+</html>
