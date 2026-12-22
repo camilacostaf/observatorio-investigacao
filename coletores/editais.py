@@ -9,6 +9,7 @@ import re
 from datetime import date, timedelta
 
 from pypdf import PdfReader
+from pypdf.constants import UserAccessPermissions
 from pypdf.errors import DependencyError, PyPdfError
 
 from coletores.comum import ler_data, limpar
@@ -21,21 +22,36 @@ PERIODO = re.compile(
     r"abertono(?:período|prazo)(?:entre|de)(?:\d+(?:\(\w+\))?diasúteis,?(?:de)?)?"
     rf"(\d{{1,2}}/\d{{1,2}}/\d{{4}}|\d{{1,2}}(?:de{MES})?(?:de\d{{4}})?)"
     rf"[ae](\d{{1,2}}/\d{{1,2}}/\d{{4}}|\d{{1,2}}de{MES}de\d{{4}})", re.I)
+# "prazo de 10 (dez) dias úteis, a contar da publicação", também sem espaços.
+POR_EXTENSO = {"dez": 10, "quinze": 15, "vinte": 20, "trinta": 30}
+DIAS_UTEIS = re.compile(
+    rf"prazode(\d+|{'|'.join(POR_EXTENSO)})(?:\(\w+\))?diasúteis,?(?:acontar|contad)(.{{0,110}})")
 AREA = re.compile(r"Área Científica:? ?(.+?)\.? (?:\d+\. ?)?Requisitos de admissão", re.I)
 
 
-def ler_pdf(conteudo):
-    """Junta o texto das páginas e as palavras cortadas no fim da linha ("Politéc- nica").
+def juntar_palavras(texto):
+    """Une as palavras cortadas no fim da linha: "Politéc- nica"."""
+    return re.sub(r"(?<=[a-zà-ú])- (?=[a-zà-ú])", "", limpar(texto))
 
-    Um PDF estragado, protegido ou digitalizado como imagem devolve texto vazio: quem
-    chamou avisa que falta o prazo, e as outras vagas continuam.
+
+def ler_paginas(conteudo):
+    """Devolve o texto de cada página.
+
+    Um PDF estragado, com senha ou que não autoriza copiar o texto devolve uma lista
+    vazia: quem chamou avisa que falta o prazo, e as outras vagas continuam.
     """
     try:
-        paginas = PdfReader(io.BytesIO(conteudo)).pages
-        texto = limpar(" ".join(pagina.extract_text() or "" for pagina in paginas))
+        leitor = PdfReader(io.BytesIO(conteudo))
+        permissoes = leitor.user_access_permissions  # None se não houver restrições
+        if permissoes is not None and not permissoes & UserAccessPermissions.EXTRACT:
+            return []
+        return [juntar_palavras(pagina.extract_text() or "") for pagina in leitor.pages]
     except (PyPdfError, DependencyError):
-        return ""
-    return re.sub(r"(?<=[a-zà-ú])- (?=[a-zà-ú])", "", texto)
+        return []
+
+
+def ler_pdf(conteudo):
+    return juntar_palavras(" ".join(ler_paginas(conteudo)))
 
 
 def ler_dia(texto):
@@ -92,6 +108,18 @@ def somar_dias_uteis(publicacao, dias):
         if dia.weekday() < 5 and dia not in feriados(dia.year):
             dias -= 1
     return dia.isoformat()
+
+
+def achar_dias_uteis(texto):
+    """Devolve quantos dias úteis dura o concurso, contados da publicação no Diário.
+
+    Quando a contagem começa noutro lado (a Bolsa de Emprego Público, por exemplo), não
+    sabemos o dia, e a resposta é None.
+    """
+    for dias, desde in DIAS_UTEIS.findall(re.sub(r"\s", "", texto).lower()):
+        if "publicação" in desde and "bolsadeemprego" not in desde and "bep" not in desde:
+            return POR_EXTENSO.get(dias) or int(dias)
+    return None
 
 
 def achar_area(texto):

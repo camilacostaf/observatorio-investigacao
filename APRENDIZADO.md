@@ -754,3 +754,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Uma fonte não dava a data final, só a regra para chegar a ela. Escrevi o cálculo de dias úteis com feriados móveis e validei com prazos reais de outra universidade, antes de publicar qualquer data.
+
+## Etapa 7, parte 23: prazo das vagas do Diário da República (22/12/2026)
+
+### O que foi feito
+
+- As vagas do Diário passam a ter prazo e, quando o ato a diz, área científica. No teste com a edição de 22/12, as seis ganharam prazo e três ganharam área.
+- O robô baixa uma vez por dia o PDF gratuito da edição (458 páginas) e fica só com o prazo e a área.
+- O site marca estas datas com "prazo calculado por nós, confirme no anúncio".
+
+### Conceitos novos
+
+- **Escolher o caminho mais estável:** a página de cada ato usa uma chamada interna, com códigos que mudam a cada versão do site. O PDF da edição tem um endereço público e previsível.
+- **`cryptography`:** abre PDF cifrados. O do Diário abre sem senha e autoriza copiar o texto. Se um PDF não autorizar, o robô não o lê. A alternativa seria outro leitor de PDF, mais pesado.
+- **Validar e mostrar a incerteza:** a conta bateu com os dois concursos de Coimbra publicados no mesmo dia. No do Porto, o portal dá 05/01 e a conta, 07/01. Quando há portal, vale a data dele. Quando não há, o site avisa que a data é calculada.
+- **Falhar sem perder:** se o PDF não estiver disponível, a vaga entra na mesma, sem prazo e com aviso.
+
+### Como eu explicaria numa entrevista
+
+> A fonte oficial não trazia o prazo de forma estruturada. Passei a extraí-lo do texto do ato e a calcular a data em dias úteis. Comparei com três casos em que a data era conhecida: dois bateram, um não. Por isso o valor calculado aparece identificado como tal.

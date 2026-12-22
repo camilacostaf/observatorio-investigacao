@@ -2,16 +2,25 @@
 
 O RSS traz só os atos da edição do dia, de todo o Estado. Ficamos com os que
 abrem concursos ou bolsas no ensino superior e na investigação.
+
+O RSS não traz o prazo. Ele está no texto do ato ("10 dias úteis a contar da
+publicação"), que lemos no PDF gratuito da edição: um só pedido por dia.
 """
 
 import re
+import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import date
 
+import httpx
+
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar
+from coletores.editais import achar_dias_uteis, ler_paginas, somar_dias_uteis
+from limpeza import AREA_NA_FRASE, simplificar
 
 ENDERECO = "https://files.diariodarepublica.pt/rss/serie2-html.xml"
+EDICAO = "https://files.diariodarepublica.pt/gratuitos/2s/{ano}/{mes}/2S{numero:03}A0000S00.pdf"
 FONTE = "Diário da República, 2.ª série"
 ACEITA_ZERO = True  # há dias sem nenhum concurso da nossa área
 
@@ -45,6 +54,10 @@ NAO_ABRE_VAGA = re.compile(
 NOME_DE_PESSOA = re.compile(
     r"\b([Dd]outora?|[Mm]estre|[Ll]icenciad[oa]|[Pp]rof\.|[Tt]rabalhadora?)"
     r"\s+[A-ZÁÉÍÓÚÂÊÔ]")
+
+AREA_NO_TEXTO = re.compile(
+    r"\báreas? (?:científicas?|disciplinar(?:es)?) (?:de|da|do|em) ([^,.;:]{3,120}?)"
+    r"(?= com a ref| no âmbito|[,.;:])", re.I)
 
 VINCULOS = [  # a ordem importa: vale o primeiro que aparecer
     ("bolsa", re.compile(r"bolsas? de (investigação|iniciação)|bolseir", re.I)),
@@ -121,10 +134,64 @@ def ler_rss(conteudo, hoje):
     return list(vagas.values())
 
 
+def endereco_da_edicao(conteudo):
+    """O número da edição ("n.º 246/2026") vem no título de cada ato."""
+    edicao = re.search(r"Diário da República n\.º (\d+)/(\d{4}), Série II de \d{4}-(\d{2})",
+                       conteudo.decode("utf-8"))
+    if not edicao:
+        return None
+    return EDICAO.format(numero=int(edicao[1]), ano=edicao[2], mes=edicao[3])
+
+
+def separar_atos(paginas):
+    """Junta as páginas de cada ato: {"aviso-extrato-31326-2026": texto}.
+
+    Cada página começa por "1/2 Aviso (extrato) n.º 31326/2026/2". As do índice não.
+    """
+    atos = {}
+    for pagina in paginas:
+        cabecalho = re.match(r"\d+/\d+ (\D{3,60}?) n\.º (\d+)/(\d{4})", pagina)
+        if cabecalho:
+            tipo = re.sub(r"[^a-z]+", "-", simplificar(cabecalho[1])).strip("-")
+            chave = f"{tipo}-{cabecalho[2]}-{cabecalho[3]}"
+            atos[chave] = f"{atos.get(chave, '')} {pagina}"
+    return atos
+
+
+def completar(vaga, atos):
+    """Acrescenta o prazo e a área que o RSS não traz. Nada mais sai do PDF."""
+    texto = atos.get(re.match(r"dr-(.+-\d{4})-\d+$", vaga["id"])[1], "")
+    dias = achar_dias_uteis(texto)
+    if dias:
+        vaga["prazo"] = somar_dias_uteis(vaga["data_abertura"], dias)
+    if not AREA_NA_FRASE.search(vaga["titulo"]):
+        area = AREA_NO_TEXTO.search(texto)
+        vaga["area"] = area[1] if area else vaga["area"]
+
+
+def ler_edicao(cliente, endereco):
+    """Sem o PDF, as vagas ficam sem prazo, mas não se perdem."""
+    try:
+        resposta = cliente.get(endereco, timeout=90)  # são cerca de 20 MB
+        resposta.raise_for_status()
+        atos = separar_atos(ler_paginas(resposta.content))
+    except httpx.HTTPError as erro:
+        print(f"AVISO: {FONTE}: edição em PDF indisponível: {erro!r}"[:300], file=sys.stderr)
+        return {}
+    if not atos:
+        print(f"AVISO: {FONTE}: não reconheci os atos no PDF {endereco}", file=sys.stderr)
+    return atos
+
+
 def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     hoje = hoje or date.today().isoformat()
     with cliente or criar_cliente() as cliente:
         resposta = cliente.get(ENDERECO)
         resposta.raise_for_status()
-    time.sleep(pausa)
-    return ler_rss(resposta.content, hoje)
+        time.sleep(pausa)
+        vagas = ler_rss(resposta.content, hoje)
+        endereco = endereco_da_edicao(resposta.content)
+        atos = ler_edicao(cliente, endereco) if vagas and endereco else {}
+    for vaga in vagas:
+        completar(vaga, atos)
+    return vagas

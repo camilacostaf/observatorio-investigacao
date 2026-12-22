@@ -38,7 +38,7 @@ Não comece a etapa seguinte sem o "ok" dela. Se ela pedir para acelerar, encurt
 
 ## Tecnologias
 
-- **Python**: coleta e limpeza (`httpx`, `beautifulsoup4`, `feedparser` para RSS; `pypdf` só para os editais em PDF que o robots.txt permite ler)
+- **Python**: coleta e limpeza (`httpx`, `beautifulsoup4`, `feedparser` para RSS; `pypdf` só para os editais em PDF que o robots.txt permite ler, com `cryptography` para abrir os que vêm cifrados sem senha)
 - **SQLite**: banco de dados num único arquivo, sem servidor
 - **SQL**: consultas e análises
 - **pytest**: testes dos coletores com páginas salvas, sem depender da internet
@@ -81,7 +81,8 @@ O valor pago fica fora da primeira versão.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - **Editais em PDF:** usar `coletores/editais.py` (texto, período e área). O PDF é lido na memória e nunca guardado, porque traz os nomes do júri. Só onde o robots.txt permite.
-- **Prazo em dias úteis:** quando o edital diz só "N dias úteis a contar da publicação", usar `somar_dias_uteis`, em `coletores/editais.py`, e avisar na descrição da fonte que a data é calculada. Só com a data de publicação e o número de dias escritos no próprio edital.
+- **Permissões do PDF:** se o PDF não autorizar copiar o texto, `ler_paginas` não o lê. Não contornar.
+- **Prazo em dias úteis:** quando o edital diz só "N dias úteis a contar da publicação", usar `somar_dias_uteis`, em `coletores/editais.py`, e juntar a fonte a `PRAZO_CALCULADO`, no `gerar_site.py`, para o site avisar o leitor. A universidade pode contar de outra forma: num concurso do Porto, o portal dava dois dias a menos. Contagem que começa na publicação na BEP fica sem prazo. Só com a data de publicação e o número de dias escritos no próprio edital.
 - **Consulta nova:** um arquivo `.sql` em `consultas/`, chamado em `observatorio.py`. Nas análises, instituição nova que cair em "Outras" pede um nome nas listas desse arquivo.
 - **Viés do primeiro dia:** quando uma fonte entra, vemos as vagas já abertas, e as de prazo longo aparecem mais. No balanço, contar só vagas surgidas depois da entrada da fonte. `consultas/comparacao.sql` já faz isso e exclui fontes que ficaram mais de 7 dias seguidos sem coleta. É a única consulta que lê também as repetidas, para uma fonte nova não esconder vagas que outra já mostrava.
 - O balanço descreve **vagas publicadas**, não quem foi contratado.
@@ -108,7 +109,7 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] Universidade do Porto: https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; paginação com `&page=2`; não abrir a página de detalhe, que traz nomes do júri)
 - [ ] Universidade do Porto, notícias: https://noticias.up.pt/oportunidades/?prazo=abertas
 - [x] Universidade de Coimbra: https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; não informa a faculdade)
-- [x] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml (desde 22/12/2026; só a edição do dia, sem prazo; traz nomes de pessoas, filtrar antes de gravar)
+- [x] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml (desde 22/12/2026; só a edição do dia; o prazo e a área vêm do PDF gratuito da edição, em files.diariodarepublica.pt/gratuitos/2s/; os dois trazem nomes de pessoas, guardar só o prazo e a área)
 - [x] FCT / AI²: https://www.fct.pt/concursos/ (desde 22/12/2026; só bolsas e emprego científico; zero é normal fora de época)
 
 ### Lote 2: ciências sociais e humanidades (diferencial)

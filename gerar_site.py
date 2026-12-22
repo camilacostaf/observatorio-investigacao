@@ -34,7 +34,7 @@ FONTES = {
         "nome": "Diário da República, 2.ª série",
         "link": "https://diariodarepublica.pt/dr/home",
         "cobre": "Aberturas de concurso do ensino superior e da investigação publicadas "
-                 "em cada dia. O resumo não indica o prazo.",
+                 "em cada dia. O prazo é calculado a partir dos dias úteis indicados no ato.",
     },
     "FCT": {
         "nome": "Fundação para a Ciência e a Tecnologia (FCT)",
@@ -353,6 +353,10 @@ FONTES = {
 # Nas outras fontes, uma vaga que sumiu da lista já não recebe candidaturas.
 SO_MOSTRA_O_DIA = "Diário da República, 2.ª série"
 
+# Nestas fontes o ato diz quantos dias úteis dura o concurso, e a data é conta nossa. A
+# universidade pode contar de outra forma, por isso o site mostra que é calculada.
+PRAZO_CALCULADO = {SO_MOSTRA_O_DIA, "Universidade de Évora (docentes)"}
+
 VAGAS_ABERTAS = """
 SELECT o.*, (SELECT json_group_array(area) FROM vaga_areas WHERE vaga_id = o.id) AS areas
 FROM observatorio AS o
@@ -401,6 +405,7 @@ def preparar(vaga):
         "areas": json.loads(vaga["areas"]),
         "abertura": vaga["data_abertura"],
         "prazo": vaga["prazo"],
+        "calculado": bool(vaga["prazo"]) and vaga["fonte"] in PRAZO_CALCULADO,
         "link": vaga["link_oficial"],
         "fonte": FONTES[vaga["fonte"]]["nome"],
     }

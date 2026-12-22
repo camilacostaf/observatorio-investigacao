@@ -13,7 +13,7 @@ from datetime import date, timedelta
 from bs4 import BeautifulSoup
 
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar, pagina_inesperada
-from coletores.editais import ler_pdf, somar_dias_uteis
+from coletores.editais import achar_dias_uteis, ler_pdf, somar_dias_uteis
 from limpeza import AREA_NA_FRASE
 
 ENDERECO = "https://www.uevora.pt/universidade/organizacao/servicos/sadm/Concursos"
@@ -27,9 +27,8 @@ MAXIMO_DE_PASTAS = 8
 DIAS_PARA_LER = 75  # um edital mais velho já fechou: nem abrimos o PDF
 
 EDITAL = re.compile(r"^(Edital|Aviso)\D*(\d+)[/_](\d{4})", re.I)
-# Procurados sem espaços, porque o PDF pode separar os algarismos.
+# Procurada sem espaços, porque o PDF pode separar os algarismos.
 PUBLICACAO = re.compile(r"(\d{2})-(\d{2})-(\d{4})n\.?º\d+2\.?ªsérie", re.I)
-DIAS_UTEIS = re.compile(r"prazode(\d+)(?:\(\w+\))?diasúteis,?acontardodiaimediato", re.I)
 SUMARIO = re.compile(r"Sumário: ?(.+?)\.? Torna-se público", re.I)
 NA_ESCOLA = re.compile(r",? d[ao] (?=Escola|Instituto)")  # "Enfermagem da Escola Superior..."
 ESCOLA = re.compile(r"\b(?:Escola|Instituto) (?:de|Superior) .+$")
@@ -62,14 +61,14 @@ def achar_edital(html):
 
 def montar_vaga(referencia, link, texto, nome_da_pasta, hoje):
     """Devolve None se o prazo não se puder calcular ou se já tiver passado."""
-    junto = re.sub(r"\s", "", texto)
-    publicacao, dias = PUBLICACAO.search(junto), DIAS_UTEIS.search(junto)
+    publicacao = PUBLICACAO.search(re.sub(r"\s", "", texto))
+    dias = achar_dias_uteis(texto)
     if not publicacao or not dias:
         print(f"AVISO: {FONTE}: edital sem prazo legível: {referencia}", file=sys.stderr)
         return None
     dia, mes, ano = publicacao.groups()
     abertura = f"{ano}-{mes}-{dia}"
-    prazo = somar_dias_uteis(abertura, int(dias[1]))
+    prazo = somar_dias_uteis(abertura, dias)
     if not abertura <= hoje <= prazo:
         return None
     sumario = SUMARIO.search(texto)

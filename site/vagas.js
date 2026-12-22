@@ -59,6 +59,7 @@ function desenharVaga(vaga) {
 
   const notas = [vaga.areas.map((a) => a === "a confirmar" ? "Área a confirmar" : a).join(", ")];
   if (vaga.abertura > hoje) notas.push(`candidaturas a partir de ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
+  if (vaga.calculado) notas.push("prazo calculado por nós, confirme no anúncio");
   if (!vaga.prazo && vaga.abertura) notas.push(`publicada em ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
   if (vaga.referencia) notas.push(`ref. ${vaga.referencia}`);
   corpo.append(criar("p", notas.join(" · "), "notas"));
