@@ -10,14 +10,14 @@ import sys
 import tempfile
 import time
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import banco
 from coletores import (
     catolica_iep, cecs, ces, ciencias, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
-    inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law,
-    lusofona, minho, nova_fcsh, nova_fct, politecnica_beja, politecnica_braganca,
+    inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law, lnec,
+    lusofona, minho, nova_fcsh, nova_fct, nova_ims, politecnica_beja, politecnica_braganca,
     politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
     politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_santarem_docentes, politecnica_setubal, politecnica_viana, tecnico, uac,
@@ -31,6 +31,7 @@ from coletores.ulisboa_faculdades import EDUCACAO, IGOT, LETRAS, MEDICINA, PSICO
 
 DADOS = Path(__file__).parent / "dados"
 ESPERA_SEGUNDOS = 60  # antes de tentar de novo as fontes que falharam
+DIAS_PARA_RECARREGAR = 7
 
 # Fonte nova: acrescentar aqui. O nome curto vira o nome do arquivo bruto.
 COLETORES = {
@@ -52,6 +53,7 @@ COLETORES = {
     "ulisboa": ulisboa,
     "tecnico": tecnico,
     "nova-fct": nova_fct,
+    "nova-ims": nova_ims,
     "utad": utad,
     "ubi": ubi,
     "uevora": uevora,
@@ -78,6 +80,7 @@ COLETORES = {
     "lip": lip,
     "ipma": ipma,
     "iniav": iniav,
+    "lnec": lnec,
     # INSA (insa.py) e "la Caixa" (fundacoes.la_caixa) estão prontos, mas os sites recusam
     # o robô com erro 403. Só entram aqui com autorização.
     "lusofona": lusofona,
@@ -111,12 +114,33 @@ def obter_vagas(nome, coletor, hoje, dados):
     return vagas
 
 
+def recarregar(conexao, coletores, hoje, dados):
+    """Passa de novo ao banco os arquivos brutos da última semana.
+
+    Repetir não muda nada, porque o banco atualiza a vaga em vez de a duplicar e nunca
+    deixa um arquivo antigo desfazer um recente. Serve para uma correção feita num arquivo
+    bruto chegar ao banco sem ninguém mexer nele fora do GitHub Actions.
+    """
+    for nome, coletor in coletores.items():
+        for atras in range(DIAS_PARA_RECARREGAR, 0, -1):
+            dia = (date.fromisoformat(hoje) - timedelta(days=atras)).isoformat()
+            arquivo = dados / "brutos" / f"{nome}-{dia}.csv"
+            vagas = ler_csv(arquivo) if arquivo.exists() else []
+            if not vagas:
+                continue
+            try:
+                banco.guardar(conexao, coletor.FONTE, dia, vagas)
+            except Exception as erro:  # um arquivo antigo não pode parar a coleta de hoje
+                print(f"AVISO: {arquivo.name} não foi recarregado: {erro!r}", file=sys.stderr)
+
+
 def executar(coletores=COLETORES, hoje=None, dados=DADOS, espera=ESPERA_SEGUNDOS):
     """Coleta cada fonte, com uma segunda tentativa. Devolve os nomes das que falharam."""
     hoje = hoje or date.today().isoformat()
     dados.mkdir(parents=True, exist_ok=True)
     falhas = list(coletores)
     with closing(banco.abrir(dados / "observatorio.db")) as conexao:
+        recarregar(conexao, coletores, hoje, dados)
         for tentativa in (1, 2):
             if tentativa == 2 and falhas:
                 # Muitas falhas são passageiras, e um dia sem coleta não volta.

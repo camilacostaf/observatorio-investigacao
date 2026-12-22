@@ -773,3 +773,23 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > A fonte oficial não trazia o prazo de forma estruturada. Passei a extraí-lo do texto do ato e a calcular a data em dias úteis. Comparei com três casos em que a data era conhecida: dois bateram, um não. Por isso o valor calculado aparece identificado como tal.
+
+## Etapa 7, parte 24: NOVA IMS e LNEC, e uma correção no Diário (22/12/2026)
+
+### O que foi feito
+
+- Duas fontes novas: NOVA IMS (três concursos de professor) e LNEC (três bolsas). São 63 fontes.
+- O ITQB ficou de fora: o site novo publica só o título de cada vaga, sem prazo nem edital.
+- Correção da parte 23: as vagas do Diário de 22/12 não receberam o prazo na coleta oficial. O robô visita cada site uma vez por dia e guarda o resultado num arquivo bruto. Como o de 22/12 já existia, ele usou esse arquivo, feito antes da melhoria.
+- Corrigi o arquivo bruto. A coleta passa agora ao banco, de novo, os arquivos dos últimos 7 dias. Numa cópia do banco, as vagas ganharam o prazo e a contagem ficou igual.
+
+### Conceitos novos
+
+- **Cache:** guardar um resultado para não o pedir outra vez. Poupa os sites, mas pode servir um dado antigo depois de o código mudar.
+- **Operação idempotente:** repetir dá o mesmo resultado que fazer uma vez. Recarregar um arquivo é seguro porque a vaga é atualizada pelo `id`, e não acrescentada outra vez.
+- **Reprocessar a partir dos dados brutos:** guardar o bruto separado do banco permite corrigir e carregar de novo, sem editar o banco à mão.
+- **API usada pela própria página:** a página do LNEC chega vazia, e o navegador pede a lista em JSON. O robô pede a mesma lista, que o robots.txt permite.
+
+### Como eu explicaria numa entrevista
+
+> Uma melhoria passou em todos os testes e não apareceu em produção, porque a coleta reutilizava o arquivo do dia. Encontrei a causa comparando o banco com o que eu esperava. Corrigi o dado bruto e criei uma recarga idempotente dos últimos sete dias, que não duplica nada.

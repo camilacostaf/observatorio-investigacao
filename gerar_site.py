@@ -256,6 +256,17 @@ FONTES = {
         "link": "https://www.iniav.pt/bolsas-estagios",
         "cobre": "Bolsas e concursos para investigadores.",
     },
+    "LNEC": {
+        "nome": "LNEC",
+        "link": "https://www.lnec.pt/careers/bic",
+        "cobre": "Bolsas e concursos para investigadores do Laboratório Nacional de "
+                 "Engenharia Civil.",
+    },
+    "NOVA IMS": {
+        "nome": "NOVA IMS",
+        "link": "https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/",
+        "cobre": "Docentes e investigadores da NOVA Information Management School.",
+    },
     "Universidade Lusófona": {
         "nome": "Universidade Lusófona",
         "link": "https://www.ulusofona.pt/vagas",
@@ -355,7 +366,7 @@ SO_MOSTRA_O_DIA = "Diário da República, 2.ª série"
 
 # Nestas fontes o ato diz quantos dias úteis dura o concurso, e a data é conta nossa. A
 # universidade pode contar de outra forma, por isso o site mostra que é calculada.
-PRAZO_CALCULADO = {SO_MOSTRA_O_DIA, "Universidade de Évora (docentes)"}
+PRAZO_CALCULADO = {SO_MOSTRA_O_DIA, "Universidade de Évora (docentes)", "NOVA IMS"}
 
 VAGAS_ABERTAS = """
 SELECT o.*, (SELECT json_group_array(area) FROM vaga_areas WHERE vaga_id = o.id) AS areas

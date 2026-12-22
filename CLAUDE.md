@@ -74,6 +74,7 @@ O valor pago fica fora da primeira versão.
 - **Nunca apagar uma vaga encerrada.** O site esconde as vencidas; o banco guarda todas.
 - Guardar a data em que cada fonte entrou. No balanço, comparar só fontes cobertas durante todo o período: fonte nova não é crescimento de vagas.
 - Não inventar dados. Prazo ou área desconhecidos ficam vazios ou "a confirmar". Prazo impossível (anterior à publicação) também fica vazio, com aviso.
+- **Corrigir um arquivo bruto:** a coleta passa de novo ao banco os CSV dos últimos 7 dias (`recarregar`, em `coletar.py`). Corrigir o CSV, fazer commit e enviar dentro desse prazo; nunca mexer no `.db` à mão. Coletor alterado no mesmo dia não refaz o CSV desse dia.
 - Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
@@ -138,7 +139,7 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] NOVA FCSH, bolsas: https://www.fcsh.unl.pt/faculdade/concursos_para_bolseiros/ (desde 22/12/2026; bolsas de todos os centros, com área e prazo na lista; as do IHC ficam de fora porque já vêm do site dele; robots.txt pede 15 segundos, e lemos uma página só)
 - [x] NOVA FCSH, docentes: https://apply.fcsh.unl.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; zero é normal)
 - [ ] NOVA FCSH, investigadores: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (sem prazos na lista, e quase todos são avisos do Diário, que já coletamos)
-- [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)
+- [x] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (desde 22/12/2026; docentes; a lista não mostra o prazo, que é calculado a partir do edital do Diário em PDF; se aparecer uma bolsa ou um investigador sem edital do Diário, o robô avisa e não a guarda)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
 - [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
 - [ ] Minho, centros por fazer: JusGov (https://www.jusgov.uminho.pt/centre/vacancies/, sem vagas abertas em 22/12/2026) e ICVS
@@ -184,14 +185,14 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] INESC-ID: https://www.inesc-id.pt/team/positions/ (desde 22/12/2026; já publicou um prazo no ano 4216)
 - [x] i3S: https://www.i3s.up.pt/job-opportunities (desde 22/12/2026; inclui IBMC, INEB e Ipatimup; datas no formato AA.MM.DD)
 - [x] GIMM: https://gimm.pt/jobs/?status=open (desde 22/12/2026; mantém vencidas como abertas; as sem prazo na lista ficam de fora)
-- [ ] ITQB: https://www.itqb.unl.pt/jobs/ (em 22/12/2026 a lista chegava vazia e a página da vaga só tinha o título, sem prazo)
+- [ ] ITQB: https://www.itqb.unl.pt/jobs/ (conferido de novo em 22/12/2026: o site novo tem o tipo `opportunities` em /wp-json/wp/v2/opportunities, mas as vagas só têm título e data, sem texto, prazo nem edital. Ver de novo de tempos em tempos)
 - [ ] Ipatimup: https://www.ipatimup.pt/emprego (a página é montada por JavaScript; parte das vagas sai no i3S)
 - [x] IEETA: https://www.ieeta.pt/join-us/ (desde 22/12/2026; só bolsas; primeira fonte de Aveiro)
 - [x] LIP: https://www.lip.pt/?section=about&page=recruitment (desde 22/12/2026; os concursos vêm em JSON dentro da página; pode ter nomes de júri, não guardar; não assumir que tudo é Física)
 - [x] IPMA: https://www.ipma.pt/pt/recrutamento/bolsas/ e /investigacao/ (desde 22/12/2026; o RSS de bolsas não traz o prazo)
 - [x] INIAV: https://www.iniav.pt/bolsas-estagios e /procedimentos-concursais-e-de-mobilidade (desde 22/12/2026)
 - [!] INSA: https://www.insa.min-saude.pt/category/institucional/instrumentos-de-gestao/recrutamento/ (o robots.txt permite e o site responde ao computador da Camila, mas recusa os pedidos do GitHub com erro 403. Coletor pronto e desligado em `coletores/insa.py`. Não contornar; pedir autorização)
-- [ ] LNEC: https://www.lnec.pt/careers/bic e /careers/application_c (em 22/12/2026 só tinham o título; falta ver como uma vaga aparece)
+- [x] LNEC: https://www.lnec.pt/careers/bic e /careers/application_c (desde 22/12/2026; a lista vem em JSON de /api/documents/, pedida como o navegador faz; a área das bolsas vem do aviso em PDF; não abrir as atas nem as listas de candidatos; já publicou um prazo em 2006)
 - [ ] Champalimaud: https://www.fchampalimaud.org/open-positions (a lista é montada por JavaScript)
 - [!] INL e LNEG: o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila
 

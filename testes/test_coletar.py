@@ -1,8 +1,11 @@
 """Testes do comando que junta coletores e banco, com coletores de mentira."""
 
+from contextlib import closing
 from types import SimpleNamespace
 
+import banco
 import coletar
+from coletores import comum
 from testes.test_banco import FONTE, vaga
 
 
@@ -55,3 +58,21 @@ def test_segunda_tentativa_so_para_quem_falhou(tmp_path):
     fontes = {nome: SimpleNamespace(FONTE=FONTE, coletar=visitar(nome)) for nome in visitas}
     assert coletar.executar(fontes, "2027-01-01", tmp_path, espera=0) == []
     assert visitas == {"instavel": 2, "boa": 1}
+
+
+def test_correcao_no_arquivo_bruto_chega_ao_banco(tmp_path, capsys):
+    # A vaga só apareceu num dia, como acontece no Diário da República.
+    dias = {"2027-01-01": [vaga("a", "2027-01-01", prazo="")],
+            "2027-01-02": [vaga("b", "2027-01-02")]}
+    fontes = {"boa": SimpleNamespace(FONTE=FONTE, coletar=lambda hoje: dias[hoje])}
+    coletar.executar(fontes, "2027-01-01", tmp_path, espera=0)
+    bruto = tmp_path / "brutos" / "boa-2027-01-01.csv"
+    comum.gravar_csv([vaga("a", "2027-01-01", prazo="2027-02-01")], bruto)
+    assert coletar.executar(fontes, "2027-01-02", tmp_path, espera=0) == []
+    with closing(banco.abrir(tmp_path / "observatorio.db")) as conexao:
+        assert conexao.execute("SELECT prazo FROM vagas WHERE id = 'a'").fetchone()[0] == "2027-02-01"
+        assert banco.contar(conexao) == 2
+    # Um arquivo antigo estragado avisa, e a coleta do dia continua.
+    comum.gravar_csv([vaga("a", "2027-01-01", prazo="amanhã")], bruto)
+    assert coletar.executar(fontes, "2027-01-02", tmp_path, espera=0) == []
+    assert "boa-2027-01-01.csv não foi recarregado" in capsys.readouterr().err

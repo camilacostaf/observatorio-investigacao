@@ -29,7 +29,8 @@ REGRAS = [
                    r"|(\w+ )?engineering|(bio|neuro)engenharia|bioengineering|biotecnolog\w*"
                    r"|tecnologias industriais|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
-                   r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
+                   r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"
+                   r"|barragens|geotecni\w*"),
     ({SOCIAIS, HUMANIDADES}, r"ciencias sociais e humanas"),
     ({HUMANIDADES}, r"ciencias da linguagem|humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
                     r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
@@ -77,7 +78,7 @@ USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa", "Universidade da Bei
                          "Universidade Politécnica de Bragança",
                          "Universidade Politécnica de Viana do Castelo",
                          "Universidade Politécnica do Cávado e do Ave", "IPMA", "INIAV",
-                         "Instituto Nacional de Saúde Doutor Ricardo Jorge"}
+                         "Instituto Nacional de Saúde Doutor Ricardo Jorge", "LNEC", "NOVA IMS"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"

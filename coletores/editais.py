@@ -26,6 +26,8 @@ PERIODO = re.compile(
 POR_EXTENSO = {"dez": 10, "quinze": 15, "vinte": 20, "trinta": 30}
 DIAS_UTEIS = re.compile(
     rf"prazode(\d+|{'|'.join(POR_EXTENSO)})(?:\(\w+\))?diasúteis,?(?:acontar|contad)(.{{0,110}})")
+# Cabeçalho dos atos do Diário: "Edital n.º 1539/2026 03-12-2026 N.º 234 2.ª série".
+PUBLICACAO = re.compile(r"(\d{2})-(\d{2})-(\d{4})n\.?º\d+2\.?ªsérie", re.I)
 AREA = re.compile(r"Área Científica:? ?(.+?)\.? (?:\d+\. ?)?Requisitos de admissão", re.I)
 
 
@@ -108,6 +110,15 @@ def somar_dias_uteis(publicacao, dias):
         if dia.weekday() < 5 and dia not in feriados(dia.year):
             dias -= 1
     return dia.isoformat()
+
+
+def achar_publicacao(texto):
+    """Devolve o dia em que o ato saiu no Diário da República, ou None."""
+    encontrada = PUBLICACAO.search(re.sub(r"\s", "", texto))
+    if not encontrada:
+        return None
+    dia, mes, ano = encontrada.groups()
+    return f"{ano}-{mes}-{dia}"
 
 
 def achar_dias_uteis(texto):
