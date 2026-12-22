@@ -1,12 +1,12 @@
 """Coletor das bolsas do Instituto Superior Técnico (Universidade de Lisboa)."""
 
 import re
-import time
 from datetime import date, datetime
 
 from bs4 import BeautifulSoup
 
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar, pagina_inesperada
+from coletores.editais import completar_areas
 
 ENDERECO = "https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/"
 FONTE = "Instituto Superior Técnico"
@@ -61,5 +61,4 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     with cliente or criar_cliente() as cliente:
         resposta = cliente.get(ENDERECO)
         resposta.raise_for_status()
-        time.sleep(pausa)
-    return ler_bolsas(resposta.text, hoje)
+        return completar_areas(ler_bolsas(resposta.text, hoje), cliente, pausa)

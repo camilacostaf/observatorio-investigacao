@@ -830,3 +830,24 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Escolhi não integrar uma fonte que estava vazia. Sem dados para validar, o risco de um erro silencioso era maior do que o benefício. Ficou registada para nova verificação.
+
+## Etapa 7, parte 27: a área das vagas "a confirmar" (22/12/2026)
+
+### O que foi feito
+
+- Das 247 vagas, 40 estavam sem área. Numa cópia do banco, passaram a 19.
+- Em 20 delas, a área estava no anúncio ou no edital em PDF: ISEP (10), Leiria (5), GIMM (2), IGOT (2) e Técnico (1). A outra, do INESC TEC, resolveu-se com a palavra "software" nas regras.
+- Geografia Física passou a contar como ciência natural. Geografia, sem mais nada, continua em ciências sociais.
+- Se um dia a leitura falhar, o banco mantém a área que já tinha.
+- Continuam sem área: Bragança (9), INESC-ID (5) e mais cinco vagas. Bragança não escreve a área na lista, e o INESC-ID liga ao Euraxess, que não podemos coletar.
+
+### Conceitos novos
+
+- **Enriquecimento:** completar um registo com dados de um segundo lugar. A lista dá o prazo, e o anúncio dá a área.
+- **Não deduzir:** o edital de Castelo Branco pede um mestrado em Ciências Agrárias, mas não diz a área da bolsa. O curso pedido é uma pista, não a resposta, e a vaga fica "a confirmar".
+- **Atualizar sem perder:** no SQL, `CASE` escolhe entre o valor novo e o antigo. Sem ele, uma falha de rede apagaria uma área já conhecida.
+- **Letras coladas:** alguns PDF guardam "fi" como um só caractere. "cientíﬁca" e "científica" parecem iguais, mas são textos diferentes para o computador.
+
+### Como eu explicaria numa entrevista
+
+> Reduzi para metade os registos sem classificação, com uma segunda leitura nos documentos de origem. Comparei a base antes e depois, registo a registo, para garantir que a mudança só afetava os casos em falta.

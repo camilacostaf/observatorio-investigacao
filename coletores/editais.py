@@ -6,8 +6,13 @@ o que precisa e não guarda o texto.
 
 import io
 import re
+import sys
+import time
 from datetime import date, timedelta
+from urllib.parse import urljoin
 
+import httpx
+from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from pypdf.constants import UserAccessPermissions
 from pypdf.errors import DependencyError, PyPdfError
@@ -28,11 +33,22 @@ DIAS_UTEIS = re.compile(
     rf"prazode(\d+|{'|'.join(POR_EXTENSO)})(?:\(\w+\))?diasúteis,?(?:acontar|contad)(.{{0,110}})")
 # Cabeçalho dos atos do Diário: "Edital n.º 1539/2026 03-12-2026 N.º 234 2.ª série".
 PUBLICACAO = re.compile(r"(\d{2})-(\d{2})-(\d{4})n\.?º\d+2\.?ªsérie", re.I)
-AREA = re.compile(r"Área Científica:? ?(.+?)\.? (?:\d+\. ?)?Requisitos de admissão", re.I)
+# A área vem anunciada e acaba onde começa o assunto seguinte, que muda de site para site.
+AREA = re.compile(
+    r"(?:Área Científica|Scientific Area(?:\(s\)|s)?)(?! d[oa] ):? ?(?:de )?(.+?)[ .]*"
+    r"(?:\d+\. ?)?(?:Requisitos de admissão|Destinatários|Orientador|Fellowship recipients)", re.I)
+# "Área Científica Genérica: Geografia Área Científica Específica: Climatologia" (IGOT)
+SUBTITULO = re.compile(r"(?:\s*Área Científica )?(?:Genérica|Específica): ?", re.I)
+# Papéis que ficam ao lado do edital e trazem nomes: não os abrimos.
+OUTROS_PAPEIS = re.compile(r"\bat[ao]s?\b|lista|júri|juri|resultado|formul|minuta|declara", re.I)
 
 
 def juntar_palavras(texto):
-    """Une as palavras cortadas no fim da linha: "Politéc- nica"."""
+    """Une as palavras cortadas no fim da linha: "Politéc- nica".
+
+    Alguns PDF guardam "fi" e "fl" como uma letra só, e "científica" não seria encontrada.
+    """
+    texto = texto.replace("ﬁ", "fi").replace("ﬂ", "fl")
     return re.sub(r"(?<=[a-zà-ú])- (?=[a-zà-ú])", "", limpar(texto))
 
 
@@ -135,4 +151,42 @@ def achar_dias_uteis(texto):
 
 def achar_area(texto):
     encontrada = AREA.search(texto)
-    return encontrada[1] if encontrada and len(encontrada[1]) < 200 else "a confirmar"
+    if not encontrada or len(encontrada[1]) >= 200:
+        return "a confirmar"
+    return SUBTITULO.sub("; ", encontrada[1]).strip("; ")
+
+
+def ler_anuncio(resposta):
+    """Devolve (texto, link do edital), seja a resposta um PDF ou uma página."""
+    if resposta.content.startswith(b"%PDF"):
+        return ler_pdf(resposta.content), None
+    pagina = BeautifulSoup(resposta.text, "html.parser")
+    editais = [link["href"] for link in pagina.select("a[href*='.pdf']")
+               if not OUTROS_PAPEIS.search(link["href"].rsplit("/", 1)[-1] + " " + link.text)]
+    return limpar(pagina.get_text(" ")), editais[0] if editais else None
+
+
+def completar_areas(vagas, cliente, pausa, abrir_edital=False):
+    """Procura no anúncio de cada vaga a área que a lista não mostra.
+
+    Com `abrir_edital`, se a página não disser a área, lê também o PDF ligado a ela.
+    Uma falha aqui não perde a vaga: a área fica "a confirmar", com aviso.
+    """
+    for vaga in vagas:
+        if vaga["area"] != "a confirmar":
+            continue
+        endereco = vaga["link_oficial"]
+        try:
+            for _ in range(2 if abrir_edital else 1):
+                time.sleep(pausa)
+                resposta = cliente.get(endereco)
+                resposta.raise_for_status()
+                texto, edital = ler_anuncio(resposta)
+                vaga["area"] = achar_area(texto)
+                if vaga["area"] != "a confirmar" or not edital:
+                    break
+                endereco = urljoin(endereco, edital)
+        except httpx.HTTPError as erro:
+            print(f"AVISO: {vaga['fonte']}: não consegui abrir o anúncio de "
+                  f"{vaga['titulo'][:80]}: {type(erro).__name__}", file=sys.stderr)
+    return vagas

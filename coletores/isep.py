@@ -8,6 +8,7 @@ from urllib.parse import unquote, urljoin
 from bs4 import BeautifulSoup
 
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar, pagina_inesperada
+from coletores.editais import completar_areas
 from limpeza import simplificar
 
 # É uma notícia que o ISEP atualiza sempre que abre ou encerra uma bolsa.
@@ -76,4 +77,4 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     with cliente or criar_cliente() as cliente:
         resposta = cliente.get(ENDERECO)
         resposta.raise_for_status()
-        return ler_lista(resposta.text, hoje)
+        return completar_areas(ler_lista(resposta.text, hoje), cliente, pausa)

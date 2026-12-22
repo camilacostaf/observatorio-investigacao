@@ -68,7 +68,7 @@ END;
 
 # Vaga nova é inserida. Vaga conhecida é atualizada, menos a data em que
 # apareceu pela primeira vez. COALESCE mantém a data que já tínhamos se o site
-# deixar de informá-la. O WHERE impede um arquivo antigo de desfazer um recente.
+# deixar de informá-la, e o CASE faz o mesmo com a área. O WHERE impede um arquivo antigo de desfazer um recente.
 GUARDAR_VAGA = f"""
 INSERT INTO vagas ({", ".join(CAMPOS)})
 VALUES ({", ".join(":" + campo for campo in CAMPOS)})
@@ -78,7 +78,8 @@ ON CONFLICT (id) DO UPDATE SET
     unidade          = excluded.unidade,
     cidade           = excluded.cidade,
     vinculo          = excluded.vinculo,
-    area             = excluded.area,
+    area             = CASE excluded.area WHEN 'a confirmar' THEN vagas.area
+                                          ELSE excluded.area END,
     grau_exigido     = excluded.grau_exigido,
     data_abertura    = COALESCE(excluded.data_abertura, vagas.data_abertura),
     prazo            = COALESCE(excluded.prazo, vagas.prazo),
