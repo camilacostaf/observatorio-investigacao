@@ -1,6 +1,6 @@
 # Observatório das vagas de investigação em Portugal
 
-*Nome provisório. Projeto em construção: ainda não há dados nem site publicados.*
+*Nome provisório. Projeto em construção: a primeira fonte já é coletada, mas ainda não há site.*
 
 Um site gratuito para:
 
@@ -30,7 +30,17 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
+
+## Coletar e testar
+
+```powershell
+python -m coletores.porto
+python -m pytest
+```
+
+A coleta grava uma tabela em `dados/`. Os testes usam páginas salvas e não acessam a internet.
 
 ## Transparência
 

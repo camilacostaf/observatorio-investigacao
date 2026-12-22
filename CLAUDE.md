@@ -91,7 +91,7 @@ Situação: `[ ]` por fazer, `[~]` em curso, `[x]` funcionando, `[!]` depende de
 Só há endereço nas fontes já localizadas. Confirmar todos antes de programar.
 
 ### Lote 1: primeiro site no ar
-- [ ] Universidade do Porto: https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen (robots.txt libera; confirmar paginação)
+- [x] Universidade do Porto: https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; paginação com `&page=2`; não abrir a página de detalhe, que traz nomes do júri)
 - [ ] Universidade do Porto, notícias: https://noticias.up.pt/oportunidades/?prazo=abertas
 - [ ] Universidade de Coimbra: https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen
 - [ ] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml
@@ -147,8 +147,8 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 
 ## Etapas
 
-- [ ] **0. Preparar:** pasta, ambiente virtual, Git e repositório público
-- [ ] **1. Primeiro coletor:** Porto, do HTML até uma tabela
+- [x] **0. Preparar:** pasta, ambiente virtual, Git e repositório público
+- [~] **1. Primeiro coletor:** Porto, do HTML até uma tabela
 - [ ] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
 - [ ] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
 - [ ] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
