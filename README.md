@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: nove fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: treze fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -46,6 +46,7 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Instituto de História Contemporânea (NOVA FCSH) | 22/12/2026 |
 | Universidade do Minho (docentes e investigadores) | 22/12/2026 |
 | Centro de Estudos de Comunicação e Sociedade (U.Minho) | 22/12/2026 |
+| Centro Algoritmi, Lab2PT, CBMA e CIPsi (U.Minho) | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 

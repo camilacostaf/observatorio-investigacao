@@ -259,3 +259,28 @@
 ### Como eu explicaria numa entrevista
 
 > Um site falhava na verificação do certificado. Em vez de desligar a verificação, que é o atalho comum, examinei a cadeia, vi que faltava o certificado intermediário e incluí-o. Depois confirmei que certificados falsos continuavam a ser recusados.
+
+## Etapa 7, parte 3: quatro centros do Minho (22/12/2026)
+
+### O que foi feito
+
+- `coletores/minho_centros.py`: Algoritmi, Lab2PT, CBMA e CIPsi, com 5 vagas abertas neste dia.
+- `limpeza.py`: o mesmo contrato do Minho no portal, no site do centro e no Diário conta uma vez só. As regras de área passaram a reconhecer termos em inglês.
+- 102 testes no total.
+
+### Conceitos novos
+
+- **Função como parâmetro:** os quatro centros partilham tudo, menos a leitura da página. Cada um entrega a sua função de leitura à mesma classe `Centro`.
+- **`yield`:** a função entrega um anúncio de cada vez, sem montar a lista toda.
+- **`git pull --rebase`:** traz os commits do robô e põe o meu por cima. Um envio foi recusado porque o robô tinha gravado uma coleta entretanto; a recusa protege o histórico.
+
+### Decisões
+
+- O prazo vale mais do que a etiqueta: o CIPsi mantinha "Aberto" em dois concursos já terminados.
+- Uma bolsa anunciada que só abre daqui a dias entra no dia da abertura.
+- A descrição do CIPsi traz o nome do investigador responsável, por isso não é guardada nem está nas páginas de teste.
+- O CEB bloqueia robôs de IA no robots.txt. Fica de fora até haver autorização.
+
+### Como eu explicaria numa entrevista
+
+> Quatro sites diferentes, um só coletor: separei o que varia (ler a página) do que é igual (pausa, validação, formato). E não confiei na etiqueta "Aberto" de um deles, porque comparei com o prazo e vi que estava desatualizada.

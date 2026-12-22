@@ -26,7 +26,7 @@ REGRAS = [
     ({SOCIAIS, EXATAS}, r"antropologia biologica"),
     ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
                    r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|ele(c)?trotecni\w*"
-                   r"|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
+                   r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
                    r"|recursos hidricos|hidraulica"),
     ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
                     r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
@@ -46,7 +46,10 @@ REGRAS = [
     ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
                r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
                r"|geologia|geociencias|oceanografia|ciencias do ambiente|computacao"
-               r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"),
+               r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"
+               r"|sistemas de informacao|tecnologias de informacao|biological sciences"
+               r"|biology|microbiology|ecology|genetics|chemistry|biochemistry|physics"
+               r"|mathematics|environmental sciences?|computer science"),
 ]
 REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 
@@ -55,6 +58,9 @@ REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 AREA_NA_FRASE = re.compile(
     r"\báreas? (?:(?:disciplinar(?:es)?|científicas?) )?(?:de|da|do|em) (.+?)"
     r"(?:, (?:da|do|na|no|em regime)\b|\.|;|$)", re.I)
+
+# CTTI-PI-49/26-ISISE(1) no Diário, CTTI-PI-49-26-ISISE(1) noutros lugares
+CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
@@ -107,11 +113,17 @@ def achar_repetidas(vagas):
         edital = re.search(r"\(Ref\. Edital n\.º (\d+)/(\d{4})\)$", v["titulo"])
         if edital and v["fonte"] == "Iscte":
             por_edital["dr-edital-{}-{}".format(*edital.groups())] = v["id"]
-    # O Minho escreve a mesma referência com pontuação diferente nos dois lugares.
-    do_minho = {
-        so_letras_e_numeros(v["titulo"].rsplit("(Ref. ", 1)[-1]): v["id"]
-        for v in vagas if v["id"].startswith("minho-")}
     repetidas = {}
+    # O mesmo contrato do Minho pode sair no portal, no site do centro e no Diário.
+    # A referência é igual, só a pontuação muda. Fica o que informa mais.
+    por_contrato = {}
+    for v in vagas:
+        contrato = CONTRATO_DO_MINHO.search(v["titulo"])
+        if contrato and v["instituicao"] == "Universidade do Minho":
+            por_contrato.setdefault(so_letras_e_numeros(contrato.group()), []).append(v["id"])
+    for ids in por_contrato.values():
+        ids.sort(key=lambda i: (i.startswith("dr-"), not i.startswith("minho-"), i))
+        repetidas.update({outra: ids[0] for outra in ids[1:]})
     for vaga in vagas:
         if not vaga["id"].startswith("dr-"):
             continue
@@ -119,11 +131,6 @@ def achar_repetidas(vagas):
         principal = por_edital.get(vaga["id"].rsplit("-", 1)[0])
         if principal:
             repetidas[vaga["id"]] = principal
-        if vaga["instituicao"] == "Universidade do Minho":
-            titulo = so_letras_e_numeros(vaga["titulo"])
-            for referencia, principal in do_minho.items():
-                if referencia in titulo:
-                    repetidas[vaga["id"]] = principal
         for referencia in re.findall(r"[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+-\d+", vaga["titulo"]):
             principal = por_referencia.get((vaga["instituicao"], referencia))
             if principal:

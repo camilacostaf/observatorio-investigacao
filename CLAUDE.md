@@ -85,7 +85,7 @@ O valor pago fica fora da primeira versão.
 ## Regras de coleta
 
 - **Quem coleta é o GitHub Actions**, todos os dias. No computador, usar só `python coletar.py --teste`: se os dois gravarem, o banco entra em conflito, e um arquivo `.db` não se junta como texto.
-- Antes de mexer no código, rodar `git pull` para trazer as coletas do robô.
+- Antes de mexer no código, e de novo antes de cada `git push`, rodar `git pull --rebase` para trazer as coletas do robô.
 - Verificar o `robots.txt` e os termos de cada site antes de programar o coletor.
 - Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia.
 - Não contornar bloqueios, logins ou CAPTCHAs.
@@ -125,7 +125,10 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
-- [ ] Minho, centros com bolsas: https://algoritmi.uminho.pt/open-positions/, https://www.jusgov.uminho.pt/centre/vacancies/, Lab2PT, CIPsi, CMEMS, CBMA, ICVS
+- [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
+- [ ] Minho, centros por fazer: JusGov (https://www.jusgov.uminho.pt/centre/vacancies/, sem vagas abertas em 22/12/2026) e ICVS
+- [!] Minho, CEB: o robots.txt bloqueia robôs de IA. Pedir autorização
+- [!] Minho, CMEMS: a ligação segura do site falhou em 22/12/2026. Tentar de novo
 - [ ] Aveiro: https://www.ua.pt/pt/recrutamento
 - [x] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs (desde 22/12/2026; não abrir /content/files/, bloqueado no robots.txt; zero abertas é normal)
 - [ ] Algarve: https://www.ualg.pt/procedimentos-concursais

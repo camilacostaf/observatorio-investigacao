@@ -69,6 +69,28 @@ FONTES = {
         "link": "https://www.cecs.uminho.pt/",
         "cobre": "Bolsas e contratos anunciados nas notícias do centro, na Universidade do Minho.",
     },
+    "Centro Algoritmi": {
+        "nome": "Centro Algoritmi",
+        "link": "https://algoritmi.uminho.pt/open-positions/",
+        "cobre": "Bolsas e contratos do centro de engenharia e informática da Universidade do "
+                 "Minho.",
+    },
+    "Lab2PT": {
+        "nome": "Laboratório de Paisagens, Património e Território (Lab2PT)",
+        "link": "https://lab2pt.net/opportunities",
+        "cobre": "Bolsas e contratos do centro, na Universidade do Minho.",
+    },
+    "CBMA": {
+        "nome": "Centro de Biologia Molecular e Ambiental (CBMA)",
+        "link": "https://cbma.uminho.pt/opportunities/",
+        "cobre": "Bolsas e contratos do centro, na Universidade do Minho. Os títulos estão em "
+                 "inglês, como no original.",
+    },
+    "CIPsi": {
+        "nome": "Centro de Investigação em Psicologia (CIPsi)",
+        "link": "https://cipsi.uminho.pt/oportunidades",
+        "cobre": "Bolsas do centro, na Universidade do Minho.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

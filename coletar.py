@@ -16,6 +16,7 @@ import banco
 from coletores import cecs, diario_republica, fct, ihc, iscte, minho
 from coletores.apply import COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
+from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
 
 DADOS = Path(__file__).parent / "dados"
 
@@ -30,6 +31,10 @@ COLETORES = {
     "ihc": ihc,
     "minho": minho,
     "cecs": cecs,
+    "algoritmi": ALGORITMI,
+    "lab2pt": LAB2PT,
+    "cbma": CBMA,
+    "cipsi": CIPSI,
 }
 
 
