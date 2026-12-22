@@ -148,8 +148,8 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 ## Etapas
 
 - [x] **0. Preparar:** pasta, ambiente virtual, Git e repositório público
-- [~] **1. Primeiro coletor:** Porto, do HTML até uma tabela
-- [ ] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
+- [x] **1. Primeiro coletor:** Porto, do HTML até uma tabela
+- [~] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
 - [ ] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
 - [ ] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
 - [ ] **5. Limpar e classificar:** vínculo, área e vagas repetidas

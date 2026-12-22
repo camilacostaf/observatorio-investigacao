@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from coletores import porto
+from coletores import comum, porto
 
 PAGINAS = Path(__file__).parent / "paginas"
 HOJE = "2026-12-22"
@@ -33,7 +33,7 @@ def test_le_todas_as_vagas_da_pagina():
 def test_converte_para_o_formato_comum():
     procedimentos, rotulos, _ = porto.ler_pagina(pagina(1))
     vaga = porto.converter(procedimentos[0], rotulos, HOJE)
-    assert list(vaga) == porto.CAMPOS
+    comum.validar(vaga)
     assert vaga["id"] == "porto-di9seyl4ilo9erms"
     assert vaga["titulo"] == "BOLS-FEUP-26-112 - Bolsa de investigação: Engenharia Química"
     assert vaga["unidade"] == "Faculdade de Engenharia da Universidade do Porto"

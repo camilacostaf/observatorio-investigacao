@@ -1,0 +1,53 @@
+"""O que é igual para todos os coletores: formato, regras e arquivos brutos."""
+
+import csv
+from datetime import date
+
+IDENTIFICACAO = (
+    "observatorio-investigacao/0.1 "
+    "(+https://github.com/camilacostaf/observatorio-investigacao)"
+)
+PAUSA_SEGUNDOS = 2
+
+CAMPOS = [
+    "id", "titulo", "instituicao", "unidade", "cidade", "vinculo", "area",
+    "grau_exigido", "data_abertura", "prazo", "link_oficial", "fonte",
+    "primeira_vez_visto", "ultima_vez_visto",
+]
+OBRIGATORIOS = ["id", "titulo", "link_oficial", "fonte",
+                "primeira_vez_visto", "ultima_vez_visto"]
+DATAS = ["data_abertura", "prazo", "primeira_vez_visto", "ultima_vez_visto"]
+VINCULOS = {"bolsa", "contrato", "docência", "outro", "a confirmar"}
+GRAUS = {"licenciatura", "mestrado", "doutoramento", "desconhecido"}
+
+
+def validar(vaga):
+    """Interrompe se a vaga não seguir o formato comum."""
+    if list(vaga) != CAMPOS:
+        raise ValueError(f"Campos diferentes do formato comum: {list(vaga)}")
+    for campo in OBRIGATORIOS:
+        if not vaga[campo]:
+            raise ValueError(f"{vaga['id']}: falta o campo {campo}")
+    if vaga["vinculo"] not in VINCULOS:
+        raise ValueError(f"{vaga['id']}: vínculo desconhecido: {vaga['vinculo']}")
+    if vaga["grau_exigido"] not in GRAUS:
+        raise ValueError(f"{vaga['id']}: grau desconhecido: {vaga['grau_exigido']}")
+    for campo in DATAS:
+        texto = vaga[campo]
+        # Data vazia é permitida: melhor vazia do que inventada.
+        if texto and date.fromisoformat(texto).isoformat() != texto:
+            raise ValueError(f"{vaga['id']}: {campo} fora do formato: {texto}")
+
+
+def gravar_csv(vagas, caminho):
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    # utf-8-sig faz o Excel mostrar os acentos corretamente
+    with caminho.open("w", newline="", encoding="utf-8-sig") as arquivo:
+        escritor = csv.DictWriter(arquivo, fieldnames=CAMPOS)
+        escritor.writeheader()
+        escritor.writerows(vagas)
+
+
+def ler_csv(caminho):
+    with caminho.open(newline="", encoding="utf-8-sig") as arquivo:
+        return list(csv.DictReader(arquivo))

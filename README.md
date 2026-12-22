@@ -36,11 +36,18 @@ python -m pip install -r requirements.txt
 ## Coletar e testar
 
 ```powershell
-python -m coletores.porto
+python coletar.py
 python -m pytest
 ```
 
-A coleta grava uma tabela em `dados/`. Os testes usam páginas salvas e não acessam a internet.
+A coleta visita cada site no máximo uma vez por dia. Os testes não acessam a internet.
+
+| Onde | O que é |
+|---|---|
+| `coletores/` | um arquivo por fonte, mais o formato comum |
+| `banco.py` | estrutura do banco e regras do histórico |
+| `dados/brutos/` | o que cada fonte mostrou em cada dia |
+| `dados/observatorio.db` | banco SQLite com todas as vagas já vistas |
 
 ## Transparência
 

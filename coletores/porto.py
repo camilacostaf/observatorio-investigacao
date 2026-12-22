@@ -1,34 +1,19 @@
-"""Coletor da Universidade do Porto (Apply U.Porto).
+"""Coletor da Universidade do Porto (Apply U.Porto)."""
 
-Para rodar, a partir da pasta do projeto:
-    python -m coletores.porto
-"""
-
-import csv
 import json
 import sys
 import time
 from datetime import date
-from pathlib import Path
 
 import httpx
 from bs4 import BeautifulSoup
 
+from coletores.comum import IDENTIFICACAO, PAUSA_SEGUNDOS
+
 ENDERECO = "https://www.apply.up.pt"
 FONTE = "Universidade do Porto (Apply)"
-IDENTIFICACAO = (
-    "observatorio-investigacao/0.1 "
-    "(+https://github.com/camilacostaf/observatorio-investigacao)"
-)
-PAUSA_SEGUNDOS = 2
 PAUSA_PARA_RELER = 120
 MAXIMO_DE_PAGINAS = 50  # evita um ciclo sem fim se o site mudar
-
-CAMPOS = [
-    "id", "titulo", "instituicao", "unidade", "cidade", "vinculo", "area",
-    "grau_exigido", "data_abertura", "prazo", "link_oficial", "fonte",
-    "primeira_vez_visto", "ultima_vez_visto",
-]
 
 VINCULOS = {
     "scholarships": "bolsa",
@@ -154,20 +139,3 @@ def coletar(cliente=None, hoje=None, pausa=PAUSA_SEGUNDOS,
     if len(vagas) != total:
         print(f"AVISO: o Porto anuncia {total} vagas, mas lemos {len(vagas)}.", file=sys.stderr)
     return vagas
-
-
-def gravar_csv(vagas, caminho):
-    caminho.parent.mkdir(parents=True, exist_ok=True)
-    # utf-8-sig faz o Excel mostrar os acentos corretamente
-    with caminho.open("w", newline="", encoding="utf-8-sig") as arquivo:
-        escritor = csv.DictWriter(arquivo, fieldnames=CAMPOS)
-        escritor.writeheader()
-        escritor.writerows(vagas)
-
-
-if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
-    vagas = coletar()
-    caminho = Path("dados") / f"porto-{date.today().isoformat()}.csv"
-    gravar_csv(vagas, caminho)
-    print(f"{len(vagas)} vagas gravadas em {caminho}")

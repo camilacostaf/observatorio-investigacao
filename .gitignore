@@ -14,8 +14,7 @@ __pycache__/
 .claude/settings.local.json
 
 # Arquivos temporários do SQLite.
-# O banco (.db) não está aqui de propósito: o histórico precisa ser
-# guardado, e na etapa 2 decidimos onde.
+# O banco (.db) não está aqui de propósito: o histórico vai para o GitHub.
 *.db-journal
 *.db-wal
 *.db-shm

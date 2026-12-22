@@ -46,3 +46,33 @@
 ### Como eu explicaria numa entrevista
 
 > Meu primeiro coletor lê as vagas da Universidade do Porto e entrega um formato comum. Comparei o que li com o total que o site anuncia e descobri que faltava uma vaga. A causa era o cache: cada página da lista tinha uma idade diferente. Passei a remover repetidas pelo identificador, a conferir o total e a repetir a leitura quando ele não bate. Também deixei de fora a página que traz nomes do júri, para não recolher dados pessoais.
+
+## Etapa 2: formato comum e banco (22/12/2026)
+
+### O que foi feito
+
+- `coletores/comum.py`: o formato comum e a validação que toda vaga precisa passar.
+- `banco.py`: banco SQLite com as tabelas `vagas`, `fontes` e `coletas`.
+- `coletar.py`: um só comando coleta todas as fontes e guarda no banco.
+- 49 vagas do Porto carregadas. Rodar de novo não duplicou nenhuma.
+- 19 testes no total, e uma simulação do dia seguinte numa cópia do banco.
+
+### Conceitos novos
+
+- **SQLite:** banco de dados num único arquivo, sem servidor.
+- **Chave primária:** coluna que identifica cada linha e não se repete. Aqui, é o `id` da vaga.
+- **Upsert:** insere se a linha é nova e atualiza se já existe (`ON CONFLICT DO UPDATE`).
+- **Idempotência:** rodar duas vezes dá o mesmo resultado que rodar uma.
+- **Transação:** um conjunto de mudanças que entra inteiro ou não entra.
+- **Gatilho (trigger):** regra que o banco executa sozinho. O nosso recusa qualquer `DELETE` de vaga.
+- **NULL:** a forma de o banco dizer "não sabemos".
+
+### Decisões
+
+- Guardamos também os arquivos brutos de cada dia. O banco fica com a versão mais recente da vaga; os brutos mostram como ela era antes, por exemplo antes de um prazo prorrogado.
+- A tabela `coletas` separa "a vaga saiu do site" de "nesse dia a coleta falhou".
+- O banco vai para o GitHub. Se crescer demais, revemos na etapa 4.
+
+### Como eu explicaria numa entrevista
+
+> Modelei o banco para preservar o histórico. Cada coleta faz um upsert: vagas novas entram, as conhecidas têm a última data atualizada e as que saíram do site permanecem. A carga é idempotente, então posso repeti-la sem duplicar. A regra de nunca apagar está num gatilho do próprio banco, e não só no código. Também registro cada coleta, para não confundir uma falha do robô com o encerramento de uma vaga.

@@ -1,0 +1,55 @@
+"""Coleta todas as fontes e guarda no banco.
+
+Para rodar, a partir da pasta do projeto:
+    python coletar.py
+"""
+
+import sys
+from contextlib import closing
+from datetime import date
+from pathlib import Path
+
+import banco
+from coletores import porto
+from coletores.comum import gravar_csv, ler_csv
+
+DADOS = Path(__file__).parent / "dados"
+
+# Fonte nova: acrescentar aqui. O nome curto vira o nome do arquivo bruto.
+COLETORES = {"porto": porto}
+
+
+def obter_vagas(nome, coletor, hoje, dados):
+    """Usa o arquivo bruto de hoje, se existir, para visitar o site só uma vez por dia."""
+    arquivo = dados / "brutos" / f"{nome}-{hoje}.csv"
+    if arquivo.exists():
+        print(f"{nome}: já coletado hoje, usando {arquivo.name}")
+        return ler_csv(arquivo)
+    vagas = coletor.coletar(hoje=hoje)
+    gravar_csv(vagas, arquivo)
+    return vagas
+
+
+def executar(coletores=COLETORES, hoje=None, dados=DADOS):
+    """Coleta cada fonte. Devolve os nomes das que falharam."""
+    hoje = hoje or date.today().isoformat()
+    dados.mkdir(parents=True, exist_ok=True)
+    falhas = []
+    with closing(banco.abrir(dados / "observatorio.db")) as conexao:
+        for nome, coletor in coletores.items():
+            try:
+                vagas = obter_vagas(nome, coletor, hoje, dados)
+                novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas)
+                print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas")
+            except Exception as erro:  # uma fonte com problema não para as outras
+                falhas.append(nome)
+                print(f"AVISO: {nome} falhou: {erro!r}", file=sys.stderr)
+        print(f"Total no banco: {banco.contar(conexao)} vagas")
+    return falhas
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    # Sair com erro faz o GitHub Actions avisar, na etapa 4.
+    sys.exit(1 if executar() else 0)
