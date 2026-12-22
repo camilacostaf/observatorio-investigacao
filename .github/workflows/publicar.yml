@@ -38,5 +38,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # Em 22/12/2026 a publicação falhou por procurar o pacote um segundo depois do
+      # envio, antes de o GitHub o registrar.
+      - run: sleep 15
       - id: publicacao
         uses: actions/deploy-pages@v5

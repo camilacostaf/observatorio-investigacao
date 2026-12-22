@@ -176,6 +176,7 @@
 - `gerar_site.py`: escolhe no banco as vagas ainda abertas e gera `site/dados.json`.
 - `site/`: página de vagas, com busca e filtros, e página "Fontes cobertas".
 - `.github/workflows/publicar.yml`: publica o site depois de cada coleta.
+- Site publicado em https://camilacostaf.github.io/observatorio-investigacao/. A primeira tentativa falhou porque um passo procurou o pacote antes de o GitHub o registrar; repetir resolveu, e uma pausa evita que volte a acontecer.
 - Testes no navegador, em tela grande e de celular, e 59 testes automáticos no total.
 
 ### Conceitos novos

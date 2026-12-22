@@ -4,6 +4,8 @@ Nome provisório. Este arquivo orienta o Claude Code em todas as sessões deste 
 
 ## O que estamos construindo
 
+Site no ar desde 22/12/2026: https://camilacostaf.github.io/observatorio-investigacao/
+
 Um site gratuito que:
 
 1. reúne num só lugar as bolsas e vagas de investigação em Portugal, de **todas as áreas e todas as fontes possíveis**;
@@ -159,7 +161,7 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 - [x] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
 - [x] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
 - [x] **5. Limpar e classificar:** vínculo, área e vagas repetidas
-- [~] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
+- [x] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
 - [ ] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
 - [ ] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre
 - [ ] **9. Balanço de 2027**
