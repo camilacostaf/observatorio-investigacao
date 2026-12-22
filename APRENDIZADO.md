@@ -555,3 +555,34 @@
 ### Como eu explicaria numa entrevista
 
 > O primeiro gráfico dizia que dois terços das vagas são bolsas. Antes de publicar, perguntei o que poderia enganar: a docência fica aberta 47 dias e as bolsas 17, então num retrato de um dia a docência aparece mais do que devia. Escrevi isso na própria página.
+
+## Etapa 8, parte 2: comparar trimestres (22/12/2026)
+
+### O que foi feito
+
+- `consultas/comparacao.sql`: compara as vagas novas de dois trimestres seguidos.
+- Na página Números, a secção da comparação fica escondida até haver dois trimestres completos. A primeira será entre o 1.º e o 2.º trimestre de 2027.
+- A página agora diz quantas vagas já estavam abertas quando a fonte entrou. Hoje são todas: 215 de 215.
+- São 272 testes. Tirei cada regra da consulta, uma de cada vez, e em todos os casos um teste falhou.
+
+### As regras da comparação
+
+1. A fonte entrou antes do primeiro trimestre. Assim, as vagas que já estavam abertas ficam fora.
+2. A fonte nunca ficou mais de 7 dias seguidos sem coleta. Uma falha nossa pareceria queda de vagas.
+3. Os dois trimestres já terminaram.
+4. Se a vaga está em duas fontes, conta uma vez, mesmo que só uma delas seja comparável.
+
+### Conceitos novos
+
+- **Estoque e fluxo:** estoque é o que está aberto hoje; fluxo é o que surge num período. Só o fluxo permite falar em aumento ou queda.
+- **`LAG`:** olha para a linha anterior. Serve para medir os dias entre uma coleta e a seguinte.
+- **`HAVING`:** filtra grupos depois da conta. O `WHERE` filtra linhas antes dela.
+- **Teste de mutação:** estragar o código de propósito para ver se algum teste percebe.
+
+### Limite conhecido
+
+O Diário da República só mostra a edição do dia. Uma falha de um dia perde os avisos desse dia, mesmo dentro do limite de 7.
+
+### Como eu explicaria numa entrevista
+
+> Quando uma fonte nova entrava, o aviso que já tínhamos do Diário da República passava a ser marcado como repetido dela. Se eu excluísse a fonte nova da comparação, a vaga sumia e parecia uma queda. Resolvi contando a vaga pela primeira fonte comparável que a mostrou, e escrevi um teste para esse caso.

@@ -208,9 +208,28 @@ function mostrar(dados, trimestre) {
 
   const forte = criar("strong", "O acompanhamento é recente.");
   pegar("cobertura").replaceChildren(forte,
-    ` A recolha começou em ${formatarData(dados.primeira_coleta)}. Neste período houve ${cobertura.fontes} fontes, ` +
-    `e ${cobertura.fontes_o_periodo_todo || "nenhuma"} esteve presente do primeiro ao último dia do trimestre. ` +
-    "Quando houver mais trimestres, só essas servem para comparar: fonte nova não é aumento de vagas.");
+    ` A recolha começou em ${formatarData(dados.primeira_coleta)}. Neste período houve ${cobertura.fontes} fontes. ` +
+    (dados.trimestres.some((t) => t.comparacao) ? "" :
+      "A primeira comparação possível é entre o 1.º e o 2.º trimestre de 2027, em julho. ") +
+    "Só comparamos fontes acompanhadas nos dois trimestres, porque fonte nova não é aumento de vagas.");
+
+  pegar("vies").hidden = !cobertura.ja_abertas;
+  pegar("ja-abertas").textContent = `${numero.format(cobertura.ja_abertas)} das ${plural(cobertura.vagas, "vaga", "vagas")}`;
+  mostrarEvolucao(trimestre);
+}
+
+function mostrarEvolucao({ nome, comparacao }) {
+  pegar("evolucao").hidden = !comparacao;
+  if (!comparacao) return;
+  const grupos = agrupar(comparacao.vinculos.flatMap(({ vinculo, antes, depois }) => [
+    { grupo: comparacao.anterior, vinculo, vagas: antes }, { grupo: nome, vinculo, vagas: depois }]));
+  const [antes, depois] = grupos;
+  desenharBarras(pegar("comparacao"), "Vagas novas por trimestre e vínculo", "Trimestre", grupos);
+  pegar("frase-evolucao").textContent =
+    `${plural(depois.total, "vaga nova", "vagas novas")}, contra ${numero.format(antes.total)} no trimestre anterior.`;
+  pegar("nota-evolucao").textContent =
+    `Conta só ${plural(comparacao.fontes, "fonte acompanhada", "fontes acompanhadas")} durante os dois trimestres ` +
+    "e só vagas surgidas nesse período. Por isso o total pode ser menor do que o dos outros gráficos.";
 }
 
 try {

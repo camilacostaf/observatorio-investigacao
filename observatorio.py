@@ -55,12 +55,25 @@ def trimestre_de(dia):
             (seguinte - timedelta(days=1)).isoformat())
 
 
-def consultar(conexao, nome, inicio, fim):
+def consultar(conexao, nome, inicio, fim, **outros):
     sql = (CONSULTAS / f"{nome}.sql").read_text(encoding="utf-8")
-    return [dict(linha) for linha in conexao.execute(sql, {"inicio": inicio, "fim": fim})]
+    return [dict(linha) for linha in conexao.execute(sql, {"inicio": inicio, "fim": fim, **outros})]
 
 
-def resumir(conexao, nome, inicio, fim):
+def comparar_com_anterior(conexao, inicio, fim, ultima_coleta):
+    """Compara com o trimestre anterior, ou devolve None se ainda não é possível."""
+    if ultima_coleta < fim:  # um trimestre a meio pareceria sempre uma queda
+        return None
+    vespera = date.fromisoformat(inicio) - timedelta(days=1)
+    anterior, inicio_anterior, _ = trimestre_de(vespera.isoformat())
+    linhas = consultar(conexao, "comparacao", inicio_anterior, fim, meio=inicio)
+    if not linhas:
+        return None
+    return {"anterior": anterior, "fontes": linhas[0]["fontes"],
+            "vinculos": [{c: linha[c] for c in ("vinculo", "antes", "depois")} for linha in linhas]}
+
+
+def resumir(conexao, nome, inicio, fim, ultima_coleta):
     return {
         "nome": nome,
         "inicio": inicio,
@@ -70,6 +83,7 @@ def resumir(conexao, nome, inicio, fim):
         "areas": consultar(conexao, "areas", inicio, fim),
         "instituicoes": consultar(conexao, "instituicoes", inicio, fim),
         "dias": consultar(conexao, "dias_para_concorrer", inicio, fim),
+        "comparacao": comparar_com_anterior(conexao, inicio, fim, ultima_coleta),
     }
 
 
@@ -78,10 +92,11 @@ def montar_resumos(conexao):
     conexao.create_function("tipo_de_instituicao", 1, tipo_de_instituicao, deterministic=True)
     dias = conexao.execute("SELECT DISTINCT primeira_vez_visto FROM observatorio").fetchall()
     trimestres = {trimestre_de(dia[0]) for dia in dias}
+    ultima_coleta = conexao.execute("SELECT MAX(data) FROM coletas").fetchone()[0]
     return {
         "primeira_coleta": conexao.execute("SELECT MIN(data) FROM coletas").fetchone()[0],
-        "ultima_coleta": conexao.execute("SELECT MAX(data) FROM coletas").fetchone()[0],
-        "trimestres": [resumir(conexao, *trimestre)
+        "ultima_coleta": ultima_coleta,
+        "trimestres": [resumir(conexao, *trimestre, ultima_coleta)
                        for trimestre in sorted(trimestres, key=lambda t: t[1], reverse=True)],
     }
 
@@ -96,3 +111,4 @@ if __name__ == "__main__":
             print(f"\n{pergunta}")
             for linha in resumo[pergunta]:
                 print("  ", " | ".join(str(valor) for valor in linha.values()))
+        print("\ncomparação com o trimestre anterior:", resumo["comparacao"] or "ainda não é possível")

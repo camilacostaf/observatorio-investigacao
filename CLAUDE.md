@@ -80,7 +80,7 @@ O valor pago fica fora da primeira versão.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - **Consulta nova:** um arquivo `.sql` em `consultas/`, chamado em `observatorio.py`. Nas análises, instituição nova que cair em "Outras" pede um nome nas listas desse arquivo.
-- **Viés do primeiro dia:** quando uma fonte entra, vemos as vagas já abertas, e as de prazo longo aparecem mais. No balanço, contar só vagas surgidas depois da entrada da fonte.
+- **Viés do primeiro dia:** quando uma fonte entra, vemos as vagas já abertas, e as de prazo longo aparecem mais. No balanço, contar só vagas surgidas depois da entrada da fonte. `consultas/comparacao.sql` já faz isso e exclui fontes que ficaram mais de 7 dias seguidos sem coleta. É a única consulta que lê também as repetidas, para uma fonte nova não esconder vagas que outra já mostrava.
 - O balanço descreve **vagas publicadas**, não quem foi contratado.
 - Não recolher dados pessoais de júris ou candidatos.
 
@@ -207,7 +207,7 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 - [x] **5. Limpar e classificar:** vínculo, área e vagas repetidas
 - [x] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
 - [~] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
-- [~] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre (desde 22/12/2026: `consultas/`, `observatorio.py` e a página Números; falta a evolução no tempo, que precisa de pelo menos dois trimestres)
+- [~] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre (desde 22/12/2026: `consultas/`, `observatorio.py` e a página Números; a comparação entre trimestres está pronta e aparece sozinha quando o 2.º trimestre de 2027 terminar)
 - [ ] **9. Balanço de 2027**
 
 ## Referência
