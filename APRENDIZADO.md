@@ -643,3 +643,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Percebi que um contrato de assistente de investigação era contado numa universidade e ignorado num laboratório. Passei a regra para um só lugar, testei com exemplos que devem e não devem entrar e medi o efeito nos sites reais: naquele dia, zero.
+
+## Etapa 7, parte 17: Ciências, ISEP e Direito (22/12/2026)
+
+### O que foi feito
+
+- Três fontes novas: a Faculdade de Ciências da ULisboa, o ISEP (Politécnico do Porto) e o Lisbon Public Law, centro da Faculdade de Direito. São 53 no total.
+- Num teste com os sites reais, trouxeram 15 vagas: 5 de Ciências, 10 do ISEP e nenhuma de Direito.
+- O ISEG ficou por fazer: não tem uma lista única, e um dos centros está com o certificado de segurança vencido.
+- A limpeza aprendeu palavras de área novas, como "Engineering" e "Cosmologia". Nenhuma das 229 vagas antigas mudou de área.
+
+### Conceitos novos
+
+- **JSON dentro da página:** o portal de Ciências manda os dados já organizados num atributo do HTML. É mais seguro ler dali do que do desenho da página.
+- **Completar uma data sem ano:** o ISEP escreve "até 30 de dezembro". Usamos o ano que deixa a data mais perto do dia da coleta. Se escolhêssemos sempre a próxima data, um "30 de junho" esquecido na lista pareceria aberto por mais seis meses.
+- **A palavra não basta:** a "Bolsa de Jovens Investigadores" de Direito é uma lista de consultores para chamar se houver trabalho. O site a põe em "Bolsas de Investigação", mas ela não é uma vaga.
+
+### Como eu explicaria numa entrevista
+
+> Um site publicava prazos sem o ano. Em vez de deixar o campo vazio ou supor o ano atual, defini uma regra explícita, a data mais próxima do dia da coleta, e testei os casos da virada do ano.

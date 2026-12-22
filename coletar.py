@@ -15,11 +15,12 @@ from pathlib import Path
 
 import banco
 from coletores import (
-    catolica_iep, cecs, ces, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
-    inesc_id, inesc_tec, iniav, ipma, iscte, leiria, lip, lusofona, minho, nova_fct,
-    politecnica_braganca, politecnica_castelo_branco, politecnica_cavado_ave,
-    politecnica_coimbra, politecnica_guarda, politecnica_lisboa, politecnica_santarem,
-    politecnica_setubal, politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
+    catolica_iep, cecs, ces, ciencias, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
+    inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law,
+    lusofona, minho, nova_fct, politecnica_braganca, politecnica_castelo_branco,
+    politecnica_cavado_ave, politecnica_coimbra, politecnica_guarda, politecnica_lisboa,
+    politecnica_santarem, politecnica_setubal, politecnica_viana, tecnico, uac, ubi,
+    uevora, ulisboa, utad)
 from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
@@ -83,6 +84,9 @@ COLETORES = {
     "igot": IGOT,
     "medicina": MEDICINA,
     "psicologia": PSICOLOGIA,
+    "ciencias": ciencias,
+    "lisbon-public-law": lisbon_public_law,
+    "isep": isep,
 }
 
 

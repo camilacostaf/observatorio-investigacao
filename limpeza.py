@@ -26,7 +26,7 @@ REGRAS = [
                  r"|producao aquatica|producao animal\W*(nutricao)?"),
     ({SOCIAIS, EXATAS}, r"antropologia biologica"),
     ({ENGENHARIA}, r"gestao industrial|(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
-                   r"|\w+ engineering|(bio|neuro)engenharia|bioengineering|biotecnolog\w*"
+                   r"|(\w+ )?engineering|(bio|neuro)engenharia|bioengineering|biotecnolog\w*"
                    r"|tecnologias industriais|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
                    r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
@@ -49,12 +49,13 @@ REGRAS = [
                 r"|relacoes internacionais|servico social|turismo|contabilidade|marketing"
                 r"|communication sciences?|estudos (de genero|urbanos|europeus)"),
     ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
-               r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
+               r"|fisica|astro\w*|cosmolog\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
                r"|geologia|geociencias|oceanografia|ciencias do ambiente|ciencias? ambienta(l|is)|computacao"
                r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"
                r"|programacao|sistemas (computacionais|inteligentes)|sistemas de informacao|tecnologias de informacao|biological sciences"
                r"|biology|microbiology|ecology|genetics|chemistry|biochemistry|physics"
-               r"|mathematics|environmental sciences?|computer science|informatics"),
+               r"|mathematics|environmental sciences?|computer science|informatics"
+               r"|physical sciences|geology|geophysics|oceanography"),
 ]
 REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 

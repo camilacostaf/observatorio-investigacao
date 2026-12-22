@@ -287,6 +287,22 @@ FONTES = {
         "link": "https://www.psicologia.ulisboa.pt/sobre/rh/bolsas/",
         "cobre": "Só bolsas. Docentes e investigadores vêm do portal central da ULisboa.",
     },
+    "ULisboa, Faculdade de Ciências (bolsas e contratos)": {
+        "nome": "ULisboa, Faculdade de Ciências (bolsas e contratos)",
+        "link": "https://concursus.ciencias.ulisboa.pt/concursos",
+        "cobre": "Bolsas e contratos de doutorados da faculdade e da FCiências.ID. "
+                 "Os docentes vêm do portal central da ULisboa.",
+    },
+    "Lisbon Public Law": {
+        "nome": "Lisbon Public Law (Faculdade de Direito da ULisboa)",
+        "link": "https://lisbonpubliclaw.pt/open-calls/",
+        "cobre": "Bolsas e contratos de investigação em Direito Público.",
+    },
+    "ISEP (bolsas)": {
+        "nome": "Instituto Superior de Engenharia do Porto (bolsas)",
+        "link": "https://www.isep.ipp.pt/New/ViewNew/5672",
+        "cobre": "Só bolsas de investigação. Os docentes não vêm desta página.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.
