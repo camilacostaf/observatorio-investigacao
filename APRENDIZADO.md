@@ -361,3 +361,26 @@
 ### Como eu explicaria numa entrevista
 
 > Encontrei um prazo onze meses anterior à própria publicação. Em vez de corrigir por suposição, criei uma regra que compara as duas datas, deixa o campo vazio e avisa. O erro fica visível e o dado publicado continua confiável.
+
+## Etapa 7, parte 7: primeiros politécnicos (22/12/2026)
+
+### O que foi feito
+
+- `coletores/leiria.py`, `coletores/politecnica_lisboa.py` e `coletores/politecnica_coimbra.py`.
+- Entraram 12 vagas abertas: 5 de Leiria, 3 de Lisboa e 4 de Coimbra. São 150 testes no total.
+
+### Conceitos novos
+
+- **Texto semiestruturado:** em Coimbra não há tabela, só parágrafos. O código de cada concurso (PRBI/30/2026) serve de marco: tudo até ao código seguinte pertence a ele.
+- **Conferir a contagem:** a página tinha 72 códigos e o coletor lia 69 concursos. Nenhum teste falhava. Só comparar os dois números mostrou que três estavam colados ao anterior.
+- **Chave composta:** em Coimbra o mesmo código volta quando o concurso reabre, então o id junta código e data de abertura.
+
+### Decisões
+
+- Concurso revogado não aparece como aberto.
+- Em Lisboa, vaga sem prazo fica de fora: muitas só têm o júri nomeado, e não dá para saber quais já abriram.
+- Usamos os nomes atuais. Os quatro politécnicos passaram a universidades, e isso importa para o balanço: a categoria mudou, não as instituições.
+
+### Como eu explicaria numa entrevista
+
+> Meus testes passavam, mas a página tinha 72 concursos e eu lia 69. Descobri porque comparo sempre o total da fonte com o total lido. Três registros usavam outra pontuação e estavam sendo absorvidos pelo anterior, sem nenhum erro visível.

@@ -135,6 +135,22 @@ FONTES = {
         "link": "https://apply.uab.pt/search?filters=public_status%3A%3D%3D%3Aopen",
         "cobre": "Todos os procedimentos com candidaturas abertas, com área e prazo.",
     },
+    "Universidade de Leiria e Oeste": {
+        "nome": "Universidade de Leiria e Oeste (antigo Politécnico de Leiria)",
+        "link": "https://recrutamento.ipleiria.pt/processos-ativos",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
+    "Universidade Politécnica de Lisboa": {
+        "nome": "Universidade Politécnica de Lisboa",
+        "link": "https://www.upl.pt/servicos/recursos-humanos/recrutamento/pessoal-docente",
+        "cobre": "Docentes e bolsas de investigação. As vagas em que o site não indica o prazo "
+                 "ficam de fora.",
+    },
+    "Universidade Politécnica de Coimbra": {
+        "nome": "Universidade Politécnica de Coimbra",
+        "link": "https://www.ipc.pt/sobre/rh/procedimentos-concursais/",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

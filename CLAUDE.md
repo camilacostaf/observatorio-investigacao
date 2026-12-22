@@ -142,7 +142,12 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] Docentes e investigadores da UTAD e de Évora: falta localizar a página
 
 ### Lote 4: politécnicos
-- [ ] Lisboa, Porto, Leiria, Coimbra, Setúbal, Bragança, Viseu, Viana do Castelo, Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave
+Os quatro primeiros já se apresentam como universidades: usar o nome atual e guardar o antigo aqui. No balanço, comparar "politécnicos" pela lista deste lote, não pelo nome.
+- [x] Leiria, hoje Universidade de Leiria e Oeste: https://recrutamento.ipleiria.pt/processos-ativos (desde 22/12/2026; uma bolsa pode sair em duas listas)
+- [x] Lisboa, hoje Universidade Politécnica de Lisboa: https://www.upl.pt/servicos/recursos-humanos/recrutamento/pessoal-docente e https://www.upl.pt/id-inovacao/bolsas/bolsas-de-investigacao (desde 22/12/2026; várias vagas sem prazo ficam de fora)
+- [x] Coimbra, hoje Universidade Politécnica de Coimbra: https://www.ipc.pt/sobre/rh/procedimentos-concursais/ (desde 22/12/2026; texto corrido, o código repete-se quando o concurso reabre)
+- [ ] Porto, hoje Universidade Técnica do Porto: https://www.utporto.pt/concursos só tem dirigentes e a página de bolsas só mostra anúncios antigos. Procurar nas escolas (ISEP, ISCAP, ESE, ESS, ESTG)
+- [ ] Setúbal, Bragança, Viseu, Viana do Castelo, Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave
 
 ### Lote 5: centros e laboratórios
 - [ ] INESC TEC: https://www.inesctec.pt/pt/oportunidades/listagem
