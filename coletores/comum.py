@@ -29,15 +29,17 @@ MESES = ["jan", "fev", "mar", "abr", "mai", "jun",
 GRAUS = {"licenciatura", "mestrado", "doutoramento", "desconhecido"}
 
 
-# Certificado público da entidade que serve muitas universidades. Alguns sites (como
-# o do CECS) esquecem de o enviar, e sem ele o Python não consegue confirmar que o
-# site é verdadeiro. A verificação continua ligada. Válido até 31/12/2039.
-CERTIFICADO_GEANT = Path(__file__).parent / "geant-tls-rsa-1.pem"
+# Certificados públicos da entidade que serve muitas universidades. Alguns sites (como
+# os do CECS e de Setúbal) esquecem de os enviar, e sem eles o Python não consegue
+# confirmar que o site é verdadeiro. A verificação continua ligada. Válidos até 31/12/2039.
+CERTIFICADOS_GEANT = [Path(__file__).parent / nome
+                      for nome in ("geant-tls-rsa-1.pem", "geant-tls-ecc-1.pem")]
 
 
 def criar_cliente():
     seguranca = ssl.create_default_context(cafile=certifi.where())
-    seguranca.load_verify_locations(CERTIFICADO_GEANT)
+    for certificado in CERTIFICADOS_GEANT:
+        seguranca.load_verify_locations(certificado)
     return httpx.Client(
         headers={"User-Agent": IDENTIFICACAO}, timeout=30, follow_redirects=True,
         verify=seguranca)

@@ -384,3 +384,26 @@
 ### Como eu explicaria numa entrevista
 
 > Meus testes passavam, mas a página tinha 72 concursos e eu lia 69. Descobri porque comparo sempre o total da fonte com o total lido. Três registros usavam outra pontuação e estavam sendo absorvidos pelo anterior, sem nenhum erro visível.
+
+## Etapa 7, parte 8: Bragança, Viana do Castelo e Setúbal (22/12/2026)
+
+### O que foi feito
+
+- `coletores/politecnica_braganca.py`, `coletores/politecnica_viana.py` e `coletores/politecnica_setubal.py`.
+- Entraram 20 vagas abertas: 14 de Bragança e 6 de Viana. Setúbal não tinha vagas nossas. São 163 testes no total.
+
+### Conceitos novos
+
+- **JSON e API:** a página de Bragança chega vazia e pede a lista à parte, já em campos com nome (`dataFim`, `carreira`). É mais seguro do que ler HTML, porque não depende do visual da página.
+- **Cadeia de certificados:** um site prova quem é com um certificado assinado por outro, até chegar a uma autoridade conhecida. Setúbal esquece de enviar o do meio. Guardamos esse certificado público, e a verificação continua ligada.
+- **O ambiente faz parte do teste:** o coletor da politécnica de Coimbra funciona no computador e falhou no GitHub, porque o site não respondeu a ele.
+
+### Decisões
+
+- Nas bolsas de Viana, o título usa a área e a referência, não o projeto: uma delas traz por engano o texto de outro projeto.
+- Porto e Viseu ficam por fazer: publicam vagas sem prazo.
+- O coletor de Setúbal interrompe se encontrar um formato novo, porque ainda não vimos lá uma vaga de docência.
+
+### Como eu explicaria numa entrevista
+
+> Um coletor passou em todos os testes e falhou na produção, porque o site não respondia ao servidor do GitHub. As outras fontes foram gravadas na mesma, e o aviso apareceu no registro. Testar o código não substitui observar onde ele roda.

@@ -151,6 +151,24 @@ FONTES = {
         "link": "https://www.ipc.pt/sobre/rh/procedimentos-concursais/",
         "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
     },
+    "Universidade Politécnica de Bragança": {
+        "nome": "Universidade Politécnica de Bragança",
+        "link": "https://concursos.unipb.pt/ui/#/public/concursos/abertos",
+        "cobre": "Docentes, investigadores e bolsas de investigação. Os docentes convidados "
+                 "ficam de fora, porque têm um portal próprio.",
+    },
+    "Universidade Politécnica de Viana do Castelo": {
+        "nome": "Universidade Politécnica de Viana do Castelo",
+        "link": "https://www.ipvc.pt/ipvc/servicos/recursos-humanos/procedimentos-concursais/",
+        "cobre": "Docentes, investigadores e bolsas de investigação. As vagas em que o site não "
+                 "indica o prazo ficam de fora.",
+    },
+    "Universidade Politécnica de Setúbal": {
+        "nome": "Universidade Politécnica de Setúbal",
+        "link": "https://www.unips.pt/conhecer/organizacao/gestao-pessoas/recrutamento/"
+                "candidaturas-abertas/",
+        "cobre": "Docentes, investigadores e bolsas de investigação com candidaturas abertas.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

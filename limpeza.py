@@ -36,6 +36,7 @@ REGRAS = [
                     r"|ingleses|norte-americanos|anglo\w*|germanicos|romanicos|franceses|espanhois|portugueses"
                     r"|asiaticos|africanos)"),
     ({SAUDE}, r"medicina|medicas?|saude|enfermagem|farmac\w*|biomedic\w*|neuroci\w*|neuroimuno\w*"
+              r"|analises clinicas|diagnostico e terapeutica"
               r"|neuroimag\w*|neuropsico\w*|doencas?|clinicas?|nutricao|fisioterapia"
               r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"),
     ({SOCIAIS}, r"ciencias sociais|sociolog\w*|antropolog\w*|psicolog\w*|economi\w*|gestao"
@@ -66,7 +67,9 @@ CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
 ATO_DO_DIARIO = re.compile(r"\(Ref\. (Edital|Aviso)[^\d)]*(\d+)/(\d{4})(?:/2)?\)$", re.I)
 USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa", "Universidade da Beira Interior",
                          "NOVA FCT", "Universidade dos Açores",
-                         "Universidade Politécnica de Coimbra"}
+                         "Universidade Politécnica de Coimbra",
+                         "Universidade Politécnica de Bragança",
+                         "Universidade Politécnica de Viana do Castelo"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
