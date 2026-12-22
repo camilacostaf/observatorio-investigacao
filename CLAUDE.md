@@ -106,11 +106,13 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] FCT / AI²: https://www.fct.pt/concursos/ (desde 22/12/2026; só bolsas e emprego científico; zero é normal fora de época)
 
 ### Lote 2: ciências sociais e humanidades (diferencial)
-- [ ] ICS-ULisboa
-- [ ] CIES-Iscte: https://cies.iscte.pt/np4/321/
-- [ ] DINÂMIA'CET, CEI-Iscte
-- [ ] CES e CEIS20 (Coimbra)
-- [ ] CICS.NOVA, CRIA, IHC
+- [ ] ICS-ULisboa: https://www.ics.ulisboa.pt/info/concursos (robots.txt permite, com espera de 10 segundos; em 22/12/2026 sem processos, falta ver como uma vaga aberta aparece)
+- [x] CIES, DINÂMIA'CET, CEI e CIS (Iscte): pelos dois portais do Iscte, ver Lote 3. O endereço cies.iscte.pt tem o certificado inválido
+- [ ] CES: https://www.ces.uc.pt/pt/agenda-noticias/emprego-bolsas-estagios (em 22/12/2026 a página não mostrava nenhuma vaga)
+- [ ] CEIS20 (Coimbra)
+- [x] IHC: https://ihc.fcsh.unl.pt/oportunidades/ (desde 22/12/2026; mantém vencidas na lista)
+- [ ] CICS.NOVA: sem página de vagas, saem entre as notícias
+- [!] CRIA: o site recusa o robô (erro 403). Não contornar; pedir autorização. As bolsas do CRIA-Iscte entram pelo Iscte
 - [ ] Instituto de Sociologia da U.Porto
 - [ ] ICS e CECS (Minho): https://www.ics.uminho.pt/pt/Extensao/Paginas/Oportunidades-no-ICS.aspx
 - [ ] Plataforma 9: https://plataforma9.com/financiamento.htm
@@ -123,7 +125,7 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/
 - [ ] Minho: https://recrutamento.uminho.pt/
 - [ ] Aveiro: https://www.ua.pt/pt/recrutamento
-- [ ] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs
+- [x] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs (desde 22/12/2026; não abrir /content/files/, bloqueado no robots.txt; zero abertas é normal)
 - [ ] Algarve: https://www.ualg.pt/procedimentos-concursais
 - [ ] Beira Interior: https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento
 - [ ] Évora, UTAD, Madeira, Açores, Universidade Aberta
@@ -162,7 +164,7 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 - [x] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
 - [x] **5. Limpar e classificar:** vínculo, área e vagas repetidas
 - [x] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
-- [ ] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
+- [~] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
 - [ ] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre
 - [ ] **9. Balanço de 2027**
 

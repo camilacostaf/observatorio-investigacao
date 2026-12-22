@@ -20,6 +20,8 @@ OBRIGATORIOS = ["id", "titulo", "link_oficial", "fonte",
                 "primeira_vez_visto", "ultima_vez_visto"]
 DATAS = ["data_abertura", "prazo", "primeira_vez_visto", "ultima_vez_visto"]
 VINCULOS = {"bolsa", "contrato", "docência", "outro", "a confirmar"}
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun",
+         "jul", "ago", "set", "out", "nov", "dez"]
 GRAUS = {"licenciatura", "mestrado", "doutoramento", "desconhecido"}
 
 
@@ -31,6 +33,12 @@ def criar_cliente():
 def limpar(texto):
     """Troca quebras de linha e espaços repetidos por um espaço só."""
     return " ".join((texto or "").split())
+
+
+def ler_data(texto):
+    """"12 de Novembro de 2026" ou "30 Outubro 2026" vira AAAA-MM-DD."""
+    dia, mes, ano = texto.lower().replace(" de ", " ").split()
+    return date(int(ano), MESES.index(mes[:3]) + 1, int(dia)).isoformat()
 
 
 def validar(vaga):

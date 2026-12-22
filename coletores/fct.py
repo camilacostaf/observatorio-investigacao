@@ -10,7 +10,7 @@ from datetime import date
 
 from bs4 import BeautifulSoup
 
-from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar
+from coletores.comum import MESES, PAUSA_SEGUNDOS, criar_cliente, limpar
 
 ENDERECO = "https://www.fct.pt"
 FONTE = "FCT"
@@ -19,9 +19,6 @@ ACEITA_ZERO = True  # os concursos da FCT abrem só em algumas épocas do ano
 # código do filtro no site: (nome que o site mostra, nosso vínculo)
 TIPOS = {"6": ("Bolsas", "bolsa"), "4": ("Emprego científico", "contrato")}
 MAXIMO_DE_PAGINAS = 10
-
-MESES = ["jan", "fev", "mar", "abr", "mai", "jun",
-         "jul", "ago", "set", "out", "nov", "dez"]
 
 
 def ler_prazo(artigo):

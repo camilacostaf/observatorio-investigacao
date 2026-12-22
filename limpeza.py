@@ -89,17 +89,27 @@ def e_tecnica(vaga):
 def achar_repetidas(vagas):
     """Liga cada ato do Diário da República à mesma vaga no site da universidade.
 
-    A pista é a referência (ex.: IT160-26-46), que aparece nos dois lugares.
+    A pista é a referência (ex.: IT160-26-46), que aparece nos dois lugares. No
+    Iscte, ela é o próprio número do edital no Diário (ex.: Edital n.º 1220/2026).
     Devolve {id da repetida: id da principal}. A principal é a da universidade,
     que informa mais: área e prazo.
     """
     por_referencia = {
         (v["instituicao"], v["titulo"].split(" - ")[0]): v["id"]
         for v in vagas if "(Apply)" in v["fonte"]}
+    por_edital = {}
+    for v in vagas:
+        edital = re.search(r"\(Ref\. Edital n\.º (\d+)/(\d{4})\)$", v["titulo"])
+        if edital and v["fonte"] == "Iscte":
+            por_edital["dr-edital-{}-{}".format(*edital.groups())] = v["id"]
     repetidas = {}
     for vaga in vagas:
         if not vaga["id"].startswith("dr-"):
             continue
+        # dr-edital-1220-2026-1207007423: o último número é interno do Diário
+        principal = por_edital.get(vaga["id"].rsplit("-", 1)[0])
+        if principal:
+            repetidas[vaga["id"]] = principal
         for referencia in re.findall(r"[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+-\d+", vaga["titulo"]):
             principal = por_referencia.get((vaga["instituicao"], referencia))
             if principal:

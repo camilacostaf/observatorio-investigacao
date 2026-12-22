@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: quatro fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: sete fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -41,6 +41,9 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Universidade de Coimbra | 22/12/2026 |
 | Diário da República, 2.ª série | 22/12/2026 |
 | FCT (bolsas e emprego científico) | 22/12/2026 |
+| Iscte (universidade) | 22/12/2026 |
+| Iscte Conhecimento e Inovação (centros de investigação) | 22/12/2026 |
+| Instituto de História Contemporânea (NOVA FCSH) | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 

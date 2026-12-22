@@ -41,6 +41,23 @@ FONTES = {
         "cobre": "Concursos abertos de bolsas e de emprego científico. "
                  "O financiamento de projetos fica de fora.",
     },
+    "Iscte": {
+        "nome": "Iscte",
+        "link": "https://recrutamento.iscte-iul.pt/jobs",
+        "cobre": "Docência, investigação e bolsas com candidaturas abertas no portal da "
+                 "universidade.",
+    },
+    "Iscte Conhecimento e Inovação": {
+        "nome": "Iscte Conhecimento e Inovação",
+        "link": "https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs",
+        "cobre": "Contratos e bolsas dos centros de investigação do Iscte, como o CIES, o "
+                 "DINÂMIA'CET, o CEI e o CIS.",
+    },
+    "IHC": {
+        "nome": "Instituto de História Contemporânea (IHC)",
+        "link": "https://ihc.fcsh.unl.pt/oportunidades/",
+        "cobre": "Bolsas e contratos divulgados pelo instituto, na NOVA FCSH.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.
@@ -70,6 +87,9 @@ CATEGORIAS = {
 
 def separar_titulo(titulo):
     """"IT137-26-537 - Bolsas de Investigação: Matemática" vira três partes."""
+    final = re.fullmatch(r"(.+) \(Ref\. (.+)\)", titulo)  # como escrevemos no Iscte
+    if final:
+        return final.group(2), "", final.group(1)
     partes = re.match(r"([A-Z][A-Z0-9-]*\d) - ([^:]+?)(?:: (.+))?$", titulo)
     if not partes:
         return "", "", titulo

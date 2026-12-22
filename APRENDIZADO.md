@@ -198,3 +198,34 @@
 ### Como eu explicaria numa entrevista
 
 > O site é estático: um script lê o banco, aplica as regras do que está aberto e gera um JSON, e o JavaScript filtra no navegador. Não há servidor para manter. Tratei os textos coletados como não confiáveis, para nenhum virar código na página, e fiz os filtros ficarem no endereço, para as pesquisas serem partilháveis.
+
+## Etapa 7, parte 1: Iscte e IHC (22/12/2026)
+
+### O que foi feito
+
+- `coletores/iscte.py`: um código para os dois portais do Iscte (universidade e centros de investigação).
+- `coletores/ihc.py`: Instituto de História Contemporânea.
+- `limpeza.py`: liga o edital do Diário da República à mesma vaga no site do Iscte.
+- 73 testes no total. Em 22/12/2026 as três fontes novas tinham zero vagas abertas.
+
+### Conceitos novos
+
+- **Internet Archive:** guarda cópias antigas de páginas. Serviu para testar com vagas abertas de julho, já que em dezembro não havia nenhuma.
+- **Accept-Language:** parte do pedido que diz em que idioma queremos a página. Sem ela, o Iscte podia responder em inglês e o coletor não entenderia.
+- **Falhar de propósito:** secção ou texto desconhecido interrompe a coleta daquela fonte. É melhor receber um aviso do que classificar errado durante meses.
+- **Certificado e erro 403:** o CIES tem o certificado inválido e o CRIA recusa robôs. Não contornamos nenhum dos dois.
+
+### Decisões
+
+- Só entram vagas abertas. As encerradas que o Iscte continua a mostrar ficam de fora, porque nunca as vimos abertas e tornariam a comparação entre fontes injusta.
+- "Bolsa de interessados" é uma lista para contratar, por isso conta como contrato, e não como bolsa.
+- Zero vagas é aceito, desde que a página continue a ter a estrutura conhecida.
+
+### Limites
+
+- O texto "Prazo de candidaturas até" no portal dos centros é uma suposição: só vimos ali a versão em inglês de uma vaga aberta. Se for diferente, a coleta avisa.
+- O prazo do IHC foi testado com uma vaga real e uma variação.
+
+### Como eu explicaria numa entrevista
+
+> Quando acrescentei fontes sem nenhuma vaga aberta no dia, usei cópias arquivadas da página para testar o caso que importava. E distingui "zero vagas" de "o site mudou", conferindo a estrutura da página antes de aceitar o zero.
