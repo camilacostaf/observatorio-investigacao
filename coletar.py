@@ -2,9 +2,12 @@
 
 Para rodar, a partir da pasta do projeto:
     python coletar.py
+    python coletar.py --teste   (visita os sites, mas não grava no histórico)
 """
 
+import argparse
 import sys
+import tempfile
 from contextlib import closing
 from datetime import date
 from pathlib import Path
@@ -59,5 +62,13 @@ def executar(coletores=COLETORES, hoje=None, dados=DADOS):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
-    # Sair com erro faz o GitHub Actions avisar, na etapa 4.
-    sys.exit(1 if executar() else 0)
+    opcoes = argparse.ArgumentParser()
+    opcoes.add_argument("--teste", action="store_true",
+                        help="visita os sites, mas não grava no histórico")
+    if opcoes.parse_args().teste:
+        with tempfile.TemporaryDirectory() as pasta:
+            falhas = executar(dados=Path(pasta))
+    else:
+        falhas = executar()
+    # Sair com erro faz o GitHub Actions marcar a coleta como falha e avisar.
+    sys.exit(1 if falhas else 0)

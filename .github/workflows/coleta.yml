@@ -1,0 +1,57 @@
+name: Coleta diária
+
+on:
+  schedule:
+    # 13h17 UTC = 13h17 em Portugal no inverno e 14h17 no verão. A essa hora o
+    # Diário da República do dia já saiu. O minuto quebrado evita a fila das horas cheias.
+    - cron: "17 13 * * *"
+  workflow_dispatch: # botão "Run workflow" no site do GitHub
+    inputs:
+      teste:
+        description: Só testar (visita os sites, mas não grava)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # para o robô poder guardar os dados no repositório
+
+concurrency: # nunca duas coletas ao mesmo tempo
+  group: coleta
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Europe/Lisbon # a data gravada é a de Portugal
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Testar sem gravar
+        if: inputs.teste
+        run: python coletar.py --teste
+
+      - name: Coletar
+        if: ${{ !inputs.teste }}
+        run: python coletar.py
+
+      # Roda mesmo se uma fonte falhou: as outras precisam ser guardadas.
+      # A coleta continua marcada como falha, e o GitHub avisa por e-mail.
+      - name: Guardar os dados
+        if: ${{ !cancelled() && !inputs.teste }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          if git diff --cached --quiet; then
+            echo "Nada de novo para guardar."
+            exit 0
+          fi
+          git commit -m "Coleta de $(date +%F)"
+          git pull --rebase
+          git push

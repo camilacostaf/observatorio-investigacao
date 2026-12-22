@@ -110,3 +110,29 @@
 ### Como eu explicaria numa entrevista
 
 > Integrei quatro fontes com formatos diferentes: JSON dentro de HTML, RSS e HTML comum. No Diário da República, só 6 dos 274 atos do dia interessavam, então criei regras de texto e conferi à mão o que elas aceitavam e recusavam. Também distingui um zero legítimo de um site quebrado: na FCT, antes de aceitar zero, o coletor confirma que a página ainda tem a estrutura esperada.
+
+## Etapa 4: automatizar (22/12/2026)
+
+### O que foi feito
+
+- `.github/workflows/coleta.yml`: coleta todos os dias às 13h17 UTC e guarda os dados no repositório.
+- `.github/workflows/testes.yml`: roda os testes a cada mudança no código.
+- Modo `--teste` em `coletar.py`: visita os sites sem gravar no histórico.
+
+### Conceitos novos
+
+- **GitHub Actions:** computador temporário do GitHub que segue uma receita (workflow).
+- **YAML:** formato de texto da receita. Os espaços no início da linha fazem parte do sentido.
+- **Cron:** forma de escrever horários. `17 13 * * *` é "todos os dias às 13h17".
+- **Integração contínua:** testar o código automaticamente a cada envio.
+- **git pull:** traz para o computador o que há de novo no GitHub.
+
+### Decisões
+
+- Se uma fonte falhar, as outras são guardadas, e a coleta fica marcada como falha para o GitHub avisar.
+- Só o GitHub grava no histórico. Um banco SQLite alterado em dois lugares gera um conflito difícil de resolver.
+- Os testes não travam a coleta diária: um teste quebrado não pode custar um dia de dados.
+
+### Como eu explicaria numa entrevista
+
+> Automatizei a coleta com o GitHub Actions. A tarefa roda todos os dias, tolera a falha de uma fonte sem perder as outras e me avisa quando algo quebra. Defini um único lugar que escreve no banco, para evitar conflitos, e criei um modo de teste que percorre o caminho inteiro sem tocar no histórico.

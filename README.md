@@ -45,11 +45,11 @@ python -m pip install -r requirements.txt
 ## Coletar e testar
 
 ```powershell
-python coletar.py
+python coletar.py --teste
 python -m pytest
 ```
 
-A coleta visita cada site no máximo uma vez por dia. Os testes não acessam a internet.
+A coleta oficial roda todos os dias no GitHub Actions e grava em `dados/`. No computador, use o modo `--teste`, que visita os sites sem gravar. Os testes com `pytest` não acessam a internet.
 
 | Onde | O que é |
 |---|---|
