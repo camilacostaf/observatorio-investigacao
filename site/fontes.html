@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fontes cobertas | Observatório das vagas de investigação</title>
+  <meta name="description" content="De onde vêm as vagas, desde quando cada fonte é acompanhada e o que fica de fora.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="fontes.js" type="module"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="nome" href="index.html">Observatório das vagas de investigação</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Vagas</a>
+      <a href="fontes.html" aria-current="page">Fontes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Fontes cobertas</h1>
+    <p class="resumo">As fontes são consultadas uma vez por dia. Se a sua instituição não está aqui, as vagas dela podem faltar na lista.</p>
+
+    <div class="rolar">
+      <table>
+        <thead>
+          <tr><th scope="col">Fonte</th><th scope="col">O que cobre</th><th scope="col">Desde</th><th scope="col">Última verificação</th><th scope="col" class="numero">Vagas abertas</th></tr>
+        </thead>
+        <tbody id="fontes"><tr><td colspan="5">A carregar as fontes…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="texto">
+      <h2>Como as vagas são organizadas</h2>
+      <p><strong>Vínculo.</strong> Bolsa, contrato e docência aparecem separados, porque dão direitos diferentes.</p>
+      <p><strong>Área.</strong> São as seis grandes áreas científicas da OCDE, atribuídas de forma automática pelas palavras do anúncio. Uma vaga que aceita várias áreas aparece em todas. Se o anúncio não é claro, fica “a confirmar”.</p>
+      <p><strong>Prazo.</strong> Vagas sem prazo conhecido ficam na lista durante 30 dias depois da publicação.</p>
+      <p><strong>O que fica de fora.</strong> Vagas técnicas e administrativas. A mesma vaga publicada no Diário da República e no site da universidade aparece uma só vez, quando a referência permite reconhecê-la.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Confirme sempre o prazo e as condições no anúncio oficial. Em caso de diferença, é ele que vale.</p>
+    <p>Projeto independente, sem ligação às instituições listadas. Código e dados no <a href="https://github.com/camilacostaf/observatorio-investigacao">GitHub</a>, desenvolvidos com o Claude Code. Encontrou um erro? <a href="https://github.com/camilacostaf/observatorio-investigacao/issues">Avise aqui</a>.</p>
+  </footer>
+</body>
+</html>

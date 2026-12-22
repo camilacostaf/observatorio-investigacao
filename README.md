@@ -1,6 +1,6 @@
 # Observatório das vagas de investigação em Portugal
 
-*Nome provisório. Projeto em construção: quatro fontes já são coletadas, mas ainda não há site.*
+*Nome provisório. Projeto em construção: quatro fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -55,6 +55,13 @@ python coletar.py --teste
 python -m pytest
 ```
 
+Para ver o site no computador, em http://localhost:8765:
+
+```powershell
+python gerar_site.py
+python -m http.server 8765 --directory site
+```
+
 A coleta oficial roda todos os dias no GitHub Actions e grava em `dados/`. No computador, use o modo `--teste`, que visita os sites sem gravar. Os testes com `pytest` não acessam a internet.
 
 | Onde | O que é |
@@ -62,6 +69,8 @@ A coleta oficial roda todos os dias no GitHub Actions e grava em `dados/`. No co
 | `coletores/` | um arquivo por sistema ou fonte, mais o formato comum |
 | `limpeza.py` | regras de área científica, vagas técnicas e repetidas |
 | `banco.py` | estrutura do banco e regras do histórico |
+| `gerar_site.py` | escolhe as vagas abertas e gera `site/dados.json` |
+| `site/` | páginas do site, em HTML, CSS e JavaScript simples |
 | `dados/brutos/` | o que cada fonte mostrou em cada dia |
 | `dados/observatorio.db` | banco SQLite com todas as vagas já vistas |
 

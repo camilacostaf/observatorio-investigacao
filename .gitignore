@@ -24,3 +24,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+
+# Gerado pelo gerar_site.py a partir do banco
+site/dados.json

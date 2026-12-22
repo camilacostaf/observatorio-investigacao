@@ -76,6 +76,7 @@ O valor pago fica fora da primeira versão.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
+- **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - O balanço descreve **vagas publicadas**, não quem foi contratado.
 - Não recolher dados pessoais de júris ou candidatos.
 
@@ -157,8 +158,8 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 - [x] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
 - [x] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
 - [x] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
-- [~] **5. Limpar e classificar:** vínculo, área e vagas repetidas
-- [ ] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
+- [x] **5. Limpar e classificar:** vínculo, área e vagas repetidas
+- [~] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece
 - [ ] **7. Lotes 2 a 6:** novas fontes, começando pelas ciências sociais
 - [ ] **8. Observatório:** consultas SQL e gráficos, com um resumo por trimestre
 - [ ] **9. Balanço de 2027**

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagas de investigação abertas em Portugal</title>
+  <meta name="description" content="Bolsas, contratos e vagas de docência com candidaturas abertas em Portugal, reunidas de fontes oficiais e ordenadas por prazo.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="vagas.js" type="module"></script>
+</head>
+<body>
+  <a class="saltar" href="#lista">Saltar para a lista de vagas</a>
+  <header class="topo">
+    <a class="nome" href="index.html">Observatório das vagas de investigação</a>
+    <nav aria-label="Principal">
+      <a href="index.html" aria-current="page">Vagas</a>
+      <a href="fontes.html">Fontes</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Vagas de investigação abertas em Portugal</h1>
+    <p class="resumo" id="resumo">A carregar as vagas…</p>
+
+    <p class="aviso">O prazo e as condições que valem são os do anúncio oficial. Confirme sempre antes de concorrer.</p>
+
+    <form class="filtros" id="filtros" role="search">
+      <label class="busca">Procurar
+        <input type="search" name="q" placeholder="Ex.: psicologia, Minho, BOLS-FEUP" autocomplete="off">
+      </label>
+      <label>Área
+        <select name="area"><option value="">Todas</option></select>
+      </label>
+      <label>Vínculo
+        <select name="vinculo"><option value="">Todos</option></select>
+      </label>
+      <label>Instituição
+        <select name="instituicao"><option value="">Todas</option></select>
+      </label>
+      <label>Prazo
+        <select name="prazo">
+          <option value="">Qualquer</option>
+          <option value="7">Próximos 7 dias</option>
+          <option value="8+">Mais de 7 dias</option>
+          <option value="sem">Não informado</option>
+        </select>
+      </label>
+    </form>
+
+    <div class="contagem">
+      <p id="contagem" role="status"></p>
+      <button type="button" id="limpar" hidden>Limpar filtros</button>
+    </div>
+
+    <div id="lista" tabindex="-1"></div>
+    <noscript><p>A lista precisa de JavaScript. Os anúncios originais estão nas <a href="fontes.html">fontes</a>.</p></noscript>
+  </main>
+
+  <footer>
+    <p>Projeto independente, sem ligação às instituições listadas. Código e dados no <a href="https://github.com/camilacostaf/observatorio-investigacao">GitHub</a>, desenvolvidos com o Claude Code. Encontrou um erro? <a href="https://github.com/camilacostaf/observatorio-investigacao/issues">Avise aqui</a>.</p>
+  </footer>
+</body>
+</html>

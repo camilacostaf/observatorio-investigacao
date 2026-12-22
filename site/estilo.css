@@ -1,0 +1,96 @@
+/* A data do prazo é o maior elemento da lista: é ela que decide se dá tempo.
+   O azul marca só o que se pode clicar; o vermelho, só prazo de até 3 dias. */
+:root {
+  --fundo: #fff;
+  --faixa: #f1f4f7;
+  --texto: #16202b;
+  --suave: #526070;
+  --borda: #ccd4dc;
+  --campo: #76848f;
+  --acao: #17477e;
+  --urgente: #b3261e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+}
+a { color: var(--acao); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+#lista:focus { outline: none; }
+h1, h2, h3, p, ul { margin: 0; }
+
+.topo, main, footer { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 24px; top: 8px; background: var(--fundo); padding: 8px; }
+
+.topo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between; padding-block: 16px; }
+.nome { color: var(--texto); font-weight: 600; text-decoration: none; }
+.topo nav { display: flex; gap: 24px; }
+.topo nav a { padding-block: 4px; }
+.topo nav a[aria-current] { color: var(--texto); font-weight: 600; text-decoration: none; }
+
+h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; margin-top: 32px; }
+.resumo { margin-top: 12px; color: var(--suave); max-width: 65ch; text-wrap: pretty; }
+
+.aviso { margin-top: 8px; max-width: 65ch; }
+
+.filtros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 16px; background: var(--faixa); }
+.filtros label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
+.busca { grid-column: 1 / -1; }
+input, select, button { font: inherit; }
+input, select {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  border: 1px solid var(--campo); border-radius: 4px;
+  background: var(--fundo); color: var(--texto); font-weight: 400; font-size: 1rem;
+}
+input::placeholder { color: var(--suave); opacity: 1; }
+
+.contagem { display: flex; gap: 16px; align-items: center; min-height: 44px; margin-block: 16px 8px; }
+.contagem p { font-weight: 600; }
+button { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--acao); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+
+.dia { display: grid; grid-template-columns: 168px minmax(0, 1fr); border-top: 2px solid var(--texto); }
+.dia h2 { position: sticky; top: 0; align-self: start; padding-block: 12px; line-height: 1.2; }
+.dia time { display: block; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.sem-prazo { display: block; font-size: 1.125rem; padding-right: 24px; }
+.falta { font-size: 0.875rem; font-weight: 400; color: var(--suave); }
+.urgente { color: var(--urgente); font-weight: 600; }
+
+.dia ul { list-style: none; padding: 0; }
+.vaga { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding-block: 14px 16px; }
+.vaga + .vaga { border-top: 1px solid var(--borda); }
+.vinculo { font-weight: 600; font-size: 0.9375rem; line-height: 1.6; }
+.vaga h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; max-width: 65ch; overflow-wrap: anywhere; }
+.local { margin-top: 2px; }
+.notas { margin-top: 2px; font-size: 0.875rem; color: var(--suave); }
+.vazio { padding-block: 32px; border-top: 2px solid var(--texto); }
+
+.rolar { overflow-x: auto; margin-top: 32px; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; border-top: 2px solid var(--texto); }
+th, td { padding: 12px 24px 12px 0; vertical-align: top; border-bottom: 1px solid var(--borda); }
+thead th { font-size: 0.875rem; }
+tbody th { font-weight: 600; width: 24%; }
+td { font-variant-numeric: tabular-nums; }
+.numero { text-align: right; padding-right: 0; }
+.texto { max-width: 65ch; margin-top: 48px; }
+.texto h2 { font-size: 1.25rem; }
+.texto p { margin-top: 12px; }
+
+footer { margin-top: 64px; padding-block: 24px 48px; font-size: 0.875rem; color: var(--suave); }
+footer p { max-width: 80ch; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .topo, main, footer { padding-inline: 16px; }
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dia { display: block; }
+  .dia h2 { background: var(--fundo); display: flex; align-items: baseline; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--borda); }
+  .dia time { font-size: 1.375rem; }
+  .sem-prazo { padding-right: 0; }
+  .vaga { display: block; }
+}

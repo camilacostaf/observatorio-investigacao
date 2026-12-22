@@ -1,0 +1,127 @@
+"""Gera site/dados.json, o único arquivo que o site lê.
+
+    python gerar_site.py
+
+O banco guarda tudo; aqui saem só as vagas que ainda podem receber candidaturas.
+O dia de hoje é conferido de novo no navegador de quem visita.
+"""
+
+import json
+import re
+import sys
+from contextlib import closing
+from pathlib import Path
+
+import banco
+
+RAIZ = Path(__file__).parent
+
+# O que a página "Fontes" mostra. A chave é o nome da fonte no banco.
+FONTES = {
+    "Universidade do Porto (Apply)": {
+        "nome": "Universidade do Porto",
+        "link": "https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen",
+        "cobre": "Todos os procedimentos com candidaturas abertas, com área e prazo.",
+    },
+    "Universidade de Coimbra (Apply)": {
+        "nome": "Universidade de Coimbra",
+        "link": "https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen",
+        "cobre": "Todos os procedimentos com candidaturas abertas, com área e prazo. "
+                 "A lista não indica a faculdade.",
+    },
+    "Diário da República, 2.ª série": {
+        "nome": "Diário da República, 2.ª série",
+        "link": "https://diariodarepublica.pt/dr/home",
+        "cobre": "Aberturas de concurso do ensino superior e da investigação publicadas "
+                 "em cada dia. O resumo não indica o prazo.",
+    },
+    "FCT": {
+        "nome": "Fundação para a Ciência e a Tecnologia (FCT)",
+        "link": "https://www.fct.pt/concursos/",
+        "cobre": "Concursos abertos de bolsas e de emprego científico. "
+                 "O financiamento de projetos fica de fora.",
+    },
+}
+
+# O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.
+# Nas outras fontes, uma vaga que sumiu da lista já não recebe candidaturas.
+SO_MOSTRA_O_DIA = "Diário da República, 2.ª série"
+
+VAGAS_ABERTAS = """
+SELECT o.*, (SELECT json_group_array(area) FROM vaga_areas WHERE vaga_id = o.id) AS areas
+FROM observatorio AS o
+JOIN (SELECT fonte, MAX(data) AS data FROM coletas GROUP BY fonte) AS ultima
+  ON ultima.fonte = o.fonte
+WHERE (o.fonte = :so_mostra_o_dia OR o.ultima_vez_visto = ultima.data)
+  -- sem prazo conhecido, mostramos por 30 dias depois da publicação
+  AND (o.prazo >= :hoje OR (o.prazo IS NULL AND (
+        o.fonte <> :so_mostra_o_dia OR o.data_abertura >= date(:hoje, '-30 days'))))
+ORDER BY o.prazo IS NULL, o.prazo, o.titulo
+"""
+
+# Nomes curtos ou no plural que não se entendem fora do site de origem.
+CATEGORIAS = {
+    "Bolsas de Investigação": "Bolsa de investigação",
+    "Auxiliar": "Investigador auxiliar",
+    "Principal": "Investigador principal",
+    "Coordenador": "Investigador coordenador",
+}
+
+
+def separar_titulo(titulo):
+    """"IT137-26-537 - Bolsas de Investigação: Matemática" vira três partes."""
+    partes = re.match(r"([A-Z][A-Z0-9-]*\d) - ([^:]+?)(?:: (.+))?$", titulo)
+    if not partes:
+        return "", "", titulo
+    referencia, categoria, assunto = partes.groups()
+    categoria = CATEGORIAS.get(categoria, categoria)
+    return referencia, categoria, (assunto or categoria).strip(" .,;")
+
+
+def preparar(vaga):
+    referencia, categoria, assunto = separar_titulo(vaga["titulo"])
+    if not vaga["link_oficial"].startswith("https://"):
+        raise ValueError(f"{vaga['id']}: link estranho: {vaga['link_oficial']}")
+    return {
+        "titulo": assunto,
+        "categoria": categoria,
+        "referencia": referencia,
+        "instituicao": vaga["instituicao"] or "",
+        "unidade": (vaga["unidade"] or "").removesuffix(f" da {vaga['instituicao']}"),
+        "vinculo": vaga["vinculo"],
+        "areas": json.loads(vaga["areas"]),
+        "abertura": vaga["data_abertura"],
+        "prazo": vaga["prazo"],
+        "link": vaga["link_oficial"],
+        "fonte": FONTES[vaga["fonte"]]["nome"],
+    }
+
+
+def montar_dados(conexao, hoje=None):
+    ultima = conexao.execute("SELECT MAX(data) FROM coletas").fetchone()[0]
+    vagas = conexao.execute(
+        VAGAS_ABERTAS, {"hoje": hoje or ultima, "so_mostra_o_dia": SO_MOSTRA_O_DIA})
+    fontes = conexao.execute("""
+        SELECT nome, entrou_em, MAX(data) AS verificada_em
+        FROM fontes JOIN coletas ON fonte = nome
+        GROUP BY nome ORDER BY nome""").fetchall()
+    vagas = [preparar(vaga) for vaga in vagas]
+    return {
+        "verificado_em": ultima,
+        "vagas": vagas,
+        "fontes": [
+            FONTES[fonte["nome"]] | {
+                "desde": fonte["entrou_em"],
+                "verificada_em": fonte["verificada_em"],
+                "vagas": sum(v["fonte"] == FONTES[fonte["nome"]]["nome"] for v in vagas),
+            } for fonte in fontes],
+    }
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    with closing(banco.abrir(RAIZ / "dados" / "observatorio.db")) as conexao:
+        dados = montar_dados(conexao)
+    destino = RAIZ / "site" / "dados.json"
+    destino.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(dados['vagas'])} vagas abertas de {len(dados['fontes'])} fontes em {destino.name}")

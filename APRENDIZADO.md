@@ -168,3 +168,32 @@
 ### Como eu explicaria numa entrevista
 
 > Separei os dados originais dos derivados. A classificação por área é recalculada a cada coleta, então posso melhorar uma regra e aplicá-la a todo o histórico. Escolhi a classificação da OCDE para os resultados serem comparáveis e modelei a relação entre vagas e áreas como muitos para muitos, porque muitas bolsas aceitam várias formações. Conferi os resultados lendo os textos, e não só pelos testes.
+
+## Etapa 6: site (22/12/2026)
+
+### O que foi feito
+
+- `gerar_site.py`: escolhe no banco as vagas ainda abertas e gera `site/dados.json`.
+- `site/`: página de vagas, com busca e filtros, e página "Fontes cobertas".
+- `.github/workflows/publicar.yml`: publica o site depois de cada coleta.
+- Testes no navegador, em tela grande e de celular, e 59 testes automáticos no total.
+
+### Conceitos novos
+
+- **Site estático:** arquivos prontos, sem servidor nem banco por trás. É barato, rápido e difícil de invadir.
+- **HTML, CSS e JavaScript:** o conteúdo, a aparência e o comportamento da página.
+- **JSON:** formato de texto que leva os dados do Python para o JavaScript.
+- **Parâmetros no endereço:** `?area=...&vinculo=bolsa` guarda a pesquisa, que pode ser enviada a outra pessoa.
+- **GitHub Pages:** serviço gratuito que publica sites estáticos.
+
+### Decisões
+
+- As vagas vêm agrupadas por prazo, porque é o que decide se dá tempo de concorrer.
+- O navegador confere de novo a data de hoje em Lisboa: uma vaga vencida some mesmo que o arquivo seja de ontem.
+- Vaga que sai da lista da universidade sai do site. O banco guarda as duas situações.
+- Os textos dos outros sites entram só como texto, nunca como código da nossa página.
+- Sem cookies, rastreadores ou fontes externas.
+
+### Como eu explicaria numa entrevista
+
+> O site é estático: um script lê o banco, aplica as regras do que está aberto e gera um JSON, e o JavaScript filtra no navegador. Não há servidor para manter. Tratei os textos coletados como não confiáveis, para nenhum virar código na página, e fiz os filtros ficarem no endereço, para as pesquisas serem partilháveis.

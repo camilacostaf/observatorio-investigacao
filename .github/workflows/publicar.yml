@@ -1,0 +1,42 @@
+name: Publicar o site
+
+on:
+  workflow_run: # depois de cada coleta, mesmo que uma fonte tenha falhado
+    workflows: ["Coleta diária"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["site/**", "gerar_site.py", "limpeza.py", ".github/workflows/publicar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # a versão mais nova, já com a coleta que acabou de entrar
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python gerar_site.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publicacao
+        uses: actions/deploy-pages@v5
