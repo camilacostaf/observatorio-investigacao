@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 
 from coletores.comum import (
     PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar, pagina_inesperada)
-from coletores.editais import completar_areas
+from coletores.editais import completar
 from limpeza import simplificar
 
 BOLSA = re.compile(r"\bbolsas?\b|^BII?:", re.I)  # "BII: ..." no Instituto de Educação
@@ -148,16 +148,16 @@ def ler_lista(html, faculdade, hoje):
     return vagas
 
 
-def criar_faculdade(prefixo, unidade, endereco, ler, pausa_para_areas=None):
-    """Com `pausa_para_areas`, abre a página de cada bolsa para ler a área."""
+def criar_faculdade(prefixo, unidade, endereco, ler, pausa_nos_anuncios=None):
+    """Com `pausa_nos_anuncios`, abre a página de cada bolsa para ler a área e o grau."""
     def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
         hoje = hoje or date.today().isoformat()
         with cliente or criar_cliente() as cliente:
             resposta = cliente.get(endereco)
             resposta.raise_for_status()
             vagas = ler_lista(resposta.text, faculdade, hoje)
-            if pausa_para_areas:
-                completar_areas(vagas, cliente, pausa and pausa_para_areas)
+            if pausa_nos_anuncios:
+                completar(vagas, cliente, pausa and pausa_nos_anuncios)
             return vagas
 
     faculdade = SimpleNamespace(
@@ -175,7 +175,7 @@ EDUCACAO = criar_faculdade(
 IGOT = criar_faculdade(
     "igot", "Instituto de Geografia e Ordenamento do Território",
     "https://www.igot.ulisboa.pt/recrutamento", ler_igot,
-    pausa_para_areas=10)  # pedido no robots.txt
+    pausa_nos_anuncios=10)  # pedido no robots.txt
 MEDICINA = criar_faculdade(
     "medicina", "Faculdade de Medicina",
     "https://www.medicina.ulisboa.pt/fmul/organizacao/recrutamento/bolsas/", ler_medicina)

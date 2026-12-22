@@ -39,6 +39,12 @@ AREA = re.compile(
     r"(?:\d+\. ?)?(?:Requisitos de admissão|Destinatários|Orientador|Fellowship recipients)", re.I)
 # "Área Científica Genérica: Geografia Área Científica Específica: Climatologia" (IGOT)
 SUBTITULO = re.compile(r"(?:\s*Área Científica )?(?:Genérica|Específica): ?", re.I)
+# As formas em que os editais dizem quem pode concorrer: "titular do grau de mestre",
+# "Destinatários: Mestres em...", "1 .º - Licenciatura em..." e, no LNEC, "(BI LICENCIADO)".
+GRAU = re.compile(
+    r"(?:(?:titular|detentor)(?:a|es|as)? d[oe] grau (?:académico )?de |\(BI |Destinatários ?: "
+    r"|\d ?\.º - |\bou (?:de )?)(licenciad|licenciatura|mestr|doutorad|doutoramento|doutor\b)", re.I)
+GRAUS = {"l": "licenciatura", "m": "mestrado", "d": "doutoramento"}
 # Papéis que ficam ao lado do edital e trazem nomes: não os abrimos.
 OUTROS_PAPEIS = re.compile(r"\bat[ao]s?\b|lista|júri|juri|resultado|formul|minuta|declara", re.I)
 
@@ -156,6 +162,17 @@ def achar_area(texto):
     return SUBTITULO.sub("; ", encontrada[1]).strip("; ")
 
 
+def achar_grau(texto):
+    """Devolve o grau mais baixo que o edital aceita: "Mestres em... ou Licenciados em..."."""
+    # O "ou" só conta depois de um anúncio claro, e perto dele: mais longe já é outro assunto.
+    primeiro = next((m for m in GRAU.finditer(texto) if not m[0].lower().startswith("ou ")), None)
+    if not primeiro:
+        return "desconhecido"
+    trecho = texto[primeiro.start():primeiro.start() + 700]
+    letras = {m[1][0].lower() for m in GRAU.finditer(trecho)}
+    return next(GRAUS[letra] for letra in "lmd" if letra in letras)
+
+
 def ler_anuncio(resposta):
     """Devolve (texto, link do edital), seja a resposta um PDF ou uma página."""
     if resposta.content.startswith(b"%PDF"):
@@ -166,14 +183,18 @@ def ler_anuncio(resposta):
     return limpar(pagina.get_text(" ")), editais[0] if editais else None
 
 
-def completar_areas(vagas, cliente, pausa, abrir_edital=False):
-    """Procura no anúncio de cada vaga a área que a lista não mostra.
+def falta_algo(vaga):
+    return vaga["area"] == "a confirmar" or vaga["grau_exigido"] == "desconhecido"
 
-    Com `abrir_edital`, se a página não disser a área, lê também o PDF ligado a ela.
-    Uma falha aqui não perde a vaga: a área fica "a confirmar", com aviso.
+
+def completar(vagas, cliente, pausa, abrir_edital=False):
+    """Procura no anúncio de cada vaga a área e o grau que a lista não mostra.
+
+    Com `abrir_edital`, se a página não disser tudo, lê também o PDF ligado a ela.
+    Uma falha aqui não perde a vaga: fica "a confirmar", com aviso.
     """
     for vaga in vagas:
-        if vaga["area"] != "a confirmar":
+        if not falta_algo(vaga):
             continue
         endereco = vaga["link_oficial"]
         try:
@@ -182,8 +203,11 @@ def completar_areas(vagas, cliente, pausa, abrir_edital=False):
                 resposta = cliente.get(endereco)
                 resposta.raise_for_status()
                 texto, edital = ler_anuncio(resposta)
-                vaga["area"] = achar_area(texto)
-                if vaga["area"] != "a confirmar" or not edital:
+                if vaga["area"] == "a confirmar":
+                    vaga["area"] = achar_area(texto)
+                if vaga["grau_exigido"] == "desconhecido":
+                    vaga["grau_exigido"] = achar_grau(texto)
+                if not edital or not falta_algo(vaga):
                     break
                 endereco = urljoin(endereco, edital)
         except httpx.HTTPError as erro:

@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 
 from coletores.comum import (
     DE_INVESTIGACAO, PAUSA_SEGUNDOS, criar_cliente, limpar, pagina_inesperada)
-from coletores.editais import completar_areas
+from coletores.editais import completar
 
 ENDERECO = "https://gimm.pt/jobs/?status=open"
 FONTE = "GIMM"
@@ -65,7 +65,7 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
         resposta = cliente.get(ENDERECO)
         resposta.raise_for_status()
         vagas, sem_prazo = ler_lista(resposta.text, hoje)
-        completar_areas(vagas, cliente, pausa)
+        completar(vagas, cliente, pausa)
     if sem_prazo:
         print(f"{FONTE}: {sem_prazo} vagas sem prazo na lista ficaram de fora", file=sys.stderr)
     return vagas

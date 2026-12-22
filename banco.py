@@ -3,7 +3,7 @@
 import sqlite3
 
 from coletores.comum import CAMPOS, validar
-from limpeza import achar_repetidas, descobrir_areas, e_tecnica
+from limpeza import achar_repetidas, descobrir_areas, descobrir_grau, e_tecnica
 
 ESTRUTURA = """
 CREATE TABLE IF NOT EXISTS fontes (
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS vagas (
     ultima_vez_visto    TEXT NOT NULL
 );
 
--- As duas tabelas seguintes são calculadas a partir de "vagas" e refeitas a cada
+-- As três tabelas seguintes são calculadas a partir de "vagas" e refeitas a cada
 -- coleta. Se uma regra mudar, ela passa a valer também para as vagas antigas.
 CREATE TABLE IF NOT EXISTS classificacao (
     vaga_id      TEXT PRIMARY KEY REFERENCES vagas (id),
@@ -40,6 +40,12 @@ CREATE TABLE IF NOT EXISTS vaga_areas (
     vaga_id  TEXT NOT NULL REFERENCES vagas (id),
     area     TEXT NOT NULL,
     PRIMARY KEY (vaga_id, area)
+);
+
+-- O grau mínimo exigido, lido no anúncio ou descoberto no título.
+CREATE TABLE IF NOT EXISTS vaga_graus (
+    vaga_id  TEXT PRIMARY KEY REFERENCES vagas (id),
+    grau     TEXT NOT NULL
 );
 
 -- O que o site e as análises devem ler: sem técnicas e sem repetidas.
@@ -68,7 +74,7 @@ END;
 
 # Vaga nova é inserida. Vaga conhecida é atualizada, menos a data em que
 # apareceu pela primeira vez. COALESCE mantém a data que já tínhamos se o site
-# deixar de informá-la, e o CASE faz o mesmo com a área. O WHERE impede um arquivo antigo de desfazer um recente.
+# deixar de informá-la, e o CASE faz o mesmo com a área e o grau. O WHERE impede um arquivo antigo de desfazer um recente.
 GUARDAR_VAGA = f"""
 INSERT INTO vagas ({", ".join(CAMPOS)})
 VALUES ({", ".join(":" + campo for campo in CAMPOS)})
@@ -80,7 +86,8 @@ ON CONFLICT (id) DO UPDATE SET
     vinculo          = excluded.vinculo,
     area             = CASE excluded.area WHEN 'a confirmar' THEN vagas.area
                                           ELSE excluded.area END,
-    grau_exigido     = excluded.grau_exigido,
+    grau_exigido     = CASE excluded.grau_exigido WHEN 'desconhecido' THEN vagas.grau_exigido
+                                                  ELSE excluded.grau_exigido END,
     data_abertura    = COALESCE(excluded.data_abertura, vagas.data_abertura),
     prazo            = COALESCE(excluded.prazo, vagas.prazo),
     link_oficial     = excluded.link_oficial,
@@ -132,6 +139,7 @@ def classificar(conexao):
     with conexao:
         conexao.execute("DELETE FROM classificacao")
         conexao.execute("DELETE FROM vaga_areas")
+        conexao.execute("DELETE FROM vaga_graus")
         for vaga in vagas:
             conexao.execute(
                 "INSERT INTO classificacao VALUES (?, ?, ?)",
@@ -139,3 +147,6 @@ def classificar(conexao):
             conexao.executemany(
                 "INSERT INTO vaga_areas VALUES (?, ?)",
                 [(vaga["id"], area) for area in descobrir_areas(vaga["area"], vaga["titulo"])])
+            conexao.execute(
+                "INSERT INTO vaga_graus VALUES (?, ?)",
+                (vaga["id"], descobrir_grau(vaga["grau_exigido"], vaga["titulo"])))

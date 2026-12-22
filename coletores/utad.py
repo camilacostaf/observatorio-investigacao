@@ -1,7 +1,6 @@
 """Coletor da plataforma de bolsas de investigação da UTAD (Vila Real)."""
 
 import re
-import time
 from datetime import date
 from urllib.parse import urljoin
 
@@ -9,6 +8,7 @@ from bs4 import BeautifulSoup
 
 from coletores.comum import (
     PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar, pagina_inesperada)
+from coletores.editais import completar
 
 ENDERECO = "https://www.campus.utad.pt/bolsasinvestigacao/lista"
 FONTE = "UTAD, bolsas de investigação"
@@ -59,5 +59,4 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     with cliente or criar_cliente() as cliente:
         resposta = cliente.get(ENDERECO)
         resposta.raise_for_status()
-        time.sleep(pausa)
-    return ler_bolsas(resposta.text, hoje)
+        return completar(ler_bolsas(resposta.text, hoje), cliente, pausa)

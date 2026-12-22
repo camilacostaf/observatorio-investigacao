@@ -61,7 +61,7 @@ Todos os coletores entregam o **mesmo formato**:
 | `instituicao`, `unidade`, `cidade` | |
 | `vinculo` | bolsa, contrato, docência ou outro. Separar bolsa de contrato é essencial |
 | `area` | com a categoria "a confirmar" quando houver dúvida |
-| `grau_exigido` | licenciatura, mestrado, doutoramento ou desconhecido |
+| `grau_exigido` | o grau mínimo que a pessoa já tem: licenciatura, mestrado, doutoramento ou desconhecido |
 | `data_abertura`, `prazo` | formato AAAA-MM-DD |
 | `link_oficial` | |
 | `fonte` | |
@@ -82,7 +82,8 @@ O valor pago fica fora da primeira versão.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - **Editais em PDF:** usar `coletores/editais.py` (texto, período e área). O PDF é lido na memória e nunca guardado, porque traz os nomes do júri. Só onde o robots.txt permite.
-- **Área que só está no anúncio:** se a lista não disser a área, o coletor chama `completar_areas`, em `coletores/editais.py`, que abre o anúncio (e o edital, com `abrir_edital=True`). Usado no ISEP, Leiria, Técnico, GIMM e IGOT. A área tem de estar escrita como "Área Científica"; não a deduzir do curso pedido. O banco mantém a área já lida se uma leitura posterior falhar; para a apagar de propósito, não basta pôr "a confirmar" no CSV.
+- **Área que só está no anúncio:** se a lista não disser a área, o coletor chama `completar`, em `coletores/editais.py`, que abre o anúncio (e o edital, com `abrir_edital=True`). Usado no ISEP, Leiria, Técnico, GIMM, IGOT e UTAD. A área tem de estar escrita como "Área Científica"; não a deduzir do curso pedido. O banco mantém a área já lida se uma leitura posterior falhar; para a apagar de propósito, não basta pôr "a confirmar" no CSV.
+- **Grau mínimo:** se a vaga aceita licenciados e mestres, vale licenciatura. O site e as análises leem a tabela `vaga_graus`, e não `grau_exigido`: ela junta o que o anúncio diz ao que se descobre no título (`descobrir_grau`, em `limpeza.py`). Professores universitários e investigadores (nível inicial, auxiliar, principal, coordenador) contam como doutoramento, por lei; professores adjuntos e coordenadores dos politécnicos não, porque o título de especialista também serve. Bolsas de iniciação e para doutorandos ficam "desconhecido" até a Camila decidir se terão uma categoria própria.
 - **Permissões do PDF:** se o PDF não autorizar copiar o texto, `ler_paginas` não o lê. Não contornar.
 - **Prazo em dias úteis:** quando o edital diz só "N dias úteis a contar da publicação", usar `somar_dias_uteis`, em `coletores/editais.py`, e juntar a fonte a `PRAZO_CALCULADO`, no `gerar_site.py`, para o site avisar o leitor. A universidade pode contar de outra forma: num concurso do Porto, o portal dava dois dias a menos. Contagem que começa na publicação na BEP fica sem prazo. Só com a data de publicação e o número de dias escritos no próprio edital.
 - **Consulta nova:** um arquivo `.sql` em `consultas/`, chamado em `observatorio.py`. Nas análises, instituição nova que cair em "Outras" pede um nome nas listas desse arquivo.

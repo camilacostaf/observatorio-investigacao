@@ -25,6 +25,18 @@ function preencherOpcoes(nome, valores) {
   }
 }
 
+// Do grau mais baixo para o mais alto, e não por ordem alfabética.
+function preencherGraus(vagas) {
+  const graus = { licenciatura: "Licenciatura", mestrado: "Mestrado", doutoramento: "Doutoramento", desconhecido: "Não informado" };
+  for (const [valor, nome] of Object.entries(graus)) {
+    const quantas = vagas.filter((vaga) => vaga.grau === valor).length;
+    if (!quantas) continue;
+    const opcao = criar("option", `${nome} (${quantas})`);
+    opcao.value = valor;
+    formulario.elements.grau.append(opcao);
+  }
+}
+
 function combinaPrazo(vaga, escolha) {
   if (!escolha) return true;
   if (escolha === "sem") return !vaga.prazo;
@@ -39,6 +51,7 @@ function filtrar(vagas, filtros) {
     palavras.every((palavra) => vaga.busca.includes(palavra))
     && (!filtros.area || vaga.areas.includes(filtros.area))
     && (!filtros.vinculo || vaga.vinculo === filtros.vinculo)
+    && (!filtros.grau || vaga.grau === filtros.grau)
     && (!filtros.instituicao || vaga.instituicao === filtros.instituicao)
     && combinaPrazo(vaga, filtros.prazo));
 }
@@ -58,6 +71,7 @@ function desenharVaga(vaga) {
   corpo.append(criar("p", [vaga.categoria, local].filter(Boolean).join(" · "), "local"));
 
   const notas = [vaga.areas.map((a) => a === "a confirmar" ? "Área a confirmar" : a).join(", ")];
+  if (vaga.grau !== "desconhecido") notas.push(`grau mínimo: ${vaga.grau}`);
   if (vaga.abertura > hoje) notas.push(`candidaturas a partir de ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
   if (vaga.calculado) notas.push("prazo calculado por nós, confirme no anúncio");
   if (!vaga.prazo && vaga.abertura) notas.push(`publicada em ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
@@ -122,6 +136,7 @@ try {
 
   preencherOpcoes("area", vagas.flatMap((vaga) => vaga.areas));
   preencherOpcoes("vinculo", vagas.map((vaga) => vaga.vinculo));
+  preencherGraus(vagas);
   preencherOpcoes("instituicao", vagas.map((vaga) => vaga.instituicao).filter(Boolean));
   for (const [nome, valor] of new URLSearchParams(location.search)) {
     if (formulario.elements[nome]) formulario.elements[nome].value = valor;

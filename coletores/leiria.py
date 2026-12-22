@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar, pagina_inesperada
-from coletores.editais import completar_areas
+from coletores.editais import completar
 
 ENDERECO = "https://recrutamento.ipleiria.pt/processos-ativos/"
 LISTAS = {"bolseiros": "bolsa", "docentes": "docência", "investigadores": "contrato"}
@@ -82,5 +82,5 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
                     # A lista de bolseiros vem primeiro, e é ela que vale.
                     vagas.setdefault(vaga["id"], vaga)
         bolsas = [vaga for vaga in vagas.values() if vaga["vinculo"] == "bolsa"]
-        completar_areas(bolsas, cliente, pausa, abrir_edital=True)
+        completar(bolsas, cliente, pausa, abrir_edital=True)
     return list(vagas.values())

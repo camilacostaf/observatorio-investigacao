@@ -14,7 +14,7 @@ from datetime import date
 import httpx
 
 from coletores.comum import DE_INVESTIGACAO, PAUSA_SEGUNDOS, criar_cliente, ler_data, limpar
-from coletores.editais import ler_pdf
+from coletores.editais import achar_grau, ler_pdf
 
 LISTAS = {  # página para o leitor: lista que ela mostra
     "https://www.lnec.pt/careers/bic": "6793778ab9b6db540d351cfb",
@@ -107,16 +107,17 @@ def ler_lista(dados, pagina, hoje):
     return vagas
 
 
-def achar_area(cliente, endereco):
-    """Sem o aviso, a vaga fica com a área "a confirmar", mas não se perde."""
+def ler_aviso(cliente, endereco):
+    """Devolve (área, grau). Sem o aviso, ficam por confirmar, mas a vaga não se perde."""
     try:
         resposta = cliente.get(endereco)
         resposta.raise_for_status()
     except httpx.HTTPError as erro:
         print(f"AVISO: {FONTE}: aviso indisponível: {erro!r}"[:300], file=sys.stderr)
-        return "a confirmar"
-    encontrada = AREA.search(ler_pdf(resposta.content))
-    return encontrada[1] if encontrada else "a confirmar"
+        return "a confirmar", "desconhecido"
+    texto = ler_pdf(resposta.content)
+    encontrada = AREA.search(texto)
+    return encontrada[1] if encontrada else "a confirmar", achar_grau(texto)
 
 
 def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
@@ -130,6 +131,6 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
             time.sleep(pausa)
         for vaga in vagas:
             if vaga["vinculo"] == "bolsa" and vaga["link_oficial"].endswith(".pdf"):
-                vaga["area"] = achar_area(cliente, vaga["link_oficial"])
+                vaga["area"], vaga["grau_exigido"] = ler_aviso(cliente, vaga["link_oficial"])
                 time.sleep(pausa)
     return vagas

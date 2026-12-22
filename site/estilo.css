@@ -44,7 +44,7 @@ h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.12; letter-spacing
 
 .aviso { margin-top: 8px; max-width: 65ch; }
 
-.filtros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 16px; background: var(--faixa); }
+.filtros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 16px; background: var(--faixa); }
 .filtros label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
 .busca { grid-column: 1 / -1; }
 input, select, button { font: inherit; }
@@ -129,6 +129,7 @@ footer p + p { margin-top: 8px; }
 @media (max-width: 720px) {
   .topo, main, footer { padding-inline: 16px; }
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .instituicao { grid-column: 1 / -1; }
   .dia { display: block; }
   .dia h2 { background: var(--fundo); display: flex; align-items: baseline; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--borda); }
   .dia time { font-size: 1.375rem; }

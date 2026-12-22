@@ -92,6 +92,33 @@ def simplificar(texto):
     return "".join(c for c in sem_acentos if not unicodedata.combining(c)).lower()
 
 
+# O grau é o mínimo que a pessoa já tem de ter. A ordem importa: se a vaga aceita
+# licenciados e mestres, fica "licenciatura". As expressões estão sem acentos.
+# Nos professores universitários e nos investigadores, o doutoramento é exigido por lei
+# (Estatuto da Carreira Docente Universitária, Estatuto da Carreira de Investigação e
+# Decreto-Lei 57/2016). Nos politécnicos não: o título de especialista também serve.
+GRAUS = [
+    ("licenciatura", r"para (o |a |estudantes? )?licenciad[oa]s?\b|\(licenciad[oa]\)|\(bsc\)"
+                     r"|\bbil/| - lic - "),
+    ("mestrado", r"para (o |a )?mestres?\b|doutoramento ou mestres?\b|: mestres? na area|\(mestre\)"
+                 r"|\(msc\)|fellowship msc|\bbim/"),
+    ("doutoramento", r"\b(investigador\S*|contratad[oa]|para) doutorad[oa]s?\b|\bnivel inicial\b"
+                     r"|\bpos-?dout|\bpost-?doc|\bbipd\b"
+                     r"|\binvestigador\S* (auxiliar|principal|coordenador)"
+                     r"|^it074\S* - (auxiliar|principal|coordenador)\b"
+                     r"|\bprofessor\S* (auxiliar(es)?|associad\S*|catedratic\S*)(?! convidad)"),
+]
+GRAUS = [(grau, re.compile(padrao)) for grau, padrao in GRAUS]
+
+
+def descobrir_grau(grau, titulo):
+    """O que o anúncio diz vale mais; sem isso, procura no título."""
+    if grau != "desconhecido":
+        return grau
+    texto = simplificar(titulo)
+    return next((nome for nome, padrao in GRAUS if padrao.search(texto)), "desconhecido")
+
+
 def descobrir_areas(area, titulo):
     """Devolve todas as áreas citadas, ou "a confirmar" se nenhuma for reconhecida."""
     if not area or area == A_CONFIRMAR:

@@ -5,7 +5,7 @@ import pytest
 
 import banco
 from coletores.comum import CAMPOS
-from coletores.editais import achar_area, completar_areas, juntar_palavras, ler_anuncio
+from coletores.editais import achar_area, achar_grau, completar, juntar_palavras, ler_anuncio
 from limpeza import ENGENHARIA, EXATAS, SOCIAIS, descobrir_areas
 
 
@@ -44,6 +44,7 @@ def test_nao_abre_atas_nem_listas():
 
 def vaga(id, area="a confirmar"):
     return {"id": id, "titulo": id, "area": area, "fonte": "Teste",
+            "grau_exigido": "desconhecido" if area == "a confirmar" else "mestrado",
             "link_oficial": f"https://exemplo.pt/{id}"}
 
 
@@ -53,15 +54,17 @@ def test_completar_areas_segue_o_edital_e_tolera_falhas(capsys):
     def responder(pedido):
         pedidos.append(pedido.url.path)
         paginas = {"/a": '<a href="/edital.pdf">EDITAL</a>',
-                   "/edital.pdf": "Área científica: Sociologia. Destinatários: mestres"}
+                   "/edital.pdf": "Área científica: Sociologia. Destinatários: "
+                                  "Titular de grau de Mestre em Sociologia"}
         texto = paginas.get(pedido.url.path)
         return httpx.Response(200, text=texto) if texto else httpx.Response(500)
 
     with httpx.Client(transport=httpx.MockTransport(responder)) as cliente:
-        vagas = completar_areas([vaga("a"), vaga("b"), vaga("c", "Direito")], cliente, 0,
+        vagas = completar([vaga("a"), vaga("b"), vaga("c", "Direito")], cliente, 0,
                                 abrir_edital=True)
     assert [v["area"] for v in vagas] == ["Sociologia", "a confirmar", "Direito"]
-    assert pedidos == ["/a", "/edital.pdf", "/b"]  # quem já tem área não é aberto
+    assert [v["grau_exigido"] for v in vagas] == ["mestrado", "desconhecido", "mestrado"]
+    assert pedidos == ["/a", "/edital.pdf", "/b"]  # quem já tem tudo não é aberto
     assert "não consegui abrir o anúncio de b" in capsys.readouterr().err
 
 

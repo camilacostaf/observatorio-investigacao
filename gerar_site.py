@@ -395,8 +395,10 @@ SO_MOSTRA_O_DIA = "Diário da República, 2.ª série"
 PRAZO_CALCULADO = {SO_MOSTRA_O_DIA, "Universidade de Évora (docentes)", "NOVA IMS"}
 
 VAGAS_ABERTAS = """
-SELECT o.*, (SELECT json_group_array(area) FROM vaga_areas WHERE vaga_id = o.id) AS areas
+SELECT o.*, (SELECT json_group_array(area) FROM vaga_areas WHERE vaga_id = o.id) AS areas,
+       g.grau
 FROM observatorio AS o
+JOIN vaga_graus AS g ON g.vaga_id = o.id
 JOIN (SELECT fonte, MAX(data) AS data FROM coletas GROUP BY fonte) AS ultima
   ON ultima.fonte = o.fonte
 WHERE (o.fonte = :so_mostra_o_dia OR o.ultima_vez_visto = ultima.data)
@@ -440,6 +442,7 @@ def preparar(vaga):
         "unidade": (vaga["unidade"] or "").removesuffix(f" da {vaga['instituicao']}"),
         "vinculo": vaga["vinculo"],
         "areas": json.loads(vaga["areas"]),
+        "grau": vaga["grau"],
         "abertura": vaga["data_abertura"],
         "prazo": vaga["prazo"],
         "calculado": bool(vaga["prazo"]) and vaga["fonte"] in PRAZO_CALCULADO,

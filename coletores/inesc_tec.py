@@ -23,6 +23,16 @@ MAXIMO_DE_PAGINAS = 130
 
 PERIODO = re.compile(r"Desde (\d+ de \w+ de \d{4}) até (\d+ de \w+ de \d{4})")
 
+# "Habilitações Académicas Mestrado Licenciatura Perfil Mínimo": aceita os dois
+HABILITACOES = re.compile(r"Habilitações Académicas ((?:(?:Licenciatura|Mestrado|Doutoramento) ?)+)")
+
+
+def achar_grau(texto):
+    """Devolve o grau mais baixo que a vaga aceita."""
+    aceites = HABILITACOES.search(texto)
+    return next((grau for grau in ("licenciatura", "mestrado", "doutoramento")
+                 if aceites and grau in aceites[1].lower()), "desconhecido")
+
 
 def ler_mapa(xml):
     enderecos = set(re.findall(
@@ -58,7 +68,7 @@ def ler_vaga(html, endereco, hoje):
         "cidade": "",  # tem polos no Porto, em Braga e em Vila Real
         "vinculo": "bolsa" if bolsa else "contrato",
         "area": centro or "a confirmar",
-        "grau_exigido": "desconhecido",
+        "grau_exigido": achar_grau(limpar(pagina.get_text(" "))),
         "data_abertura": abertura,
         "prazo": prazo,
         "link_oficial": endereco,

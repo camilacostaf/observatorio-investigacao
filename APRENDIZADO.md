@@ -851,3 +851,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Reduzi para metade os registos sem classificação, com uma segunda leitura nos documentos de origem. Comparei a base antes e depois, registo a registo, para garantir que a mudança só afetava os casos em falta.
+
+## Etapa 7, parte 28: o grau mínimo exigido (22/12/2026)
+
+### O que foi feito
+
+- Só 5 das 247 vagas diziam o grau. Numa cópia do banco, passaram a 112: 29 pedem licenciatura, 26 mestrado e 57 doutoramento.
+- O título resolveu 75, além das 5 que já o tinham. As outras 32 vieram dos anúncios do INESC TEC, da UTAD, de Leiria e do LNEC.
+- O site ganhou o filtro "Grau mínimo".
+- As 135 que faltam estão sobretudo em Coimbra (39) e no Porto (32), onde não abrimos a página de detalhe porque traz nomes do júri.
+
+### Conceitos novos
+
+- **Definir antes de contar:** "grau exigido" podia querer dizer o grau que a pessoa tem, ou o que está a tirar. Escolhemos o mínimo que já tem de ter.
+- **Regra na classificação, e não na coleta:** o que se descobre no título é calculado de novo todos os dias. Assim vale também para as vagas antigas, e o dado original fica como veio.
+- **Cuidado com a primeira ocorrência:** um edital dizia "Mestres... ou Licenciados". Ler só o primeiro grau daria uma resposta errada, por isso o código junta todos e fica com o mais baixo.
+
+### Como eu explicaria numa entrevista
+
+> Um campo existia no esquema, mas estava quase vazio. Defini o conceito, enriqueci-o a partir do título, da lei e dos documentos, e deixei como desconhecido o que nenhum deles dizia.
