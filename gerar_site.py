@@ -102,6 +102,23 @@ FONTES = {
         "link": "https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/",
         "cobre": "Bolsas de investigação, na Universidade de Lisboa.",
     },
+    "NOVA FCT": {
+        "nome": "NOVA FCT, Faculdade de Ciências e Tecnologia",
+        "link": "https://www.fct.unl.pt/recrutamento/concursos-abertos",
+        "cobre": "Docentes e investigadores com candidaturas abertas. As outras faculdades da "
+                 "NOVA ficam de fora.",
+    },
+    "UTAD, bolsas de investigação": {
+        "nome": "Universidade de Trás-os-Montes e Alto Douro (UTAD)",
+        "link": "https://www.campus.utad.pt/bolsasinvestigacao/lista",
+        "cobre": "Bolsas de investigação com candidaturas abertas. Docentes e investigadores "
+                 "ficam de fora.",
+    },
+    "Universidade da Beira Interior": {
+        "nome": "Universidade da Beira Interior",
+        "link": "https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento",
+        "cobre": "Docentes e investigadores com candidaturas abertas. As bolsas ficam de fora.",
+    },
 }
 
 # O Diário mostra cada ato um dia só, então "saiu da lista" não quer dizer nada ali.

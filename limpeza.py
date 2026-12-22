@@ -27,7 +27,7 @@ REGRAS = [
     ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
                    r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
-                   r"|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
+                   r"|aeroespacia(l|is)|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
     ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
                     r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
                     r"|musica|teatro|cinema|danca|patrimonios?|museolog\w*|traducao|teologia"
@@ -45,7 +45,7 @@ REGRAS = [
                 r"|estudos (de genero|urbanos|europeus)"),
     ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
                r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
-               r"|geologia|geociencias|oceanografia|ciencias do ambiente|computacao"
+               r"|geologia|geociencias|oceanografia|ciencias do ambiente|ciencias? ambienta(l|is)|computacao"
                r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"
                r"|programacao|sistemas (computacionais|inteligentes)|sistemas de informacao|tecnologias de informacao|biological sciences"
                r"|biology|microbiology|ecology|genetics|chemistry|biochemistry|physics"
@@ -57,14 +57,15 @@ REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 # anunciada, para "Faculdade de Medicina" não virar área de um contabilista.
 AREA_NA_FRASE = re.compile(
     r"\báreas? (?:(?:disciplinar(?:es)?|científicas?) )?(?:de|da|do|em) (.+?)"
-    r"(?:, (?:da|do|na|no|em regime)\b| do Departamento\b|\.| \(Ref\.|;|$)", re.I)
+    r"(?:, (?:da|do|na|no|em regime|com ênfase)\b| do Departamento\b|\.| \(Ref\.|;|$)", re.I)
 
 # CTTI-PI-49/26-ISISE(1) no Diário, CTTI-PI-49-26-ISISE(1) noutros lugares
 CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
 
 # (Ref. Edital n.º 1220/2026) ou (Ref. Aviso n.º 25721/2025/2)
 ATO_DO_DIARIO = re.compile(r"\(Ref\. (Edital|Aviso)[^\d)]*(\d+)/(\d{4})(?:/2)?\)$", re.I)
-USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa"}
+USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa", "Universidade da Beira Interior",
+                         "NOVA FCT"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
@@ -105,7 +106,7 @@ def achar_repetidas(vagas):
     """Liga cada ato do Diário da República à mesma vaga no site da universidade.
 
     A pista é a referência (ex.: IT160-26-46), que aparece nos dois lugares. No
-    Iscte e na Universidade de Lisboa, ela é o próprio número do ato no Diário
+    Iscte, em Lisboa e na Beira Interior, ela é o próprio número do ato no Diário
     (ex.: Edital n.º 1220/2026).
     Devolve {id da repetida: id da principal}. A principal é a da universidade,
     que informa mais: área e prazo.

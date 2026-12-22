@@ -122,7 +122,7 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] Lisboa: https://www.ulisboa.pt/info/recrutamento (desde 22/12/2026; o robots.txt pede 10 segundos entre pedidos)
 - [x] Técnico, bolsas: https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/ (desde 22/12/2026; a tabela tem o nome do responsável, não guardar)
 - [ ] Lisboa, bolsas publicadas só nas faculdades: Ciências, Letras, Medicina, ISEG, ISCSP e outras
-- [ ] NOVA FCT: https://www.fct.unl.pt/faculdade/concursos/investigadores
+- [x] NOVA FCT: https://www.fct.unl.pt/recrutamento/concursos-abertos (desde 22/12/2026; docentes e investigadores; robots.txt pede 10 segundos)
 - [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (a lista não mostra prazos e repete avisos do Diário; robots.txt pede 15 segundos)
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
@@ -130,11 +130,13 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] Minho, centros por fazer: JusGov (https://www.jusgov.uminho.pt/centre/vacancies/, sem vagas abertas em 22/12/2026) e ICVS
 - [!] Minho, CEB: o robots.txt bloqueia robôs de IA. Pedir autorização
 - [!] Minho, CMEMS: a ligação segura do site falhou em 22/12/2026. Tentar de novo
-- [ ] Aveiro: https://www.ua.pt/pt/recrutamento
+- [!] Aveiro: https://www.ua.pt/pt/recrutamento (a página chega vazia e é montada por JavaScript; o robots.txt bloqueia /api/. Pedir autorização)
 - [x] Iscte: https://recrutamento.iscte-iul.pt/jobs e https://recrutamento.conhecimentoinovacao.iscte-iul.pt/jobs (desde 22/12/2026; não abrir /content/files/, bloqueado no robots.txt; zero abertas é normal)
-- [ ] Algarve: https://www.ualg.pt/procedimentos-concursais
-- [ ] Beira Interior: https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento
-- [ ] Évora, UTAD, Madeira, Açores, Universidade Aberta
+- [!] Algarve: https://www.ualg.pt/procedimentos-concursais (tem prazo e estado, mas o robots.txt bloqueia robôs de IA, como o do CEB; o nosso não é um deles. Decidir com a Camila)
+- [x] Beira Interior: https://www.ubi.pt/sites/academicos/pt/pagina/recrutamento (desde 22/12/2026; docentes e investigadores; ler só as tabelas "a decorrer"; não abrir /Ficheiros/)
+- [x] UTAD, bolsas: https://www.campus.utad.pt/bolsasinvestigacao/lista (desde 22/12/2026)
+- [ ] Évora: https://www.uevora.pt/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id (a lista só aparece depois de uma busca; examinar)
+- [ ] UTAD docentes, Madeira, Açores, Universidade Aberta
 
 ### Lote 4: politécnicos
 - [ ] Lisboa, Porto, Leiria, Coimbra, Setúbal, Bragança, Viseu, Viana do Castelo, Santarém, Castelo Branco, Guarda, Beja, Portalegre, Tomar, Cávado e Ave

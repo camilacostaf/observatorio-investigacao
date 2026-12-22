@@ -14,7 +14,9 @@ from datetime import date
 from pathlib import Path
 
 import banco
-from coletores import cecs, diario_republica, fct, ihc, iscte, minho, tecnico, ulisboa
+from coletores import (
+    cecs, diario_republica, fct, ihc, iscte, minho, nova_fct, tecnico, ubi,
+    ulisboa, utad)
 from coletores.apply import COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
@@ -39,6 +41,9 @@ COLETORES = {
     "cipsi": CIPSI,
     "ulisboa": ulisboa,
     "tecnico": tecnico,
+    "nova-fct": nova_fct,
+    "utad": utad,
+    "ubi": ubi,
 }
 
 

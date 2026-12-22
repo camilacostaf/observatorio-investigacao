@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: quinze fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção: dezoito fontes já são coletadas todos os dias.*
 
 Um site gratuito para:
 
@@ -49,6 +49,9 @@ Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScrip
 | Centro Algoritmi, Lab2PT, CBMA e CIPsi (U.Minho) | 22/12/2026 |
 | Universidade de Lisboa | 22/12/2026 |
 | Instituto Superior Técnico (bolsas) | 22/12/2026 |
+| NOVA FCT | 22/12/2026 |
+| UTAD (bolsas) | 22/12/2026 |
+| Universidade da Beira Interior | 22/12/2026 |
 
 ## Preparar o ambiente (Windows)
 

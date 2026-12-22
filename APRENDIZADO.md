@@ -311,3 +311,28 @@
 ### Como eu explicaria numa entrevista
 
 > Com 15 fontes, falhas de rede deixaram de ser exceção. Em vez de aceitar um dia perdido, repito só as fontes que falharam, uma vez, depois de um minuto. E melhorei a mensagem de erro para conseguir investigar pelo registro, sem ter de reproduzir o problema.
+
+## Etapa 7, parte 5: NOVA FCT, UTAD e Beira Interior (22/12/2026)
+
+### O que foi feito
+
+- `coletores/nova_fct.py`: docentes e investigadores, na Caparica.
+- `coletores/utad.py`: bolsas de investigação, em Vila Real.
+- `coletores/ubi.py`: docentes e investigadores, na Covilhã.
+- Entraram 22 vagas abertas: 14 bolsas da UTAD, 7 concursos da Beira Interior e 1 da NOVA FCT. São 126 testes no total.
+
+### Conceitos novos
+
+- **Página montada por JavaScript:** o HTML de Aveiro chega vazio, e o navegador busca as vagas depois. O nosso robô só lê o HTML, por isso não vê nada.
+- **Escopo da validação:** exigir o formato certo só nos dados que vamos usar. Um erro de escrita num concurso de 2023 estava parando a coleta dos concursos de hoje.
+- **Zero confirmado:** antes de aceitar que não há vagas, o coletor confere se o título ou o filtro da página continua lá.
+
+### Decisões
+
+- Aveiro fica à espera de autorização: o robots.txt bloqueia o endereço de onde vêm os dados.
+- O Algarve fica à espera de uma decisão: o robots.txt recusa robôs de IA. O nosso não é um deles, mas vale perguntar.
+- Na Beira Interior, lemos só as tabelas "a decorrer", como a própria página as separa.
+
+### Como eu explicaria numa entrevista
+
+> Um erro de digitação num registro antigo derrubava a coleta inteira. Em vez de afrouxar a validação, mudei onde ela se aplica: rigor total nos concursos abertos, e os encerrados nem são lidos.
