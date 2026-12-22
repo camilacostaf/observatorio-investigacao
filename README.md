@@ -21,6 +21,12 @@ fontes → coletores → dados brutos → limpeza → remoção de repetidas →
 - Não são recolhidos dados pessoais de júris ou candidatos.
 - A fonte oficial prevalece sempre.
 
+## Como as vagas são classificadas
+
+- **Área:** as 6 grandes áreas da OCDE (FOS), por palavras do anúncio. Uma vaga que aceita várias áreas conta em todas. Sem indicação clara, fica "a confirmar".
+- **Fora do observatório:** vagas técnicas e administrativas.
+- **Repetidas:** a mesma vaga no Diário da República e no site da universidade conta uma vez.
+
 ## Tecnologias
 
 Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScript.
@@ -54,6 +60,7 @@ A coleta oficial roda todos os dias no GitHub Actions e grava em `dados/`. No co
 | Onde | O que é |
 |---|---|
 | `coletores/` | um arquivo por sistema ou fonte, mais o formato comum |
+| `limpeza.py` | regras de área científica, vagas técnicas e repetidas |
 | `banco.py` | estrutura do banco e regras do histórico |
 | `dados/brutos/` | o que cada fonte mostrou em cada dia |
 | `dados/observatorio.db` | banco SQLite com todas as vagas já vistas |

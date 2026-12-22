@@ -55,7 +55,10 @@ def executar(coletores=COLETORES, hoje=None, dados=DADOS):
             except Exception as erro:  # uma fonte com problema não para as outras
                 falhas.append(nome)
                 print(f"AVISO: {nome} falhou: {erro!r}", file=sys.stderr)
-        print(f"Total no banco: {banco.contar(conexao)} vagas")
+        banco.classificar(conexao)
+        visiveis = conexao.execute("SELECT COUNT(*) FROM observatorio").fetchone()[0]
+        print(f"Total no banco: {banco.contar(conexao)} vagas, "
+              f"{visiveis} no observatório (sem técnicas nem repetidas)")
     return falhas
 
 

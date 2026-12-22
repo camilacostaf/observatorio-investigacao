@@ -136,3 +136,35 @@
 ### Como eu explicaria numa entrevista
 
 > Automatizei a coleta com o GitHub Actions. A tarefa roda todos os dias, tolera a falha de uma fonte sem perder as outras e me avisa quando algo quebra. Defini um único lugar que escreve no banco, para evitar conflitos, e criei um modo de teste que percorre o caminho inteiro sem tocar no histórico.
+
+## Etapa 5: limpar e classificar (22/12/2026)
+
+### O que foi feito
+
+- `limpeza.py`: regras de área, de vaga técnica e de vaga repetida.
+- Tabelas `classificacao` e `vaga_areas`, e a visão `observatorio`.
+- Das 107 vagas do banco, 93 ficam no observatório: 60 bolsas, 18 de docência e 15 contratos. Saíram 13 técnicas e 1 repetida.
+- Conferência de todos os textos de área, um a um. 51 testes no total.
+
+### Conceitos novos
+
+- **Dado original e dado derivado:** o original é o que a fonte publicou e não muda. O derivado é calculado por nós e pode ser refeito.
+- **Relação de muitos para muitos:** uma vaga tem várias áreas e uma área tem várias vagas. Por isso as áreas ficam numa tabela à parte.
+- **Visão (view):** consulta guardada no banco com um nome, que se usa como se fosse uma tabela.
+- **Normalizar texto:** tirar acentos e maiúsculas antes de comparar.
+
+### Decisões minhas
+
+- Usar as 6 áreas da OCDE, para comparar com outras estatísticas de ciência.
+- Contar a vaga em todas as áreas que ela aceita.
+- Deixar as vagas técnicas de fora.
+
+### Limites conhecidos
+
+- A soma das áreas passa do total de vagas. No balanço, dizer sempre "vagas que aceitam a área X".
+- As regras reconhecem palavras, não o sentido. Fontes novas vão trazer termos que ainda não estão nelas.
+- Repetidas só são reconhecidas quando o Diário cita a referência da vaga.
+
+### Como eu explicaria numa entrevista
+
+> Separei os dados originais dos derivados. A classificação por área é recalculada a cada coleta, então posso melhorar uma regra e aplicá-la a todo o histórico. Escolhi a classificação da OCDE para os resultados serem comparáveis e modelei a relação entre vagas e áreas como muitos para muitos, porque muitas bolsas aceitam várias formações. Conferi os resultados lendo os textos, e não só pelos testes.

@@ -1,0 +1,107 @@
+"""Regras de classificação: áreas científicas, vagas técnicas e repetidas.
+
+As áreas são as 6 grandes áreas da OCDE (classificação FOS). Uma vaga pode ter
+várias: fica com todas as que aceita.
+"""
+
+import re
+import unicodedata
+
+A_CONFIRMAR = "a confirmar"
+EXATAS = "Ciências exatas e naturais"
+ENGENHARIA = "Engenharia e tecnologia"
+SAUDE = "Ciências médicas e da saúde"
+AGRARIAS = "Ciências agrárias e veterinárias"
+SOCIAIS = "Ciências sociais"
+HUMANIDADES = "Humanidades e artes"
+
+# A ordem importa: cada expressão encontrada é retirada do texto antes de se
+# procurar a seguinte. Assim, "Engenharia Química" não conta também como Química.
+# As expressões estão sem acentos e em minúsculas, como o texto que comparamos.
+REGRAS = [
+    ({AGRARIAS}, r"engenharia (agronomica|florestal|zootecnica|agricola)|medicina veterinaria"
+                 r"|agronom\w*|agricol\w*|agricultura|agrari\w*|florest\w*|veterinari\w*"
+                 r"|ciencias? animal|zootecnia|ciencias? do solo|pescas?|aquicultura"
+                 r"|producao aquatica"),
+    ({SOCIAIS, EXATAS}, r"antropologia biologica"),
+    ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
+                   r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|ele(c)?trotecni\w*"
+                   r"|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
+                   r"|recursos hidricos|hidraulica"),
+    ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
+                    r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
+                    r"|musica|teatro|cinema|danca|patrimonios?|museolog\w*|traducao|teologia"
+                    r"|religi\w*|etica|poetica|hermeneutica"
+                    r"|estudos (classicos|literarios|artisticos|culturais|medievais|alemaes"
+                    r"|ingleses|anglo\w*|germanicos|romanicos|franceses|espanhois|portugueses"
+                    r"|asiaticos|africanos)"),
+    ({SAUDE}, r"medicina|medicas?|saude|enfermagem|farmac\w*|biomedic\w*|neuroci\w*|neuroimuno\w*"
+              r"|neuroimag\w*|neuropsico\w*|doencas?|clinicas?|nutricao|fisioterapia"
+              r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"),
+    ({SOCIAIS}, r"ciencias sociais|sociolog\w*|antropolog\w*|psicolog\w*|economi\w*|gestao"
+                r"|direito|educacao|ciencias? politicas?|politicas publicas|jornalismo"
+                r"|comunicacao|ciencias? da informacao|geografia|demografia|criminologia"
+                r"|relacoes internacionais|servico social|turismo|contabilidade|marketing"
+                r"|estudos (de genero|urbanos|europeus)"),
+    ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
+               r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
+               r"|geologia|geociencias|oceanografia|ciencias do ambiente|computacao"
+               r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"),
+]
+REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
+
+# No Diário da República a área vem no meio da frase. Só confiamos quando ela é
+# anunciada, para "Faculdade de Medicina" não virar área de um contabilista.
+AREA_NA_FRASE = re.compile(
+    r"\báreas? (?:(?:disciplinar(?:es)?|científicas?) )?(?:de|da|do|em) (.+?)"
+    r"(?:, (?:da|do|na|no|em regime)\b|\.|;|$)", re.I)
+
+TECNICA = re.compile(
+    r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
+    r"|administrador", re.I)
+
+
+def simplificar(texto):
+    """Tira acentos e maiúsculas, para "Eletrotécnica" e "eletrotecnica" serem iguais."""
+    sem_acentos = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in sem_acentos if not unicodedata.combining(c)).lower()
+
+
+def descobrir_areas(area, titulo):
+    """Devolve todas as áreas citadas, ou "a confirmar" se nenhuma for reconhecida."""
+    if not area or area == A_CONFIRMAR:
+        encontrada = AREA_NA_FRASE.search(titulo)
+        area = encontrada.group(1) if encontrada else ""
+    texto = simplificar(area)
+    areas = set()
+    for grupo, padrao in REGRAS:
+        texto, vezes = padrao.subn(" | ", texto)
+        if vezes:
+            areas |= grupo
+    return sorted(areas) or [A_CONFIRMAR]
+
+
+def e_tecnica(vaga):
+    """Vagas técnicas e administrativas não fazem parte do observatório."""
+    return vaga["vinculo"] == "outro" and bool(TECNICA.search(vaga["titulo"]))
+
+
+def achar_repetidas(vagas):
+    """Liga cada ato do Diário da República à mesma vaga no site da universidade.
+
+    A pista é a referência (ex.: IT160-26-46), que aparece nos dois lugares.
+    Devolve {id da repetida: id da principal}. A principal é a da universidade,
+    que informa mais: área e prazo.
+    """
+    por_referencia = {
+        (v["instituicao"], v["titulo"].split(" - ")[0]): v["id"]
+        for v in vagas if "(Apply)" in v["fonte"]}
+    repetidas = {}
+    for vaga in vagas:
+        if not vaga["id"].startswith("dr-"):
+            continue
+        for referencia in re.findall(r"[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+-\d+", vaga["titulo"]):
+            principal = por_referencia.get((vaga["instituicao"], referencia))
+            if principal:
+                repetidas[vaga["id"]] = principal
+    return repetidas

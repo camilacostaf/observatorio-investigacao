@@ -3,6 +3,7 @@
 import sqlite3
 
 from coletores.comum import CAMPOS, validar
+from limpeza import achar_repetidas, descobrir_areas, e_tecnica
 
 ESTRUTURA = """
 CREATE TABLE IF NOT EXISTS fontes (
@@ -27,7 +28,28 @@ CREATE TABLE IF NOT EXISTS vagas (
     ultima_vez_visto    TEXT NOT NULL
 );
 
--- Um registro por fonte e por dia. Sem isto, não daria para distinguir
+-- As duas tabelas seguintes são calculadas a partir de "vagas" e refeitas a cada
+-- coleta. Se uma regra mudar, ela passa a valer também para as vagas antigas.
+CREATE TABLE IF NOT EXISTS classificacao (
+    vaga_id      TEXT PRIMARY KEY REFERENCES vagas (id),
+    tecnica      INTEGER NOT NULL,            -- 1 = fora do observatório
+    repetida_de  TEXT REFERENCES vagas (id)   -- vazio = não é repetida
+);
+
+CREATE TABLE IF NOT EXISTS vaga_areas (
+    vaga_id  TEXT NOT NULL REFERENCES vagas (id),
+    area     TEXT NOT NULL,
+    PRIMARY KEY (vaga_id, area)
+);
+
+-- O que o site e as análises devem ler: sem técnicas e sem repetidas.
+CREATE VIEW IF NOT EXISTS observatorio AS
+SELECT vagas.*
+FROM vagas
+JOIN classificacao ON classificacao.vaga_id = vagas.id
+WHERE classificacao.tecnica = 0 AND classificacao.repetida_de IS NULL;
+
+-- Um registro por fonte e por dia, com tudo o que a fonte mostrou. Sem isto, não daria para distinguir
 -- "a vaga saiu do site" de "nesse dia a coleta falhou".
 CREATE TABLE IF NOT EXISTS coletas (
     fonte  TEXT NOT NULL REFERENCES fontes (nome),
@@ -91,6 +113,8 @@ def guardar(conexao, fonte, data, vagas, aceita_zero=False):
         conexao.execute(
             "INSERT INTO fontes VALUES (?, ?) ON CONFLICT DO NOTHING", (fonte, data))
         for vaga in vagas:
+            if e_tecnica(vaga):
+                continue
             # No banco, "não sabemos" é NULL, e não um texto vazio.
             conexao.execute(GUARDAR_VAGA, {c: v or None for c, v in vaga.items()})
         conexao.execute(
@@ -98,3 +122,19 @@ def guardar(conexao, fonte, data, vagas, aceita_zero=False):
             "ON CONFLICT DO UPDATE SET vagas = excluded.vagas",
             (fonte, data, len(vagas)))
     return contar(conexao) - antes
+
+
+def classificar(conexao):
+    """Refaz a classificação de todas as vagas. Os dados originais não mudam."""
+    vagas = conexao.execute("SELECT * FROM vagas").fetchall()
+    repetidas = achar_repetidas(vagas)
+    with conexao:
+        conexao.execute("DELETE FROM classificacao")
+        conexao.execute("DELETE FROM vaga_areas")
+        for vaga in vagas:
+            conexao.execute(
+                "INSERT INTO classificacao VALUES (?, ?, ?)",
+                (vaga["id"], e_tecnica(vaga), repetidas.get(vaga["id"])))
+            conexao.executemany(
+                "INSERT INTO vaga_areas VALUES (?, ?)",
+                [(vaga["id"], area) for area in descobrir_areas(vaga["area"], vaga["titulo"])])
