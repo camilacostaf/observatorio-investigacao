@@ -27,27 +27,27 @@ REGRAS = [
     ({ENGENHARIA}, r"(engenharias?|enga|engo|eng\.)( (do|da|de|dos|e))?( \w+)?"
                    r"|\w+ engineering|(bio|neuro)engenharia|biotecnolog\w*|ele(c)?trotecni\w*"
                    r"|biotechnology|robotica|nanotecnolog\w*|telecomunicac\w*|energias?|vibracoes mecanicas"
-                   r"|recursos hidricos|hidraulica"),
+                   r"|eletronica|biomateria(l|is)|transportes|recursos hidricos|hidraulica"),
     ({HUMANIDADES}, r"humanidades|historia|arqueolog\w*|filosof\w*|literatur\w*|linguist\w*"
                     r"|linguas|letras|artes?|arquite(c)?tura|design|desenho|pintura|escultura"
                     r"|musica|teatro|cinema|danca|patrimonios?|museolog\w*|traducao|teologia"
                     r"|religi\w*|etica|poetica|hermeneutica"
                     r"|estudos (classicos|literarios|artisticos|culturais|medievais|alemaes"
-                    r"|ingleses|anglo\w*|germanicos|romanicos|franceses|espanhois|portugueses"
+                    r"|ingleses|norte-americanos|anglo\w*|germanicos|romanicos|franceses|espanhois|portugueses"
                     r"|asiaticos|africanos)"),
     ({SAUDE}, r"medicina|medicas?|saude|enfermagem|farmac\w*|biomedic\w*|neuroci\w*|neuroimuno\w*"
               r"|neuroimag\w*|neuropsico\w*|doencas?|clinicas?|nutricao|fisioterapia"
               r"|epidemiolog\w*|imunolog\w*|oncolog\w*|desporto|educacao fisica"),
     ({SOCIAIS}, r"ciencias sociais|sociolog\w*|antropolog\w*|psicolog\w*|economi\w*|gestao"
                 r"|direito|educacao|ciencias? politicas?|politicas publicas|jornalismo"
-                r"|comunicacao|ciencias? da informacao|geografia|demografia|criminologia"
+                r"|comunicacao|ciencias? da informacao|ciencias documentais|geografia|demografia|criminologia"
                 r"|relacoes internacionais|servico social|turismo|contabilidade|marketing"
                 r"|estudos (de genero|urbanos|europeus)"),
     ({EXATAS}, r"ciencias (exatas|naturais|biologicas|da terra)|matematica\w*|estatistica"
                r"|fisica|astro\w*|quimica|bioquimica|biologia|microbiologia|ecologia|genetica"
                r"|geologia|geociencias|oceanografia|ciencias do ambiente|computacao"
                r"|computadores|ciencias? (de|dos) dados|inteligencia artificial|informatica"
-               r"|sistemas de informacao|tecnologias de informacao|biological sciences"
+               r"|programacao|sistemas (computacionais|inteligentes)|sistemas de informacao|tecnologias de informacao|biological sciences"
                r"|biology|microbiology|ecology|genetics|chemistry|biochemistry|physics"
                r"|mathematics|environmental sciences?|computer science"),
 ]
@@ -57,10 +57,14 @@ REGRAS = [(areas, re.compile(rf"\b({padrao})\b")) for areas, padrao in REGRAS]
 # anunciada, para "Faculdade de Medicina" não virar área de um contabilista.
 AREA_NA_FRASE = re.compile(
     r"\báreas? (?:(?:disciplinar(?:es)?|científicas?) )?(?:de|da|do|em) (.+?)"
-    r"(?:, (?:da|do|na|no|em regime)\b|\.|;|$)", re.I)
+    r"(?:, (?:da|do|na|no|em regime)\b| do Departamento\b|\.| \(Ref\.|;|$)", re.I)
 
 # CTTI-PI-49/26-ISISE(1) no Diário, CTTI-PI-49-26-ISISE(1) noutros lugares
 CONTRATO_DO_MINHO = re.compile(r"\bCTT?I-[A-Z]+-\d+[-/]\d+-\w+\(\d+\)")
+
+# (Ref. Edital n.º 1220/2026) ou (Ref. Aviso n.º 25721/2025/2)
+ATO_DO_DIARIO = re.compile(r"\(Ref\. (Edital|Aviso)[^\d)]*(\d+)/(\d{4})(?:/2)?\)$", re.I)
+USAM_NUMERO_DO_DIARIO = {"Iscte", "Universidade de Lisboa"}
 
 TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
@@ -101,18 +105,19 @@ def achar_repetidas(vagas):
     """Liga cada ato do Diário da República à mesma vaga no site da universidade.
 
     A pista é a referência (ex.: IT160-26-46), que aparece nos dois lugares. No
-    Iscte, ela é o próprio número do edital no Diário (ex.: Edital n.º 1220/2026).
+    Iscte e na Universidade de Lisboa, ela é o próprio número do ato no Diário
+    (ex.: Edital n.º 1220/2026).
     Devolve {id da repetida: id da principal}. A principal é a da universidade,
     que informa mais: área e prazo.
     """
     por_referencia = {
         (v["instituicao"], v["titulo"].split(" - ")[0]): v["id"]
         for v in vagas if "(Apply)" in v["fonte"]}
-    por_edital = {}
+    por_ato = {}
     for v in vagas:
-        edital = re.search(r"\(Ref\. Edital n\.º (\d+)/(\d{4})\)$", v["titulo"])
-        if edital and v["fonte"] == "Iscte":
-            por_edital["dr-edital-{}-{}".format(*edital.groups())] = v["id"]
+        ato = ATO_DO_DIARIO.search(v["titulo"])
+        if ato and v["fonte"] in USAM_NUMERO_DO_DIARIO:
+            por_ato[(ato.group(1).lower(), ato.group(2), ato.group(3))] = v["id"]
     repetidas = {}
     # O mesmo contrato do Minho pode sair no portal, no site do centro e no Diário.
     # A referência é igual, só a pontuação muda. Fica o que informa mais.
@@ -127,8 +132,9 @@ def achar_repetidas(vagas):
     for vaga in vagas:
         if not vaga["id"].startswith("dr-"):
             continue
-        # dr-edital-1220-2026-1207007423: o último número é interno do Diário
-        principal = por_edital.get(vaga["id"].rsplit("-", 1)[0])
+        # dr-edital-1220-2026-1207007423 ou dr-aviso-extrato-31326-2026-1207007432
+        ato = re.match(r"dr-(\w+?)-\D*(\d+)-(\d+)", vaga["id"])
+        principal = por_ato.get(ato.groups()) if ato else None
         if principal:
             repetidas[vaga["id"]] = principal
         for referencia in re.findall(r"[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+-\d+", vaga["titulo"]):

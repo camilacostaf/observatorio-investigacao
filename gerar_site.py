@@ -89,7 +89,18 @@ FONTES = {
     "CIPsi": {
         "nome": "Centro de Investigação em Psicologia (CIPsi)",
         "link": "https://cipsi.uminho.pt/oportunidades",
-        "cobre": "Bolsas do centro, na Universidade do Minho.",
+        "cobre": "Bolsas e contratos do centro, na Universidade do Minho.",
+    },
+    "Universidade de Lisboa": {
+        "nome": "Universidade de Lisboa",
+        "link": "https://www.ulisboa.pt/info/recrutamento",
+        "cobre": "Docentes, investigadores e bolseiros no portal da universidade. Algumas "
+                 "faculdades e centros publicam bolsas só nos seus próprios sites.",
+    },
+    "Instituto Superior Técnico": {
+        "nome": "Instituto Superior Técnico",
+        "link": "https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/",
+        "cobre": "Bolsas de investigação, na Universidade de Lisboa.",
     },
 }
 

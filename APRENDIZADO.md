@@ -284,3 +284,30 @@
 ### Como eu explicaria numa entrevista
 
 > Quatro sites diferentes, um só coletor: separei o que varia (ler a página) do que é igual (pausa, validação, formato). E não confiei na etiqueta "Aberto" de um deles, porque comparei com o prazo e vi que estava desatualizada.
+
+## Etapa 7, parte 4: Universidade de Lisboa e Técnico (22/12/2026)
+
+### O que foi feito
+
+- `coletores/ulisboa.py`: docentes, investigadores e bolseiros do portal da universidade.
+- `coletores/tecnico.py`: bolsas do Instituto Superior Técnico.
+- `coletar.py`: segunda tentativa para as fontes que falharem.
+- Entraram 11 vagas abertas: 10 de docência e 1 bolsa. São 115 testes no total.
+
+### Conceitos novos
+
+- **Falha passageira:** no mesmo dia, o CBMA e o Algoritmi falharam uma vez cada um no GitHub e funcionaram logo depois. Quanto mais fontes, mais provável é que alguma falhe.
+- **Nova tentativa (*retry*):** repetir só o que falhou, depois de uma espera e um número fixo de vezes. Sem limite, seria insistir num site com problemas.
+- **Crawl-delay:** linha do robots.txt que diz quantos segundos esperar entre pedidos. A ULisboa pede 10, por isso a visita leva dois minutos.
+- **Aviso útil:** o erro passou a dizer o título e o tamanho da página recebida. Antes só dizia que algo estava errado.
+
+### Decisões
+
+- O número do edital liga a vaga da ULisboa à mesma vaga no Diário da República.
+- A área é lida antes de "do Departamento de...", para o nome do departamento não a contaminar.
+- O nome do responsável, na tabela do Técnico, não é guardado.
+- A NOVA ficou para depois: duas das suas listas não mostram o prazo, e não o vamos inventar.
+
+### Como eu explicaria numa entrevista
+
+> Com 15 fontes, falhas de rede deixaram de ser exceção. Em vez de aceitar um dia perdido, repito só as fontes que falharam, uma vez, depois de um minuto. E melhorei a mensagem de erro para conseguir investigar pelo registro, sem ter de reproduzir o problema.

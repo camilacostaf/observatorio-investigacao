@@ -87,7 +87,7 @@ O valor pago fica fora da primeira versão.
 - **Quem coleta é o GitHub Actions**, todos os dias. No computador, usar só `python coletar.py --teste`: se os dois gravarem, o banco entra em conflito, e um arquivo `.db` não se junta como texto.
 - Antes de mexer no código, e de novo antes de cada `git push`, rodar `git pull --rebase` para trazer as coletas do robô.
 - Verificar o `robots.txt` e os termos de cada site antes de programar o coletor.
-- Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia.
+- Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia. Quem falhar tem só uma segunda tentativa, no fim da coleta.
 - Não contornar bloqueios, logins ou CAPTCHAs.
 - **LinkedIn:** não coletar, os termos proíbem robôs. Usar só para divulgar.
 - **Euraxess europeu:** o robots.txt bloqueia a busca. Pedir autorização ou acesso oficial.
@@ -119,11 +119,12 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] Plataforma 9: https://plataforma9.com/financiamento.htm (agregador: serve para conferir se perdemos vagas; decidir com a Camila se vira fonte)
 
 ### Lote 3: outras universidades públicas
-- [ ] Lisboa: https://www.ulisboa.pt/info/recrutamento
-- [ ] Técnico: https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/
+- [x] Lisboa: https://www.ulisboa.pt/info/recrutamento (desde 22/12/2026; o robots.txt pede 10 segundos entre pedidos)
+- [x] Técnico, bolsas: https://drh.tecnico.ulisboa.pt/bolseiros/recrutamento/ (desde 22/12/2026; a tabela tem o nome do responsável, não guardar)
+- [ ] Lisboa, bolsas publicadas só nas faculdades: Ciências, Letras, Medicina, ISEG, ISCSP e outras
 - [ ] NOVA FCT: https://www.fct.unl.pt/faculdade/concursos/investigadores
-- [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/
-- [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/
+- [ ] NOVA FCSH: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (a lista não mostra prazos e repete avisos do Diário; robots.txt pede 15 segundos)
+- [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
 - [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
 - [ ] Minho, centros por fazer: JusGov (https://www.jusgov.uminho.pt/centre/vacancies/, sem vagas abertas em 22/12/2026) e ICVS

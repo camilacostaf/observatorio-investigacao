@@ -8,17 +8,19 @@ Para rodar, a partir da pasta do projeto:
 import argparse
 import sys
 import tempfile
+import time
 from contextlib import closing
 from datetime import date
 from pathlib import Path
 
 import banco
-from coletores import cecs, diario_republica, fct, ihc, iscte, minho
+from coletores import cecs, diario_republica, fct, ihc, iscte, minho, tecnico, ulisboa
 from coletores.apply import COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
 
 DADOS = Path(__file__).parent / "dados"
+ESPERA_SEGUNDOS = 60  # antes de tentar de novo as fontes que falharam
 
 # Fonte nova: acrescentar aqui. O nome curto vira o nome do arquivo bruto.
 COLETORES = {
@@ -35,6 +37,8 @@ COLETORES = {
     "lab2pt": LAB2PT,
     "cbma": CBMA,
     "cipsi": CIPSI,
+    "ulisboa": ulisboa,
+    "tecnico": tecnico,
 }
 
 
@@ -49,22 +53,30 @@ def obter_vagas(nome, coletor, hoje, dados):
     return vagas
 
 
-def executar(coletores=COLETORES, hoje=None, dados=DADOS):
-    """Coleta cada fonte. Devolve os nomes das que falharam."""
+def executar(coletores=COLETORES, hoje=None, dados=DADOS, espera=ESPERA_SEGUNDOS):
+    """Coleta cada fonte, com uma segunda tentativa. Devolve os nomes das que falharam."""
     hoje = hoje or date.today().isoformat()
     dados.mkdir(parents=True, exist_ok=True)
-    falhas = []
+    falhas = list(coletores)
     with closing(banco.abrir(dados / "observatorio.db")) as conexao:
-        for nome, coletor in coletores.items():
-            try:
-                vagas = obter_vagas(nome, coletor, hoje, dados)
-                # Só algumas fontes podem ter um dia sem vagas (ver cada coletor).
-                aceita_zero = getattr(coletor, "ACEITA_ZERO", False)
-                novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas, aceita_zero)
-                print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas")
-            except Exception as erro:  # uma fonte com problema não para as outras
-                falhas.append(nome)
-                print(f"AVISO: {nome} falhou: {erro!r}", file=sys.stderr)
+        for tentativa in (1, 2):
+            if tentativa == 2 and falhas:
+                # Muitas falhas são passageiras, e um dia sem coleta não volta.
+                print(f"Nova tentativa em {espera} segundos: {', '.join(falhas)}")
+                time.sleep(espera)
+            pendentes, falhas = falhas, []
+            for nome in pendentes:
+                coletor = coletores[nome]
+                try:
+                    vagas = obter_vagas(nome, coletor, hoje, dados)
+                    # Só algumas fontes podem ter um dia sem vagas (ver cada coletor).
+                    aceita_zero = getattr(coletor, "ACEITA_ZERO", False)
+                    novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas, aceita_zero)
+                    print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas")
+                except Exception as erro:  # uma fonte com problema não para as outras
+                    falhas.append(nome)
+                    print(f"AVISO: {nome} falhou (tentativa {tentativa}): {erro!r}",
+                          file=sys.stderr)
         banco.classificar(conexao)
         visiveis = conexao.execute("SELECT COUNT(*) FROM observatorio").fetchone()[0]
         print(f"Total no banco: {banco.contar(conexao)} vagas, "
