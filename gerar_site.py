@@ -134,8 +134,23 @@ FONTES = {
     "Universidade de Évora, bolsas": {
         "nome": "Universidade de Évora",
         "link": "https://www.uevora.pt/investigar/Oportunidades-de-Investigacao/concursos-bolsas-id",
-        "cobre": "Bolsas de investigação com candidaturas abertas. Docentes e investigadores "
-                 "ficam de fora.",
+        "cobre": "Bolsas de investigação com candidaturas abertas.",
+    },
+    "Universidade de Évora (docentes)": {
+        "nome": "Universidade de Évora (docentes)",
+        "link": "https://www.uevora.pt/universidade/organizacao/servicos/sadm/Concursos?folder=427",
+        "cobre": "Concursos de professores. O edital diz quantos dias úteis dura o prazo, e a "
+                 "data final é calculada por nós: confirme sempre no edital.",
+    },
+    "Universidade de Évora (investigadores)": {
+        "nome": "Universidade de Évora (investigadores)",
+        "link": "https://recrutamento.uevora.pt/processos-ativos",
+        "cobre": "Concursos de investigadores com candidaturas abertas.",
+    },
+    "NOVA FCSH (Apply)": {
+        "nome": "NOVA FCSH, Faculdade de Ciências Sociais e Humanas (docentes)",
+        "link": "https://apply.fcsh.unl.pt/search?filters=public_status%3A%3D%3D%3Aopen",
+        "cobre": "Concursos de docentes com candidaturas abertas, com área e prazo.",
     },
     "Universidade dos Açores": {
         "nome": "Universidade dos Açores",

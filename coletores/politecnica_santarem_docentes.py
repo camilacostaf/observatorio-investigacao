@@ -8,6 +8,7 @@ from datetime import date
 
 from coletores import politecnica_guarda
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente
+from coletores.leiria import baixar_paginas
 
 ENDERECO = "https://recrutamento.ipsantarem.pt/processos-ativos"
 FONTE = "Universidade Politécnica de Santarém (docentes)"
@@ -23,6 +24,5 @@ def ler_lista(html, hoje):
 def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     hoje = hoje or date.today().isoformat()
     with cliente or criar_cliente() as cliente:
-        resposta = cliente.get(ENDERECO)
-        resposta.raise_for_status()
-        return ler_lista(resposta.text, hoje)
+        return [vaga for html in baixar_paginas(cliente, ENDERECO, pausa)
+                for vaga in ler_lista(html, hoje)]

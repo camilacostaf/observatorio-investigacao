@@ -81,6 +81,7 @@ O valor pago fica fora da primeira versão.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).
 - **Editais em PDF:** usar `coletores/editais.py` (texto, período e área). O PDF é lido na memória e nunca guardado, porque traz os nomes do júri. Só onde o robots.txt permite.
+- **Prazo em dias úteis:** quando o edital diz só "N dias úteis a contar da publicação", usar `somar_dias_uteis`, em `coletores/editais.py`, e avisar na descrição da fonte que a data é calculada. Só com a data de publicação e o número de dias escritos no próprio edital.
 - **Consulta nova:** um arquivo `.sql` em `consultas/`, chamado em `observatorio.py`. Nas análises, instituição nova que cair em "Outras" pede um nome nas listas desse arquivo.
 - **Viés do primeiro dia:** quando uma fonte entra, vemos as vagas já abertas, e as de prazo longo aparecem mais. No balanço, contar só vagas surgidas depois da entrada da fonte. `consultas/comparacao.sql` já faz isso e exclui fontes que ficaram mais de 7 dias seguidos sem coleta. É a única consulta que lê também as repetidas, para uma fonte nova não esconder vagas que outra já mostrava.
 - O balanço descreve **vagas publicadas**, não quem foi contratado.
@@ -134,7 +135,8 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [ ] Direito, outros centros: no CIDP (https://www.cidp.pt/) não localizei lista de bolsas de investigação
 - [x] NOVA FCT: https://www.fct.unl.pt/recrutamento/concursos-abertos (desde 22/12/2026; docentes e investigadores; robots.txt pede 10 segundos)
 - [x] NOVA FCSH, bolsas: https://www.fcsh.unl.pt/faculdade/concursos_para_bolseiros/ (desde 22/12/2026; bolsas de todos os centros, com área e prazo na lista; as do IHC ficam de fora porque já vêm do site dele; robots.txt pede 15 segundos, e lemos uma página só)
-- [ ] NOVA FCSH, investigadores: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (sem prazos na lista, e quase todos são avisos do Diário, que já coletamos). A página de docentes, /concursos_para_docentes/, está por examinar
+- [x] NOVA FCSH, docentes: https://apply.fcsh.unl.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; zero é normal)
+- [ ] NOVA FCSH, investigadores: https://www.fcsh.unl.pt/faculdade/concursos_para_investigadores/ (sem prazos na lista, e quase todos são avisos do Diário, que já coletamos)
 - [ ] NOVA IMS: https://novaims.unl.pt/pt/quem-somos/bolsa-de-emprego/ (a lista não mostra prazos)
 - [x] Minho: https://recrutamento.uminho.pt/ (desde 22/12/2026; só docentes e investigadores; os termos pedem para citar a UMinho, o endereço e a data)
 - [x] Minho, centros: Algoritmi, Lab2PT, CBMA e CIPsi (desde 22/12/2026; ver `coletores/minho_centros.py`; no CIPsi, "Aberto" não quer dizer que o prazo não passou)
@@ -150,7 +152,9 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 - [x] Açores: https://uac.pt/pt-pt/recrutamento (desde 22/12/2026; docentes, investigadores e bolsas; não ler as listas de candidatos)
 - [x] Universidade Aberta: https://apply.uab.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; zero é normal)
 - [ ] Madeira: não há página de vagas. As bolsas do CQM saem em https://www.uma.pt/noticia/, mas o robô só recebe o título, sem texto nem prazo
-- [ ] Docentes e investigadores da UTAD e de Évora: falta localizar a página
+- [x] Évora, docentes: https://www.uevora.pt/universidade/organizacao/servicos/sadm/Concursos?folder=427 (desde 22/12/2026; pastas por ano e por concurso; o edital em PDF só diz "30 dias úteis", e o prazo é calculado; abrir só o edital, nunca os papéis do júri que estão ao lado)
+- [x] Évora, investigadores: https://recrutamento.uevora.pt/processos-ativos (desde 22/12/2026; portal usado desde 2026, mesmo sistema da Guarda; zero é normal)
+- [ ] UTAD, docentes e investigadores: https://recrutamento.utad.pt/procedimentos-ativos (em 22/12/2026 só tinha técnicos, e as páginas de concluídos que li, técnicos e chefias. Os docentes vêm do Diário, sem prazo)
 
 ### Lote 4: politécnicos
 Todos os examinados apresentam-se como universidades: usar o nome atual e guardar o antigo aqui. No balanço, comparar "politécnicos" pela lista deste lote, não pelo nome.

@@ -21,8 +21,8 @@ from coletores import (
     politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
     politecnica_guarda, politecnica_lisboa, politecnica_santarem,
     politecnica_santarem_docentes, politecnica_setubal, politecnica_viana, tecnico, uac,
-    ubi, uevora, ulisboa, utad)
-from coletores.apply import ABERTA, COIMBRA, PORTO
+    ubi, uevora, uevora_docentes, uevora_investigadores, ulisboa, utad)
+from coletores.apply import ABERTA, COIMBRA, NOVA_FCSH, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
 from coletores.minho_centros import ALGORITMI, CBMA, CIPSI, LAB2PT
@@ -55,6 +55,9 @@ COLETORES = {
     "utad": utad,
     "ubi": ubi,
     "uevora": uevora,
+    "uevora-docentes": uevora_docentes,
+    "uevora-investigadores": uevora_investigadores,
+    "nova-fcsh-docentes": NOVA_FCSH,
     "uac": uac,
     "aberta": ABERTA,
     "leiria": leiria,

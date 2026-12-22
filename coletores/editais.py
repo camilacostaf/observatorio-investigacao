@@ -6,7 +6,7 @@ o que precisa e não guarda o texto.
 
 import io
 import re
-from datetime import date
+from datetime import date, timedelta
 
 from pypdf import PdfReader
 from pypdf.errors import DependencyError, PyPdfError
@@ -64,6 +64,34 @@ def achar_periodo(texto):
     if abertura > prazo:  # abriu no fim do ano anterior
         abertura = ler_dia(f"{inicio}de{int(ano) - 1}")
     return abertura, prazo
+
+
+def domingo_de_pascoa(ano):
+    """Fórmula de Gauss na versão de Meeus: a Páscoa muda de dia todos os anos."""
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    e = (32 + 2 * (b % 4) + 2 * (c // 4) - d - c % 4) % 7
+    f = d + e - 7 * ((a + 11 * d + 22 * e) // 451) + 114
+    return date(ano, f // 31, f % 31 + 1)
+
+
+def feriados(ano):
+    """Só os nacionais. Um feriado municipal daria mais um dia, e nunca um a menos."""
+    fixos = [(1, 1), (4, 25), (5, 1), (6, 10), (8, 15), (10, 5), (11, 1), (12, 1), (12, 8),
+             (12, 25)]
+    pascoa = domingo_de_pascoa(ano)
+    return ({date(ano, mes, dia) for mes, dia in fixos}
+            | {pascoa - timedelta(days=2), pascoa + timedelta(days=60)})  # e Corpo de Deus
+
+
+def somar_dias_uteis(publicacao, dias):
+    """Conta a partir do dia seguinte ao da publicação, como mandam os editais."""
+    dia = date.fromisoformat(publicacao)
+    while dias:
+        dia += timedelta(days=1)
+        if dia.weekday() < 5 and dia not in feriados(dia.year):
+            dias -= 1
+    return dia.isoformat()
 
 
 def achar_area(texto):

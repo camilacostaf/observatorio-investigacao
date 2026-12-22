@@ -735,3 +735,22 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Antes de escrever um coletor para cada centro de investigação, procurei a página que reunia todos. Depois tratei a sobreposição com uma fonte que já existia, para a mesma bolsa não ser contada duas vezes.
+
+## Etapa 7, parte 22: docentes de Évora e da NOVA FCSH (22/12/2026)
+
+### O que foi feito
+
+- Três fontes novas: docentes de Évora, investigadores de Évora e docentes da NOVA FCSH. São 61 fontes.
+- No teste com os sites reais, Évora trouxe três concursos de professor: Enfermagem, História da Arte e Matemática. As outras duas estavam sem vagas abertas.
+- O portal da UTAD só mostrava técnicos e chefias. Os docentes dela continuam a vir do Diário da República, sem prazo.
+- Os coletores de Leiria, da Guarda e de Santarém passaram a ler as páginas seguintes da lista. O sistema mostra cinco concursos por página, e um sexto teria ficado de fora.
+
+### Conceitos novos
+
+- **Dado calculado:** o edital de Évora diz "30 dias úteis a contar da publicação", sem a data final. O robô conta os dias, saltando fins de semana e feriados nacionais. Não é inventar, porque a regra está escrita, mas o site avisa que a data foi calculada.
+- **Validar com dados independentes:** a NOVA FCSH publica a data final dos seus concursos. A minha conta acertou três deles, e por isso serve de teste.
+- **Paginação:** uma lista com exatamente o tamanho de uma página merece desconfiança. Conferi a de Leiria, e eram mesmo cinco.
+
+### Como eu explicaria numa entrevista
+
+> Uma fonte não dava a data final, só a regra para chegar a ela. Escrevi o cálculo de dias úteis com feriados móveis e validei com prazos reais de outra universidade, antes de publicar qualquer data.

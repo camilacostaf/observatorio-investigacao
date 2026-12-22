@@ -1,4 +1,4 @@
-"""Coletor das universidades que usam o sistema Apply: Porto, Coimbra e Aberta."""
+"""Coletor das universidades que usam o sistema Apply: Porto, Coimbra, Aberta e NOVA FCSH."""
 
 import json
 import sys
@@ -90,10 +90,11 @@ class Apply:
     cidade: str
     endereco: str
     ACEITA_ZERO: bool = False  # numa universidade pequena, zero pode ser verdade
+    nome: str = ""  # quando o site é de uma faculdade, e não da universidade toda
 
     @property
     def FONTE(self):
-        return f"{self.instituicao} (Apply)"
+        return f"{self.nome or self.instituicao} (Apply)"
 
     def converter(self, procedimento, rotulos, hoje):
         # Só copiamos os campos de que precisamos. O site tem espaço para nomes
@@ -166,3 +167,5 @@ PORTO = Apply("porto", "Universidade do Porto", "Porto", "https://www.apply.up.p
 COIMBRA = Apply("coimbra", "Universidade de Coimbra", "Coimbra", "https://www.apply.uc.pt")
 ABERTA = Apply("aberta", "Universidade Aberta", "Lisboa", "https://apply.uab.pt",
                ACEITA_ZERO=True)
+NOVA_FCSH = Apply("fcsh-rh", "Universidade NOVA de Lisboa", "Lisboa", "https://apply.fcsh.unl.pt",
+                  ACEITA_ZERO=True, nome="NOVA FCSH")

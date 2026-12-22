@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from coletores.comum import PAUSA_SEGUNDOS, criar_cliente, limpar, pagina_inesperada
-from coletores.leiria import SEM_CONCURSOS, ler_dia
+from coletores.leiria import SEM_CONCURSOS, baixar_paginas, ler_dia
 
 ENDERECO = "https://recrutamento.politecnicoguarda.pt/processos-ativos"
 FONTE = "Universidade Politécnica da Guarda"
@@ -18,7 +18,7 @@ ACEITA_ZERO = True  # sem concursos, a página diz isso por escrito
 
 # O "Título de Especialista" é um título académico, não uma vaga.
 FORA = re.compile(r"técnic[oa]|assistente operacional|dirigente|direção|chefe|mobilidade"
-                  r"|título de especialista", re.I)
+                  r"|título de especialista|para o cargo", re.I)
 # Uma "bolsa de recrutamento" é uma lista de candidatos a docente, não uma bolsa.
 VINCULOS = [("bolsa", r"bolsa(?! de (?:recrutamento|interessados))"),
             ("docência", r"professor|docente|assistente convidad"),
@@ -67,6 +67,5 @@ def ler_lista(html, hoje, instituicao=FONTE, fonte=FONTE, endereco=ENDERECO,
 def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     hoje = hoje or date.today().isoformat()
     with cliente or criar_cliente() as cliente:
-        resposta = cliente.get(ENDERECO)
-        resposta.raise_for_status()
-        return ler_lista(resposta.text, hoje)
+        return [vaga for html in baixar_paginas(cliente, ENDERECO, pausa)
+                for vaga in ler_lista(html, hoje)]

@@ -55,6 +55,9 @@ VINCULOS = [  # a ordem importa: vale o primeiro que aparecer
                          r"|dirigido|administrador", re.I)),
 ]
 
+# O Diário escreve "Nova", e a universidade, "NOVA". Seriam duas nas contagens.
+NOMES = {"universidade nova de lisboa": "Universidade NOVA de Lisboa"}
+
 
 def separar(descricao):
     """Divide "Universidade X - Faculdade Y Abertura de..." nas suas partes."""
@@ -63,6 +66,7 @@ def separar(descricao):
         return "", "", descricao  # sem certeza, não inventamos a instituição
     entidade = descricao[:corte.start()].strip()
     instituicao, _, unidade = entidade.partition(" - ")
+    instituicao = NOMES.get(instituicao.lower(), instituicao)
     return instituicao, unidade, descricao[corte.start():]
 
 

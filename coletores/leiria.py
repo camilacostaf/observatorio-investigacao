@@ -13,12 +13,31 @@ ENDERECO = "https://recrutamento.ipleiria.pt/processos-ativos/"
 LISTAS = {"bolseiros": "bolsa", "docentes": "docência", "investigadores": "contrato"}
 FONTE = "Universidade de Leiria e Oeste"
 ACEITA_ZERO = True  # sem concursos, a página diz isso por escrito
+MAXIMO_DE_PAGINAS = 20  # evita um ciclo sem fim se o site mudar
 SEM_CONCURSOS = "Não existem procedimentos concursais ativos"
 
 
 def ler_dia(anuncio, campo):
     caixa = anuncio.select_one(f".{campo}")
     return "-".join(limpar(caixa.select_one(f".{parte}").text) for parte in ("ano", "mes", "dia"))
+
+
+def baixar_paginas(cliente, endereco, pausa):
+    """O sistema mostra cinco concursos por página e liga às outras por número."""
+    paginas = []
+    numero = ultima = 1
+    while numero <= min(ultima, MAXIMO_DE_PAGINAS):
+        # O nome do parâmetro muda de site para site: usamos o que a página traz.
+        endereco_da_vez = endereco if numero == 1 else f"{endereco}?{parametro}={numero}"
+        resposta = cliente.get(endereco_da_vez)
+        resposta.raise_for_status()
+        time.sleep(pausa)
+        paginas.append(resposta.text)
+        for parametro, outra in re.findall(r"[?&;](recruitment_processes_list\w*_page)=(\d+)",
+                                           resposta.text):
+            ultima = max(ultima, int(outra))
+        numero += 1
+    return paginas
 
 
 def ler_lista(html, lista, hoje):
@@ -56,11 +75,9 @@ def coletar(hoje=None, cliente=None, pausa=PAUSA_SEGUNDOS):
     vagas = {}
     with cliente or criar_cliente() as cliente:
         for lista in LISTAS:
-            resposta = cliente.get(ENDERECO + lista)
-            resposta.raise_for_status()
-            for vaga in ler_lista(resposta.text, lista, hoje):
-                # Uma bolsa de pós-doutoramento sai também em "investigadores".
-                # A lista de bolseiros vem primeiro, e é ela que vale.
-                vagas.setdefault(vaga["id"], vaga)
-            time.sleep(pausa)
+            for html in baixar_paginas(cliente, ENDERECO + lista, pausa):
+                for vaga in ler_lista(html, lista, hoje):
+                    # Uma bolsa de pós-doutoramento sai também em "investigadores".
+                    # A lista de bolseiros vem primeiro, e é ela que vale.
+                    vagas.setdefault(vaga["id"], vaga)
     return list(vagas.values())
