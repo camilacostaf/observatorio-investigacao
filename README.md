@@ -1,6 +1,6 @@
 # Observatório das vagas de investigação em Portugal
 
-*Nome provisório. Projeto em construção: a primeira fonte já é coletada, mas ainda não há site.*
+*Nome provisório. Projeto em construção: quatro fontes já são coletadas, mas ainda não há site.*
 
 Um site gratuito para:
 
@@ -25,6 +25,15 @@ fontes → coletores → dados brutos → limpeza → remoção de repetidas →
 
 Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScript.
 
+## Fontes cobertas
+
+| Fonte | Desde |
+|---|---|
+| Universidade do Porto | 22/12/2026 |
+| Universidade de Coimbra | 22/12/2026 |
+| Diário da República, 2.ª série | 22/12/2026 |
+| FCT (bolsas e emprego científico) | 22/12/2026 |
+
 ## Preparar o ambiente (Windows)
 
 ```powershell
@@ -44,7 +53,7 @@ A coleta visita cada site no máximo uma vez por dia. Os testes não acessam a i
 
 | Onde | O que é |
 |---|---|
-| `coletores/` | um arquivo por fonte, mais o formato comum |
+| `coletores/` | um arquivo por sistema ou fonte, mais o formato comum |
 | `banco.py` | estrutura do banco e regras do histórico |
 | `dados/brutos/` | o que cada fonte mostrou em cada dia |
 | `dados/observatorio.db` | banco SQLite com todas as vagas já vistas |

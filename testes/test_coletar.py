@@ -31,3 +31,11 @@ def test_visita_o_site_so_uma_vez_por_dia(tmp_path):
     for dia in ("2027-01-01", "2027-01-01", "2027-01-02"):
         assert coletar.executar(fontes, dia, tmp_path) == []
     assert visitas == ["2027-01-01", "2027-01-02"]
+
+
+def test_zero_vagas_so_e_aceito_onde_e_normal(tmp_path):
+    fontes = {
+        "normal": SimpleNamespace(FONTE="A", ACEITA_ZERO=True, coletar=lambda hoje: []),
+        "estranho": SimpleNamespace(FONTE="B", coletar=lambda hoje: []),
+    }
+    assert coletar.executar(fontes, "2027-01-01", tmp_path) == ["estranho"]

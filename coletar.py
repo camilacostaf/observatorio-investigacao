@@ -10,13 +10,19 @@ from datetime import date
 from pathlib import Path
 
 import banco
-from coletores import porto
+from coletores import diario_republica, fct
+from coletores.apply import COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 
 DADOS = Path(__file__).parent / "dados"
 
 # Fonte nova: acrescentar aqui. O nome curto vira o nome do arquivo bruto.
-COLETORES = {"porto": porto}
+COLETORES = {
+    "porto": PORTO,
+    "coimbra": COIMBRA,
+    "diario-republica": diario_republica,
+    "fct": fct,
+}
 
 
 def obter_vagas(nome, coletor, hoje, dados):
@@ -39,7 +45,9 @@ def executar(coletores=COLETORES, hoje=None, dados=DADOS):
         for nome, coletor in coletores.items():
             try:
                 vagas = obter_vagas(nome, coletor, hoje, dados)
-                novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas)
+                # Só algumas fontes podem ter um dia sem vagas (ver cada coletor).
+                aceita_zero = getattr(coletor, "ACEITA_ZERO", False)
+                novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas, aceita_zero)
                 print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas")
             except Exception as erro:  # uma fonte com problema não para as outras
                 falhas.append(nome)

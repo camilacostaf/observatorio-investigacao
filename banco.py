@@ -78,9 +78,9 @@ def contar(conexao):
     return conexao.execute("SELECT COUNT(*) FROM vagas").fetchone()[0]
 
 
-def guardar(conexao, fonte, data, vagas):
+def guardar(conexao, fonte, data, vagas, aceita_zero=False):
     """Guarda a coleta de uma fonte num dia. Devolve quantas vagas são novas."""
-    if not vagas:
+    if not vagas and not aceita_zero:
         raise ValueError(f"{fonte}: coleta vazia não é guardada.")
     for vaga in vagas:
         validar(vaga)

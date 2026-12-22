@@ -76,3 +76,37 @@
 ### Como eu explicaria numa entrevista
 
 > Modelei o banco para preservar o histórico. Cada coleta faz um upsert: vagas novas entram, as conhecidas têm a última data atualizada e as que saíram do site permanecem. A carga é idempotente, então posso repeti-la sem duplicar. A regra de nunca apagar está num gatilho do próprio banco, e não só no código. Também registro cada coleta, para não confundir uma falha do robô com o encerramento de uma vaga.
+
+## Etapa 3: Lote 1 completo (22/12/2026)
+
+### O que foi feito
+
+- `coletores/apply.py`: um só coletor para Porto e Coimbra, que usam o mesmo sistema.
+- `coletores/diario_republica.py`: lê o RSS do dia e fica só com aberturas de concurso no ensino superior e na investigação.
+- `coletores/fct.py`: concursos abertos de bolsas e de emprego científico.
+- 107 vagas no banco: 52 de Coimbra, 49 do Porto, 6 do Diário da República e 0 da FCT.
+- 34 testes.
+
+### Conceitos novos
+
+- **RSS:** arquivo em XML que um site publica para ser lido por programas.
+- **Expressão regular:** padrão de busca em textos. Usamos para separar "abre concurso" de "nomeia alguém".
+- **Reaproveitar código:** o que muda entre Porto e Coimbra são só dados (nome, cidade, endereço).
+- **Falso positivo e falso negativo:** aceitar um ato que não é vaga, ou perder um que é.
+
+### Decisões
+
+- Zero vagas é aceito na FCT e no Diário da República, onde é normal. No Porto e em Coimbra continua a ser erro.
+- Na FCT, financiamento de projetos não é vaga e fica de fora.
+- O Diário da República traz nomes de pessoas. Filtramos antes de gravar, e o RSS original não vai para o repositório.
+
+### Limites conhecidos
+
+- O RSS só tem a edição do dia: dia sem coleta é dia perdido.
+- O RSS não informa o prazo. E "última vez visto" ali é o dia da publicação, não o fim da vaga.
+- As regras do Diário foram conferidas com uma única edição. Rever quando houver mais dias.
+- A mesma vaga pode vir do Diário e da universidade (3 casos em 22/12). Resolver na etapa 5.
+
+### Como eu explicaria numa entrevista
+
+> Integrei quatro fontes com formatos diferentes: JSON dentro de HTML, RSS e HTML comum. No Diário da República, só 6 dos 274 atos do dia interessavam, então criei regras de texto e conferi à mão o que elas aceitavam e recusavam. Também distingui um zero legítimo de um site quebrado: na FCT, antes de aceitar zero, o coletor confirma que a página ainda tem a estrutura esperada.

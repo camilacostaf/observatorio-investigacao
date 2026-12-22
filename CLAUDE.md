@@ -93,9 +93,9 @@ Só há endereço nas fontes já localizadas. Confirmar todos antes de programar
 ### Lote 1: primeiro site no ar
 - [x] Universidade do Porto: https://www.apply.up.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; paginação com `&page=2`; não abrir a página de detalhe, que traz nomes do júri)
 - [ ] Universidade do Porto, notícias: https://noticias.up.pt/oportunidades/?prazo=abertas
-- [ ] Universidade de Coimbra: https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen
-- [ ] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml
-- [ ] FCT / AI²: https://www.fct.pt/concursos/
+- [x] Universidade de Coimbra: https://www.apply.uc.pt/search?filters=public_status%3A%3D%3D%3Aopen (desde 22/12/2026; mesmo sistema do Porto; não informa a faculdade)
+- [x] Diário da República, 2.ª série (RSS): https://files.diariodarepublica.pt/rss/serie2-html.xml (desde 22/12/2026; só a edição do dia, sem prazo; traz nomes de pessoas, filtrar antes de gravar)
+- [x] FCT / AI²: https://www.fct.pt/concursos/ (desde 22/12/2026; só bolsas e emprego científico; zero é normal fora de época)
 
 ### Lote 2: ciências sociais e humanidades (diferencial)
 - [ ] ICS-ULisboa
@@ -149,8 +149,8 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 
 - [x] **0. Preparar:** pasta, ambiente virtual, Git e repositório público
 - [x] **1. Primeiro coletor:** Porto, do HTML até uma tabela
-- [~] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
-- [ ] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
+- [x] **2. Formato comum e banco:** SQLite, histórico e a regra de nunca apagar
+- [~] **3. Lote 1 completo:** Coimbra, Diário da República e FCT, com testes
 - [ ] **4. Automatizar:** GitHub Actions uma vez por dia. Vem antes do site porque histórico perdido não volta
 - [ ] **5. Limpar e classificar:** vínculo, área e vagas repetidas
 - [ ] **6. Site no ar:** filtros por área, vínculo, instituição e prazo; página "Fontes cobertas"; data da última verificação; aviso de que a fonte oficial prevalece

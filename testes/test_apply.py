@@ -1,11 +1,12 @@
-"""Testes do coletor do Porto com páginas salvas em 22/12/2026, sem internet."""
+"""Testes do coletor Apply (Porto e Coimbra) com páginas salvas em 22/12/2026, sem internet."""
 
 from pathlib import Path
 
 import httpx
 import pytest
 
-from coletores import comum, porto
+from coletores import apply, comum
+from coletores.apply import COIMBRA, PORTO
 
 PAGINAS = Path(__file__).parent / "paginas"
 HOJE = "2026-12-22"
@@ -25,14 +26,14 @@ def site_salvo(pedido):
 
 
 def test_le_todas_as_vagas_da_pagina():
-    procedimentos, _, paginacao = porto.ler_pagina(pagina(1))
+    procedimentos, _, paginacao = apply.ler_pagina(pagina(1))
     assert len(procedimentos) == 30
     assert paginacao["total_pages"] == 2
 
 
 def test_converte_para_o_formato_comum():
-    procedimentos, rotulos, _ = porto.ler_pagina(pagina(1))
-    vaga = porto.converter(procedimentos[0], rotulos, HOJE)
+    procedimentos, rotulos, _ = apply.ler_pagina(pagina(1))
+    vaga = PORTO.converter(procedimentos[0], rotulos, HOJE)
     comum.validar(vaga)
     assert vaga["id"] == "porto-di9seyl4ilo9erms"
     assert vaga["titulo"] == "BOLS-FEUP-26-112 - Bolsa de investigação: Engenharia Química"
@@ -42,38 +43,51 @@ def test_converte_para_o_formato_comum():
 
 
 def test_tipo_novo_fica_a_confirmar():
-    procedimentos, rotulos, _ = porto.ler_pagina(pagina(1))
-    vaga = porto.converter({**procedimentos[0], "type_key": "novo"}, rotulos, HOJE)
+    procedimentos, rotulos, _ = apply.ler_pagina(pagina(1))
+    vaga = PORTO.converter({**procedimentos[0], "type_key": "tipo-novo"}, rotulos, HOJE)
     assert vaga["vinculo"] == "a confirmar"
 
 
 def test_vaga_repetida_conta_uma_vez_e_diferenca_gera_aviso(capsys):
     # As páginas salvas são o caso real: 30 + 19 vagas, uma delas repetida,
     # e o site já anunciava 49.
-    vagas = porto.coletar(cliente_falso(site_salvo), HOJE, pausa=0, pausa_para_reler=0)
+    vagas = PORTO.coletar(HOJE, cliente_falso(site_salvo), pausa=0, pausa_para_reler=0)
     assert len(vagas) == len({v["id"] for v in vagas}) == 48
     assert "anuncia 49 vagas, mas lemos 48" in capsys.readouterr().err
 
 
 def test_zero_vagas_avisa(monkeypatch):
     vazio = ([], {}, {"total_pages": 1, "total_items": 0})
-    monkeypatch.setattr(porto, "ler_pagina", lambda html: vazio)
+    monkeypatch.setattr(apply, "ler_pagina", lambda html: vazio)
     with pytest.raises(RuntimeError, match="zero vagas"):
-        porto.coletar(cliente_falso(site_salvo), HOJE, pausa=0, pausa_para_reler=0)
+        PORTO.coletar(HOJE, cliente_falso(site_salvo), pausa=0, pausa_para_reler=0)
 
 
 def test_site_fora_do_ar_interrompe():
     with pytest.raises(httpx.HTTPStatusError):
-        porto.coletar(cliente_falso(lambda pedido: httpx.Response(503)), HOJE, pausa=0, pausa_para_reler=0)
+        PORTO.coletar(HOJE, cliente_falso(lambda pedido: httpx.Response(503)), pausa=0, pausa_para_reler=0)
 
 
 def test_pagina_sem_dados_interrompe():
     with pytest.raises(ValueError, match="site deve ter mudado"):
-        porto.ler_pagina("<html></html>")
+        apply.ler_pagina("<html></html>")
 
 
 def test_segunda_leitura_recupera_a_vaga_que_faltou(monkeypatch):
     leituras = [(["a"], 2), (["a", "b"], 2)]
-    monkeypatch.setattr(porto, "percorrer_paginas", lambda *_: leituras.pop(0))
-    vagas = porto.coletar(cliente_falso(site_salvo), HOJE, pausa_para_reler=0)
+    monkeypatch.setattr(apply.Apply, "percorrer_paginas", lambda *_: leituras.pop(0))
+    vagas = PORTO.coletar(HOJE, cliente_falso(site_salvo), pausa_para_reler=0)
     assert vagas == ["a", "b"]
+
+
+def test_coimbra_usa_o_mesmo_coletor():
+    procedimentos, rotulos, _ = apply.ler_pagina(
+        (PAGINAS / "coimbra_1.html").read_text(encoding="utf-8"))
+    vagas = [COIMBRA.converter(p, rotulos, HOJE) for p in procedimentos]
+    for vaga in vagas:
+        comum.validar(vaga)
+    assert len(vagas) == 30
+    assert vagas[0]["id"] == "coimbra-1xe44iyp8kkghwzk"
+    assert vagas[0]["vinculo"] == "outro"  # corpo técnico
+    assert vagas[0]["unidade"] == ""
+    assert {v["vinculo"] for v in vagas} == {"bolsa", "contrato", "docência", "outro"}

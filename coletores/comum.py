@@ -3,6 +3,8 @@
 import csv
 from datetime import date
 
+import httpx
+
 IDENTIFICACAO = (
     "observatorio-investigacao/0.1 "
     "(+https://github.com/camilacostaf/observatorio-investigacao)"
@@ -19,6 +21,16 @@ OBRIGATORIOS = ["id", "titulo", "link_oficial", "fonte",
 DATAS = ["data_abertura", "prazo", "primeira_vez_visto", "ultima_vez_visto"]
 VINCULOS = {"bolsa", "contrato", "docência", "outro", "a confirmar"}
 GRAUS = {"licenciatura", "mestrado", "doutoramento", "desconhecido"}
+
+
+def criar_cliente():
+    return httpx.Client(
+        headers={"User-Agent": IDENTIFICACAO}, timeout=30, follow_redirects=True)
+
+
+def limpar(texto):
+    """Troca quebras de linha e espaços repetidos por um espaço só."""
+    return " ".join((texto or "").split())
 
 
 def validar(vaga):
