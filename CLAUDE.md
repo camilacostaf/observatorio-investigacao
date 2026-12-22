@@ -38,7 +38,7 @@ Não comece a etapa seguinte sem o "ok" dela. Se ela pedir para acelerar, encurt
 
 ## Tecnologias
 
-- **Python**: coleta e limpeza (`httpx`, `beautifulsoup4`, `feedparser` para RSS)
+- **Python**: coleta e limpeza (`httpx`, `beautifulsoup4`, `feedparser` para RSS; `pypdf` só para os editais em PDF que o robots.txt permite ler)
 - **SQLite**: banco de dados num único arquivo, sem servidor
 - **SQL**: consultas e análises
 - **pytest**: testes dos coletores com páginas salvas, sem depender da internet
@@ -166,7 +166,7 @@ Todos os examinados apresentam-se como universidades: usar o nome atual e guarda
 - [x] Castelo Branco, hoje Universidade Politécnica de Castelo Branco: https://www.ipcb.pt/conhecer/recursos-humanos/concursos/ (desde 22/12/2026; docentes e bolsas na mesma página)
 - [x] Guarda, hoje Universidade Politécnica da Guarda: https://recrutamento.politecnicoguarda.pt/processos-ativos (desde 22/12/2026; mesmo sistema de Leiria; zero é normal)
 - [x] Cávado e Ave, hoje Universidade Politécnica do Cávado e do Ave: https://ipca.pt/procedimentos-concursais/ (desde 22/12/2026; três listas; não abrir os PDF, bloqueados no robots.txt)
-- [ ] Beja, hoje Universidade Politécnica de Beja: https://www.ipbeja.pt/servicos/srh/Paginas/ProcedimentosConcursaisBolseiros.aspx (publica bolsas, uma em 21/12/2026, mas o prazo só está no edital em PDF, que o robots.txt permite ler. Falta a Camila decidir se o projeto passa a ler PDF; a página da bolsa traz o nome de quem a publicou, não guardar; robots.txt pede 10 segundos)
+- [x] Beja, hoje Universidade Politécnica de Beja: https://www.ipbeja.pt/servicos/srh/Paginas/ProcedimentosConcursaisBolseiros.aspx (desde 22/12/2026; só bolsas; o prazo vem do edital em PDF, permitido no robots.txt, que pede 10 segundos; abre só as bolsas mexidas nos últimos 60 dias; o edital traz nomes do júri e a página o de quem publicou, não guardar). Os docentes estão noutra página, sem prazo
 - [!] Portalegre, hoje Universidade Politécnica de Portalegre: o repositório https://pae.ipportalegre.pt tem no robots.txt "Disallow: /" para todos. Pedir autorização
 - [!] Tomar, hoje Universidade Politécnica de Tomar: https://portal2.ipt.pt (o robots.txt bloqueia robôs de IA, como o do Algarve; o nosso não é um deles. Decidir com a Camila)
 

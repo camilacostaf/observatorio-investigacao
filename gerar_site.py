@@ -303,6 +303,12 @@ FONTES = {
         "link": "https://www.isep.ipp.pt/New/ViewNew/5672",
         "cobre": "Só bolsas de investigação. Os docentes não vêm desta página.",
     },
+    "Universidade Politécnica de Beja (bolsas)": {
+        "nome": "Universidade Politécnica de Beja (bolsas)",
+        "link": "https://www.ipbeja.pt/servicos/srh/Paginas/"
+                "ProcedimentosConcursaisBolseiros.aspx",
+        "cobre": "Só bolsas de investigação. O prazo e a área vêm do edital em PDF.",
+    },
     "Universidade Politécnica de Santarém (docentes)": {
         "nome": "Universidade Politécnica de Santarém (docentes)",
         "link": "https://recrutamento.ipsantarem.pt/processos-ativos",

@@ -679,3 +679,21 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Duas instituições usavam o mesmo sistema, então transformei o que mudava entre elas em parâmetros. Ao testar com a página real, descobri que o único processo "aberto" não era uma vaga e criei uma regra para isso.
+
+## Etapa 7, parte 19: Beja e a leitura de PDF (22/12/2026)
+
+### O que foi feito
+
+- Nova fonte: as bolsas da Universidade Politécnica de Beja. São 55 fontes. No teste com o site real, trouxe uma bolsa, aberta até 06/01/2027.
+- O prazo só está no edital em PDF, então o robô passou a ler PDF.
+- O edital também tem os nomes do júri. Ele é lido na memória, e só a unidade, a área e as datas são guardadas.
+
+### Conceitos novos
+
+- **pypdf:** biblioteca que tira o texto de um PDF. Só funciona quando o PDF tem texto. Num edital digitalizado, que é uma imagem, ela não acha nada, e o robô avisa em vez de inventar um prazo.
+- **Juntar palavras cortadas:** no PDF, "Politécnica" pode vir como "Politéc- nica", por causa do fim da linha. O robô junta as duas partes antes de procurar a informação.
+- **Limitar os pedidos:** a lista tem 64 bolsas, e cada uma custa dois pedidos com 10 segundos de espera. O robô só abre as que foram mexidas nos últimos 60 dias.
+
+### Como eu explicaria numa entrevista
+
+> O prazo de uma fonte só existia dentro de um PDF. Testei três editais antes de programar e descobri dois formatos de data. O robô lê o documento na memória, extrai só o necessário e descarta o resto, porque ali havia dados pessoais.

@@ -17,10 +17,11 @@ import banco
 from coletores import (
     catolica_iep, cecs, ces, ciencias, diario_republica, fct, gimm, i3s, ics, ieeta, ihc,
     inesc_id, inesc_tec, iniav, ipma, iscte, isep, leiria, lip, lisbon_public_law,
-    lusofona, minho, nova_fct, politecnica_braganca, politecnica_castelo_branco,
-    politecnica_cavado_ave, politecnica_coimbra, politecnica_guarda, politecnica_lisboa,
-    politecnica_santarem, politecnica_santarem_docentes, politecnica_setubal,
-    politecnica_viana, tecnico, uac, ubi, uevora, ulisboa, utad)
+    lusofona, minho, nova_fct, politecnica_beja, politecnica_braganca,
+    politecnica_castelo_branco, politecnica_cavado_ave, politecnica_coimbra,
+    politecnica_guarda, politecnica_lisboa, politecnica_santarem,
+    politecnica_santarem_docentes, politecnica_setubal, politecnica_viana, tecnico, uac,
+    ubi, uevora, ulisboa, utad)
 from coletores.apply import ABERTA, COIMBRA, PORTO
 from coletores.comum import gravar_csv, ler_csv
 from coletores.fundacoes import gulbenkian, oriente
@@ -87,6 +88,7 @@ COLETORES = {
     "ciencias": ciencias,
     "lisbon-public-law": lisbon_public_law,
     "isep": isep,
+    "politecnica-beja": politecnica_beja,
     "politecnica-santarem-docentes": politecnica_santarem_docentes,
 }
 
