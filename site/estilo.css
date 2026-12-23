@@ -44,9 +44,10 @@ h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.12; letter-spacing
 
 .aviso { margin-top: 8px; max-width: 65ch; }
 
-.filtros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 16px; background: var(--faixa); }
+.filtros { display: grid; grid-template-columns: 2fr 1.6fr 1.05fr 1.35fr 1.35fr 1.6fr; gap: 12px; margin-top: 20px; padding: 12px 16px 16px; background: var(--faixa); }
 .filtros label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
-.busca { grid-column: 1 / -1; }
+.filtros label { min-width: 0; }
+#abrir-filtros { display: none; }
 input, select, button { font: inherit; }
 input, select {
   width: 100%; min-height: 44px; padding: 8px 12px;
@@ -74,6 +75,14 @@ button { min-height: 44px; padding: 8px 0; border: 0; background: none; color: v
 .local { margin-top: 2px; }
 .notas { margin-top: 2px; font-size: 0.875rem; color: var(--suave); }
 .vazio { padding-block: 32px; border-top: 2px solid var(--texto); }
+
+.paginacao { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: 16px; border-top: 2px solid var(--texto); }
+.paginacao[hidden] { display: none; }
+.paginacao ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.paginacao a, .paginacao li span { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+.paginacao .anterior { justify-self: start; }
+.paginacao .seguinte { justify-self: end; }
+.paginacao [aria-current] { color: var(--texto); font-weight: 600; text-decoration: none; background: var(--faixa); border-radius: 4px; }
 
 .rolar { overflow-x: auto; margin-top: 32px; }
 table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; border-top: 2px solid var(--texto); }
@@ -128,8 +137,14 @@ footer p + p { margin-top: 8px; }
 
 @media (max-width: 720px) {
   .topo, main, footer { padding-inline: 16px; }
-  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .instituicao { grid-column: 1 / -1; }
+  /* No celular, os filtros ficam atrás de um botão, para a lista começar mais acima. */
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .busca, .instituicao { grid-column: 1 / -1; }
+  #abrir-filtros { display: block; justify-self: start; }
+  .filtros:not(.aberto) label:not(.busca) { display: none; }
+  .filtros.aberto #abrir-filtros { grid-column: 1 / -1; }
+  .paginacao { grid-template-columns: 1fr 1fr; }
+  .paginacao ol { grid-row: 1; grid-column: 1 / -1; justify-self: center; gap: 0; }
   .dia { display: block; }
   .dia h2 { background: var(--fundo); display: flex; align-items: baseline; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--borda); }
   .dia time { font-size: 1.375rem; }

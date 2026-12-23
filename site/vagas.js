@@ -2,7 +2,12 @@ import { carregarDados, criar, diasEntre, formatarData, hojeEmLisboa } from "./c
 
 const formulario = document.querySelector("#filtros");
 const lista = document.querySelector("#lista");
+const paginacao = document.querySelector("#paginacao");
+const botaoFiltros = document.querySelector("#abrir-filtros");
 const hoje = hojeEmLisboa();
+const POR_PAGINA = 20;
+// Dias que faltam: do primeiro ao último, inclusive.
+const INTERVALOS = { "7": [0, 7], "8-14": [8, 14], "15-30": [15, 30], "31+": [31, Infinity] };
 // O formato curto do navegador em português é "22/12"; "22 dez" lê-se mais depressa.
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const diaEMes = (data) => `${Number(data.slice(8))} ${MESES[Number(data.slice(5, 7)) - 1]}`;
@@ -42,7 +47,8 @@ function combinaPrazo(vaga, escolha) {
   if (escolha === "sem") return !vaga.prazo;
   if (!vaga.prazo) return false;
   const faltam = diasEntre(hoje, vaga.prazo);
-  return escolha === "7" ? faltam <= 7 : faltam > 7;
+  const [primeiro, ultimo] = INTERVALOS[escolha];
+  return faltam >= primeiro && faltam <= ultimo;
 }
 
 function filtrar(vagas, filtros) {
@@ -101,26 +107,90 @@ function desenharDia(prazo, vagas) {
   return secao;
 }
 
-function desenhar(vagas) {
+// O endereço guarda os filtros e a página, para se poder voltar atrás ou enviar a pesquisa.
+function montarEndereco(filtros, pagina) {
+  const partes = new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor));
+  if (pagina > 1) partes.set("pagina", pagina);
+  return partes.size ? `?${partes}` : location.pathname;
+}
+
+// Primeira, última e três seguidas à volta da atual; null marca um salto: 1 … 5 6 7 … 13
+function escolherPaginas(atual, total) {
+  const centro = Math.min(Math.max(atual, 2), total - 1);
+  const numeros = [...Array(total).keys()].map((n) => n + 1)
+    .filter((n) => n === 1 || n === total || Math.abs(n - centro) <= 1);
+  return numeros.flatMap((n, i) => {
+    const salto = i ? n - numeros[i - 1] : 1;
+    if (salto === 2) return [n - 1, n]; // reticências no lugar de um só número não poupam nada
+    return salto > 2 ? [null, n] : [n];
+  });
+}
+
+function desenharPaginacao(filtros, atual, total) {
+  const ligar = (texto, pagina, classe = "") => {
+    // São ligações de verdade: dá para abrir noutro separador ou copiar o endereço.
+    const link = criar("a", texto, classe);
+    link.href = montarEndereco(filtros, pagina);
+    link.dataset.pagina = pagina;
+    return link;
+  };
+  const numeros = criar("ol");
+  for (const n of escolherPaginas(atual, total)) {
+    const item = criar("li");
+    if (n === null) {
+      item.append(criar("span", "…"));
+    } else {
+      const link = ligar(String(n), n);
+      link.setAttribute("aria-label", `Página ${n}`);
+      if (n === atual) link.setAttribute("aria-current", "page");
+      item.append(link);
+    }
+    numeros.append(item);
+  }
+  paginacao.hidden = total <= 1;
+  paginacao.replaceChildren(
+    atual > 1 ? ligar("Anterior", atual - 1, "anterior") : criar("span", "", "anterior"),
+    numeros,
+    atual < total ? ligar("Seguinte", atual + 1, "seguinte") : criar("span", "", "seguinte"));
+}
+
+function lerEndereco() {
+  const partes = new URLSearchParams(location.search);
+  formulario.reset();
+  for (const [nome, valor] of partes) {
+    const campo = formulario.elements[nome];
+    if (!campo) continue;
+    campo.value = valor;
+    if (campo.selectedIndex === -1) campo.selectedIndex = 0; // opção que já não existe
+  }
+  return Number.parseInt(partes.get("pagina"), 10) || 1;
+}
+
+function desenhar(vagas, pedida = 1) {
   const filtros = Object.fromEntries(new FormData(formulario));
   const visiveis = filtrar(vagas, filtros);
   const comFiltro = Object.values(filtros).some(Boolean);
+  const total = Math.max(1, Math.ceil(visiveis.length / POR_PAGINA));
+  const pagina = Math.min(Math.max(1, pedida), total);
+  const inicio = (pagina - 1) * POR_PAGINA;
+  const daPagina = visiveis.slice(inicio, inicio + POR_PAGINA);
 
-  document.querySelector("#contagem").textContent = visiveis.length === 1
-    ? "1 vaga, por ordem de prazo" : `${visiveis.length} vagas, por ordem de prazo`;
+  document.querySelector("#contagem").textContent = visiveis.length === 1 ? "1 vaga"
+    : total === 1 ? `${visiveis.length} vagas, por ordem de prazo`
+    : `Vagas ${inicio + 1} a ${inicio + daPagina.length} de ${visiveis.length}, por ordem de prazo`;
   document.querySelector("#limpar").hidden = !comFiltro;
+  const ativos = Object.entries(filtros).filter(([nome, valor]) => nome !== "q" && valor).length;
+  botaoFiltros.textContent = ativos ? `Filtros (${ativos})` : "Filtros";
 
   const porDia = Map.groupBy
-    ? Map.groupBy(visiveis, (vaga) => vaga.prazo)
-    : visiveis.reduce((dias, vaga) => dias.set(vaga.prazo, [...(dias.get(vaga.prazo) ?? []), vaga]), new Map());
+    ? Map.groupBy(daPagina, (vaga) => vaga.prazo)
+    : daPagina.reduce((dias, vaga) => dias.set(vaga.prazo, [...(dias.get(vaga.prazo) ?? []), vaga]), new Map());
   lista.replaceChildren(...[...porDia].map(([prazo, doDia]) => desenharDia(prazo, doDia)));
   if (!visiveis.length) {
     lista.append(criar("p", "Nenhuma vaga aberta com estes filtros. Experimente tirar um deles.", "vazio"));
   }
-
-  // Os filtros ficam no endereço, para se poder guardar ou enviar a pesquisa.
-  const endereco = new URLSearchParams(Object.entries(filtros).filter(([, valor]) => valor));
-  history.replaceState(null, "", endereco.size ? `?${endereco}` : location.pathname);
+  desenharPaginacao(filtros, pagina, total);
+  return montarEndereco(filtros, pagina);
 }
 
 try {
@@ -139,18 +209,31 @@ try {
   preencherOpcoes("vinculo", vagas.map((vaga) => vaga.vinculo));
   preencherGraus(vagas);
   preencherOpcoes("instituicao", vagas.map((vaga) => vaga.instituicao).filter(Boolean));
-  for (const [nome, valor] of new URLSearchParams(location.search)) {
-    if (formulario.elements[nome]) formulario.elements[nome].value = valor;
-  }
 
-  formulario.addEventListener("input", () => desenhar(vagas));
+  // Filtrar volta sempre à primeira página e não enche o histórico do navegador.
+  const refazer = (pagina) => history.replaceState(null, "", desenhar(vagas, pagina));
+  formulario.addEventListener("input", () => refazer(1));
   formulario.addEventListener("submit", (evento) => evento.preventDefault());
   document.querySelector("#limpar").addEventListener("click", () => {
     formulario.reset();
-    desenhar(vagas);
+    refazer(1);
     formulario.elements.q.focus();
   });
-  desenhar(vagas);
+  // Mudar de página entra no histórico: o botão "voltar" regressa à página anterior.
+  paginacao.addEventListener("click", (evento) => {
+    const link = evento.target.closest("a");
+    if (!link || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    history.pushState(null, "", desenhar(vagas, Number(link.dataset.pagina)));
+    document.querySelector(".contagem").scrollIntoView();
+    lista.focus({ preventScroll: true });
+  });
+  addEventListener("popstate", () => desenhar(vagas, lerEndereco()));
+  botaoFiltros.addEventListener("click", () => {
+    const aberto = formulario.classList.toggle("aberto");
+    botaoFiltros.setAttribute("aria-expanded", aberto);
+  });
+  refazer(lerEndereco());
 } catch (erro) {
   console.error(erro);
   document.querySelector("#resumo").textContent =

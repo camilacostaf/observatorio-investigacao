@@ -28,9 +28,10 @@
 
     <form class="filtros" id="filtros" role="search">
       <label class="busca">Procurar
-        <input type="search" name="q" placeholder="Ex.: psicologia, Minho, BOLS-FEUP" autocomplete="off">
+        <input type="search" name="q" placeholder="Ex.: psicologia, Minho" autocomplete="off">
       </label>
-      <label>Área
+      <button type="button" id="abrir-filtros" aria-expanded="false" aria-controls="filtros">Filtros</button>
+      <label class="area">Área
         <select name="area"><option value="">Todas</option></select>
       </label>
       <label>Vínculo
@@ -45,7 +46,9 @@
         <select name="prazo">
           <option value="">Qualquer</option>
           <option value="7">Próximos 7 dias</option>
-          <option value="8+">Mais de 7 dias</option>
+          <option value="8-14">8 a 14 dias</option>
+          <option value="15-30">15 a 30 dias</option>
+          <option value="31+">Mais de 30 dias</option>
           <option value="sem">Não informado</option>
         </select>
       </label>
@@ -60,6 +63,7 @@
     </div>
 
     <div id="lista" tabindex="-1"></div>
+    <nav class="paginacao" id="paginacao" aria-label="Páginas da lista" hidden></nav>
     <noscript><p>A lista precisa de JavaScript. Os anúncios originais estão nas <a href="fontes.html">fontes</a>.</p></noscript>
   </main>
 

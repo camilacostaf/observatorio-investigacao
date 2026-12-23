@@ -942,3 +942,20 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Defini os critérios de inclusão antes de acumular histórico, para que os números do início e do fim do período contassem a mesma coisa.
+
+## Etapa 6, parte 2: a lista em páginas (23/12/2026)
+
+### O que foi feito
+
+- A lista mostrava as 247 vagas de uma vez, cerca de 33 telas no computador. Agora mostra 20 por página, em 13 páginas.
+- O filtro de prazo ganhou intervalos (até 7, 8 a 14, 15 a 30 e mais de 30 dias). Os filtros cabem numa linha no computador e ficam atrás de um botão no celular.
+
+### Conceitos novos
+
+- **Paginação no navegador:** todas as vagas continuam a chegar num só arquivo. O que muda é quantas são desenhadas, por isso o site continua sem servidor.
+- **Estado no endereço:** a página e os filtros ficam no endereço (`?pagina=3`). Assim dá para enviar a pesquisa a alguém, e o botão "voltar" funciona.
+- **Filtrar volta à página 1:** quem está na página 9 e filtra para 16 vagas ficaria numa página que já não existe.
+
+### Como eu explicaria numa entrevista
+
+> A lista cresceu até ficar difícil de percorrer. Paginei no navegador, guardei o estado no endereço e percorri as 13 páginas para confirmar que o total batia com o arquivo de dados.
