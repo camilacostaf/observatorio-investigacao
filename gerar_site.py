@@ -467,6 +467,7 @@ def montar_dados(conexao, hoje=None):
             FONTES[fonte["nome"]] | {
                 "desde": fonte["entrou_em"],
                 "verificada_em": fonte["verificada_em"],
+                "lida": fonte["verificada_em"] == ultima,
                 "vagas": sum(v["fonte"] == FONTES[fonte["nome"]]["nome"] for v in vagas),
             } for fonte in fontes],
     }

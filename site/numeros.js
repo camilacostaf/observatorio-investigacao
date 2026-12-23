@@ -1,4 +1,4 @@
-import { criar, formatarData } from "./comum.js";
+import { criar, formatarData, numero, plural } from "./comum.js";
 
 // A cor acompanha o vínculo em todos os gráficos, sempre nesta ordem.
 const VINCULOS = ["bolsa", "contrato", "docência", "outro"];
@@ -11,8 +11,6 @@ const pegar = (id) => document.querySelector(`#${id}`);
 const maiuscula = (texto) => texto[0].toUpperCase() + texto.slice(1);
 const soma = (numeros) => numeros.reduce((total, n) => total + n, 0);
 const percentagem = (parte, total) => `${Math.round((100 * parte) / total)}%`;
-const numero = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 1 });
-const plural = (n, um, muitos) => `${numero.format(n)} ${n === 1 ? um : muitos}`;
 
 // "a confirmar" e outros casos raros ficam juntos em "outro".
 const nomeDoVinculo = (vinculo) => (VINCULOS.includes(vinculo) ? vinculo : "outro");

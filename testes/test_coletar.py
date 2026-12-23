@@ -3,6 +3,10 @@
 from contextlib import closing
 from types import SimpleNamespace
 
+import threading
+
+import httpx
+
 import banco
 import coletar
 from coletores import comum
@@ -76,3 +80,28 @@ def test_correcao_no_arquivo_bruto_chega_ao_banco(tmp_path, capsys):
     comum.gravar_csv([vaga("a", "2027-01-01", prazo="amanhã")], bruto)
     assert coletar.executar(fontes, "2027-01-02", tmp_path, espera=0) == []
     assert "boa-2027-01-01.csv não foi recarregado" in capsys.readouterr().err
+
+
+def test_fontes_diferentes_sao_visitadas_ao_mesmo_tempo(tmp_path):
+    encontro = threading.Barrier(2, timeout=5)  # só abre se as duas chegarem juntas
+
+    def visitar(hoje):
+        encontro.wait()
+        return [vaga(threading.current_thread().name, hoje)]
+
+    fontes = {nome: SimpleNamespace(FONTE=FONTE, coletar=visitar) for nome in ("a", "b")}
+    assert coletar.executar(fontes, "2027-01-01", tmp_path, espera=0) == []
+
+
+def test_pausa_entre_pedidos_ao_mesmo_site():
+    esperas = []
+    rodizio = comum.Rodizio(pausa=2, relogio=lambda: 100, dormir=esperas.append)
+    for endereco in ("https://a.pt/1", "https://b.pt/1", "https://a.pt/2", "https://a.pt/3"):
+        rodizio.esperar(httpx.Request("GET", endereco))
+    # b.pt não espera por a.pt; em a.pt, cada pedido espera a sua vez
+    assert esperas == [2, 4]
+
+
+def test_o_cliente_comum_usa_o_rodizio():
+    with comum.criar_cliente() as cliente:
+        assert comum.RODIZIO.esperar in cliente.event_hooks["request"]

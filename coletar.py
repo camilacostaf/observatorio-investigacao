@@ -9,6 +9,7 @@ import argparse
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import date, timedelta
 from pathlib import Path
@@ -33,6 +34,7 @@ from coletores.ulisboa_faculdades import EDUCACAO, IGOT, LETRAS, MEDICINA, PSICO
 DADOS = Path(__file__).parent / "dados"
 ESPERA_SEGUNDOS = 60  # antes de tentar de novo as fontes que falharam
 DIAS_PARA_RECARREGAR = 7
+AO_MESMO_TEMPO = 8  # fontes visitadas em paralelo; a pausa em cada site está em comum.py
 
 # Fonte nova: acrescentar aqui. O nome curto vira o nome do arquivo bruto.
 COLETORES = {
@@ -120,6 +122,16 @@ def obter_vagas(nome, coletor, hoje, dados):
     return vagas
 
 
+def cronometrar(*argumentos):
+    """Devolve as vagas (ou o erro) e quantos segundos a fonte demorou."""
+    inicio = time.monotonic()
+    try:
+        resultado = obter_vagas(*argumentos)
+    except Exception as erro:  # uma fonte com problema não para as outras
+        resultado = erro
+    return resultado, round(time.monotonic() - inicio)
+
+
 def recarregar(conexao, coletores, hoje, dados):
     """Passa de novo ao banco os arquivos brutos da última semana.
 
@@ -153,18 +165,27 @@ def executar(coletores=COLETORES, hoje=None, dados=DADOS, espera=ESPERA_SEGUNDOS
                 print(f"Nova tentativa em {espera} segundos: {', '.join(falhas)}")
                 time.sleep(espera)
             pendentes, falhas = falhas, []
-            for nome in pendentes:
-                coletor = coletores[nome]
-                try:
-                    vagas = obter_vagas(nome, coletor, hoje, dados)
-                    # Só algumas fontes podem ter um dia sem vagas (ver cada coletor).
-                    aceita_zero = getattr(coletor, "ACEITA_ZERO", False)
-                    novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas, aceita_zero)
-                    print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas")
-                except Exception as erro:  # uma fonte com problema não para as outras
-                    falhas.append(nome)
-                    print(f"AVISO: {nome} falhou (tentativa {tentativa}): {erro!r}",
-                          file=sys.stderr)
+            # As visitas correm em paralelo, porque quase todo o tempo é de espera. A gravação
+            # fica aqui, uma fonte de cada vez e na ordem da lista: no SQLite, só um pode
+            # escrever de cada vez.
+            with ThreadPoolExecutor(AO_MESMO_TEMPO) as equipa:
+                visitas = {nome: equipa.submit(cronometrar, nome, coletores[nome], hoje, dados)
+                           for nome in pendentes}
+                for nome, visita in visitas.items():
+                    coletor = coletores[nome]
+                    vagas, segundos = visita.result()
+                    try:
+                        if isinstance(vagas, Exception):
+                            raise vagas
+                        # Só algumas fontes podem ter um dia sem vagas (ver cada coletor).
+                        aceita_zero = getattr(coletor, "ACEITA_ZERO", False)
+                        novas = banco.guardar(conexao, coletor.FONTE, hoje, vagas, aceita_zero)
+                        print(f"{nome}: {len(vagas)} vagas lidas, {novas} novas ({segundos} s)")
+                    except Exception as erro:
+                        falhas.append(nome)
+                        print(f"AVISO: {nome} falhou (tentativa {tentativa}, "
+                              f"{segundos} s): {erro!r}",
+                              file=sys.stderr)
         banco.classificar(conexao)
         visiveis = conexao.execute("SELECT COUNT(*) FROM observatorio").fetchone()[0]
         print(f"Total no banco: {banco.contar(conexao)} vagas, "

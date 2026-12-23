@@ -97,6 +97,8 @@ O valor pago fica fora da primeira versão.
 - Antes de mexer no código, e de novo antes de cada `git push`, rodar `git pull --rebase` para trazer as coletas do robô.
 - Verificar o `robots.txt` e os termos de cada site antes de programar o coletor.
 - Identificar o robô com nome e contato, esperar pelo menos 2 segundos entre pedidos ao mesmo site e coletar uma vez por dia. Quem falhar tem só uma segunda tentativa, no fim da coleta.
+- **Coleta em paralelo:** até 8 fontes ao mesmo tempo (`AO_MESMO_TEMPO`, em `coletar.py`). O `Rodizio`, em `comum.py`, garante os 2 segundos quando dois coletores visitam o mesmo site, por isso todo coletor tem de usar `criar_cliente`. Se dois partilharem um site que pede uma pausa maior, o `Rodizio` não chega: é preciso tratar esse caso.
+- **Fonte sem leitura:** a página Fontes mostra sozinha as que não foram lidas na última coleta.
 - Não contornar bloqueios, logins ou CAPTCHAs.
 - **Fontes que falharam só no GitHub em 23/12/2026** (de manhã, depois de responderem na véspera): CBMA, JusGov, ICVS, Cávado e Ave, Lusófona, Gulbenkian e Lisbon Public Law. JusGov e Lisbon Public Law mostraram uma página antirrobô. Ver se continua: se falharem vários dias seguidos, passam a `[!]` e pede-se autorização.
 - **Pedidos de autorização:** os textos e as respostas ficam em `pedidos-de-autorizacao.md`, só no computador da Camila. Quem envia é ela. Só ligar uma fonte `[!]` depois de um sim registado ali.

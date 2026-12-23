@@ -70,3 +70,14 @@ def test_link_que_nao_e_https_interrompe(conexao):
 def test_toda_fonte_coletada_esta_na_pagina_de_fontes():
     from coletar import COLETORES
     assert {coletor.FONTE for coletor in COLETORES.values()} == set(gerar_site.FONTES)
+
+
+def test_site_diz_que_fonte_nao_foi_lida_na_ultima_coleta(conexao):
+    outra = "Universidade de Coimbra (Apply)"
+    banco.guardar(conexao, PORTO, "2027-01-01", [vaga("a", "2027-01-01", fonte=PORTO)])
+    banco.guardar(conexao, outra, "2027-01-01", [vaga("b", "2027-01-01", fonte=outra)])
+    banco.guardar(conexao, PORTO, "2027-01-02", [vaga("a", "2027-01-02", fonte=PORTO)])
+    banco.classificar(conexao)
+    fontes = gerar_site.montar_dados(conexao)["fontes"]
+    assert {f["verificada_em"]: f["lida"] for f in fontes} == {
+        "2027-01-01": False, "2027-01-02": True}

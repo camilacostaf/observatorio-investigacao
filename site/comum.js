@@ -20,6 +20,10 @@ export function formatarData(data, opcoes = { day: "numeric", month: "long", yea
     .format(new Date(`${data}T00:00:00Z`));
 }
 
+export const numero = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 1 });
+
+export const plural = (n, um, muitos) => `${numero.format(n)} ${n === 1 ? um : muitos}`;
+
 // Cria um elemento só com texto. Nunca usamos innerHTML: os textos vêm de outros
 // sites e não podem virar código dentro da nossa página.
 export function criar(etiqueta, texto = "", classe = "") {

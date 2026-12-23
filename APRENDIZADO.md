@@ -888,3 +888,23 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Publiquei o indicador com a sua limitação escrita ao lado: o grau era conhecido em proporções muito diferentes conforme o vínculo, e comparar totais entre graus levaria a uma conclusão errada.
+
+## Etapa 8, parte 4: a saúde da coleta (23/12/2026)
+
+### O que foi feito
+
+- A coleta passou a visitar até oito fontes ao mesmo tempo. No teste, no meu computador, as 68 somaram 945 segundos de visitas em 214 segundos de relógio. As contagens foram iguais às da coleta oficial do dia, nas 61 fontes que ela leu.
+- Uma regra comum, o `Rodizio`, garante os 2 segundos entre pedidos ao mesmo site, mesmo que dois coletores o visitem.
+- A página Fontes diz quantas fontes não foram lidas na última coleta e desde quando.
+- O registro mostra quantos segundos cada fonte demorou.
+
+### Conceitos novos
+
+- **Linhas de execução (threads):** o programa passa quase todo o tempo à espera de respostas. Enquanto espera por um site, pode falar com outro.
+- **Um só a escrever:** as visitas são paralelas, mas a gravação é uma de cada vez, porque o SQLite só aceita um a escrever.
+- **Tranca (lock):** dois coletores não podem marcar a mesma hora para o mesmo site. A tranca faz com que marquem um de cada vez.
+- **Observabilidade:** mostrar o que falhou, onde e desde quando, em vez de deixar o leitor pensar que não há vagas.
+
+### Como eu explicaria numa entrevista
+
+> A coleta crescia com o número de fontes e chegou a 17 minutos. Pus as visitas em paralelo, mantive a pausa por site e deixei a escrita no banco sequencial. O teste em paralelo levou menos de 4 minutos, com as mesmas contagens.

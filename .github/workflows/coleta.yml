@@ -21,10 +21,12 @@ concurrency: # nunca duas coletas ao mesmo tempo
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    # Em 23/12/2026, 68 fontes levaram 17 minutos. Se o limite passar, perde-se o dia todo.
+    # Se o limite passar, perde-se o dia todo. Em 23/12/2026, uma fonte de cada vez, as 68
+    # levaram 17 minutos. Desde então, são visitadas até 8 ao mesmo tempo.
     timeout-minutes: 60
     env:
       TZ: Europe/Lisbon # a data gravada é a de Portugal
+      PYTHONUNBUFFERED: "1" # o registro mostra cada linha na hora certa
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

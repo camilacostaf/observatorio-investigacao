@@ -3,6 +3,8 @@
 import csv
 import re
 import ssl
+import threading
+import time
 from datetime import date
 from pathlib import Path
 
@@ -49,13 +51,37 @@ CERTIFICADOS_GEANT = [Path(__file__).parent / nome
                       for nome in ("geant-tls-rsa-1.pem", "geant-tls-ecc-1.pem")]
 
 
+class Rodizio:
+    """Garante a pausa entre pedidos ao mesmo site, mesmo com vários coletores ao mesmo tempo.
+
+    Cada coletor já faz as suas pausas. Isto protege os sites que dois coletores visitam,
+    como o da Universidade de Évora.
+    """
+
+    def __init__(self, pausa=PAUSA_SEGUNDOS, relogio=time.monotonic, dormir=time.sleep):
+        self.pausa, self.relogio, self.dormir = pausa, relogio, dormir
+        self.tranca = threading.Lock()
+        self.livre_em = {}  # site -> hora a partir da qual aceita outro pedido
+
+    def esperar(self, pedido):
+        with self.tranca:  # um coletor de cada vez marca a sua hora
+            agora = self.relogio()
+            vez = max(agora, self.livre_em.get(pedido.url.host, agora))
+            self.livre_em[pedido.url.host] = vez + self.pausa
+        if vez > agora:
+            self.dormir(vez - agora)
+
+
+RODIZIO = Rodizio()
+
+
 def criar_cliente():
     seguranca = ssl.create_default_context(cafile=certifi.where())
     for certificado in CERTIFICADOS_GEANT:
         seguranca.load_verify_locations(certificado)
     return httpx.Client(
         headers={"User-Agent": IDENTIFICACAO}, timeout=30, follow_redirects=True,
-        verify=seguranca)
+        verify=seguranca, event_hooks={"request": [RODIZIO.esperar]})
 
 
 def limpar(texto):
