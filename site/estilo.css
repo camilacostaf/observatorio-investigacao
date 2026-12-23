@@ -28,6 +28,8 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
 #lista:focus { outline: none; }
 h1, h2, h3, p, ul { margin: 0; }
+/* Evita uma palavra sozinha na última linha. */
+p, h3 { text-wrap: pretty; }
 
 .topo, main, footer { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
 .saltar { position: absolute; left: -999px; }
@@ -40,9 +42,11 @@ h1, h2, h3, p, ul { margin: 0; }
 .topo nav a[aria-current] { color: var(--texto); font-weight: 600; text-decoration: none; }
 
 h1 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; margin-top: 32px; }
-.resumo { margin-top: 12px; color: var(--suave); max-width: 65ch; text-wrap: pretty; }
+.resumo { margin-top: 12px; color: var(--suave); }
+/* Cada frase na sua linha; no celular, seguem em texto corrido. */
+.resumo span { display: block; }
 
-.aviso { margin-top: 8px; max-width: 65ch; }
+.aviso { margin-top: 8px; }
 
 .filtros { display: grid; grid-template-columns: 2fr 1.6fr 1.05fr 1.35fr 1.35fr 1.6fr; gap: 12px; margin-top: 20px; padding: 12px 16px 16px; background: var(--faixa); }
 .filtros label { display: grid; gap: 4px; font-size: 0.875rem; font-weight: 600; }
@@ -71,7 +75,7 @@ button { min-height: 44px; padding: 8px 0; border: 0; background: none; color: v
 .vaga { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding-block: 14px 16px; }
 .vaga + .vaga { border-top: 1px solid var(--borda); }
 .vinculo { font-weight: 600; font-size: 0.9375rem; line-height: 1.6; }
-.vaga h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; max-width: 65ch; overflow-wrap: anywhere; }
+.vaga h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
 .local { margin-top: 2px; }
 .notas { margin-top: 2px; font-size: 0.875rem; color: var(--suave); }
 .vazio { padding-block: 32px; border-top: 2px solid var(--texto); }
@@ -91,7 +95,8 @@ thead th { font-size: 0.875rem; }
 tbody th { font-weight: 600; width: 24%; }
 td { font-variant-numeric: tabular-nums; }
 .numero { text-align: right; padding-right: 0; }
-.texto { max-width: 65ch; margin-top: 48px; }
+/* Só os parágrafos longos têm limite: linhas compridas demais cansam a leitura. */
+.texto { max-width: 800px; margin-top: 48px; }
 .texto h2 { font-size: 1.25rem; }
 .texto p { margin-top: 12px; }
 
@@ -99,7 +104,7 @@ td { font-variant-numeric: tabular-nums; }
 .periodo[hidden] { display: none; }
 .grafico { margin-top: 48px; max-width: 800px; }
 .grafico h2 { font-size: 1.25rem; }
-.grafico > p { margin-top: 4px; max-width: 65ch; }
+.grafico > p { margin-top: 4px; }
 .legenda { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; margin-block: 16px 12px; font-size: 0.875rem; }
 .legenda li { display: flex; align-items: center; gap: 8px; }
 .legenda li::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--marca); }
@@ -132,11 +137,11 @@ details .numero { padding-right: 16px; }
 .dica [data-vinculo] { border-left: 3px solid var(--marca); padding-left: 8px; }
 
 footer { margin-top: 64px; padding-block: 24px 48px; font-size: 0.875rem; color: var(--suave); }
-footer p { max-width: 80ch; }
 footer p + p { margin-top: 8px; }
 
 @media (max-width: 720px) {
   .topo, main, footer { padding-inline: 16px; }
+  .resumo span { display: inline; }
   /* No celular, os filtros ficam atrás de um botão, para a lista começar mais acima. */
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .busca, .instituicao { grid-column: 1 / -1; }

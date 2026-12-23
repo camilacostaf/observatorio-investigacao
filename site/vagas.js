@@ -201,9 +201,9 @@ try {
     vaga.busca = simplificar([vaga.titulo, vaga.categoria, vaga.referencia, vaga.unidade,
       vaga.instituicao, vaga.vinculo, ...vaga.areas].join(" "));
   }
-  document.querySelector("#resumo").textContent =
-    `${vagas.length} bolsas, contratos e lugares de docência com candidaturas abertas. `
-    + `Consultamos ${dados.fontes.length} fontes oficiais todos os dias; a última verificação foi em ${formatarData(dados.verificado_em)}.`;
+  document.querySelector("#resumo").replaceChildren(
+    criar("span", `${vagas.length} bolsas, contratos e lugares de docência com candidaturas abertas.`), " ",
+    criar("span", `Consultamos ${dados.fontes.length} fontes oficiais todos os dias; a última verificação foi em ${formatarData(dados.verificado_em)}.`));
 
   preencherOpcoes("area", vagas.flatMap((vaga) => vaga.areas));
   preencherOpcoes("vinculo", vagas.map((vaga) => vaga.vinculo));
