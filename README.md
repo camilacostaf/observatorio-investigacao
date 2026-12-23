@@ -1,8 +1,10 @@
-# Observatório das vagas de investigação em Portugal
+# Radar da Investigação
+
+Observatório das bolsas, contratos e vagas de docência na investigação em Portugal.
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção, com 68 fontes ligadas em dezembro de 2026.*
+*Projeto em construção, com 68 fontes ligadas em dezembro de 2026.*
 
 Um site gratuito para:
 

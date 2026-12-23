@@ -1,6 +1,8 @@
-# Observatório das vagas de investigação em Portugal
+# Radar da Investigação
 
-Nome provisório. Este arquivo orienta o Claude Code em todas as sessões deste projeto.
+Nome escolhido pela Camila em 23/12/2026 (antes, "Observatório das vagas de investigação"). O repositório, o endereço do site e a identificação do robô mantêm `observatorio-investigacao`, por decisão dela. Antes de divulgar, passar direto para um domínio próprio (`radardainvestigacao.pt` estava livre nesse dia; é ela quem compra). "Observatório" continua a ser a parte de análise.
+
+Este arquivo orienta o Claude Code em todas as sessões deste projeto.
 
 ## O que estamos construindo
 
