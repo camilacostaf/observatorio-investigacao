@@ -96,6 +96,18 @@ O valor pago fica fora da primeira versão.
 - O balanço descreve **vagas publicadas**, não quem foi contratado.
 - Não recolher dados pessoais de júris ou candidatos.
 
+## A acompanhar: bolsas de doutoramento passam a contratos
+
+Situação em 23/12/2026, pelas notícias; não encontrámos lei nem regulamento:
+- Anúncio do Governo de 17/12/2026: os novos doutoramentos financiados pela AI² terão contrato de trabalho a partir de 2027. Quem já tem bolsa não muda. As bolsas de projeto (BI, BII) não fazem parte do anúncio, e o Estatuto do Bolseiro não foi revogado. Por decidir: valor, quem contrata e calendário.
+- Autonomia2 substitui o CEEC (concurso previsto para fevereiro de 2027). Carreira2 substitui o FCT-Tenure (primeiro trimestre de 2027).
+- Ver: calendário da AI² em janeiro; fim da consulta pública dos programas em 22/01/2027; abertura do Autonomia2 em fevereiro.
+
+O que rever no Radar, só quando houver regulamento ou títulos reais:
+- **Balanço:** contar os contratos de doutoramento à parte e marcar a data da mudança. Uma subida dos contratos pode ser troca de nome, e não mais emprego. Um concurso nacional conta como um anúncio, seja qual for o número de lugares.
+- **Grau:** "Contrato de doutoramento em..." fica hoje "desconhecido"; "contrato para doutorando" já fica "estudante" (`GRAUS`, em `limpeza.py`).
+- **Coleta:** `coletores/fct.py` lê fct.pt. Ver se os concursos passam para um site da AI². Se os filtros mudarem de nome, o coletor avisa.
+
 ## Regras de coleta
 
 - **Quem coleta é o GitHub Actions**, todos os dias. No computador, usar só `python coletar.py --teste`: se os dois gravarem, o banco entra em conflito, e um arquivo `.db` não se junta como texto.
