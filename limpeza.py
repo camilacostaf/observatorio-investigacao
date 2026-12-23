@@ -99,6 +99,8 @@ def simplificar(texto):
 # Estatuto da Carreira de Investigação, Lei 55/2025, e Decreto-Lei 57/2016). Nos
 # politécnicos, só no professor coordenador principal: para adjunto e coordenador, o
 # título de especialista também serve.
+# "Estudante" fica no fim de propósito: é para bolsas de iniciação ou de quem está a tirar
+# um curso, quando o título não diz que grau a pessoa já tem de ter.
 GRAUS = [
     ("licenciatura", r"para (o |a |estudantes? )?licenciad[oa]s?\b|\(licenciad[oa]\)|\(bsc\)"
                      r"|\bbil/| - lic - "),
@@ -110,6 +112,10 @@ GRAUS = [
                      r"|\bprofessor\S* coordenador\S* principa(l|is)\b"
                      r"|^it074\S* - (auxiliar|principal|coordenador)\b"
                      r"|\bprofessor\S* (auxiliar(es)?|associad\S*|catedratic\S*)(?! convidad)"),
+    ("estudante", r"\biniciacao (a |na |em )?investigacao|\bbii\b|\bdoutorand[oa]s?\b|\bmestrand[oa]s?\b"
+                  r"|\bestudantes? de (licenciatura|mestrado|doutoramento)\b"
+                  r"|\bbolsas? de doutoramento\b|\bbolsas? de investigacao para doutoramento\b"
+                  r"|\bphd student"),
 ]
 GRAUS = [(grau, re.compile(padrao)) for grau, padrao in GRAUS]
 

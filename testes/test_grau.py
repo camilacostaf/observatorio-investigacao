@@ -26,15 +26,20 @@ from limpeza import descobrir_grau
     ("recrutamento de dois Professores Auxiliares, na área", "doutoramento"),
     ("Professor Coordenador Principal para o Departamento de Matemática", "doutoramento"),
     ("Recrutamento de um investigador-coordenador", "doutoramento"),
+    # Para quem ainda estuda, sem dizer o grau que já tem.
+    ("Contrato de investigador doutorando", "estudante"),
+    ("Bolsa de Investigação (BI) para Estudante de Doutoramento", "estudante"),
+    ("Bolsa de Investigação para Estudante de Mestrado: Sistemas", "estudante"),
+    ("Bolsa de Investigação (BI) para doutorando, IEM", "estudante"),
+    ("Bolsa de Iniciação a Investigação – Edital nº41/2026/BII/Inf./IEETA", "estudante"),
+    ("Bolsa de Investigação UPL/2026/IDI&CA_MOPA/BII/3M", "estudante"),
+    ("Bolsa de doutoramento, projeto Photosynthetic (Ref. Fellow_BID/HEU/i3S/1)", "estudante"),
+    ("Bolsa de Investigação para Doutoramento em Engenharia Mecânica", "estudante"),
     # Aqui o título não chega para saber.
     ("Lugar de Professor Adjunto para a área de Gestão", "desconhecido"),
     ("DOCPUB-ESEP-26-8 - Professor Coordenador: Enfermagem", "desconhecido"),
-    ("Contrato de investigador doutorando", "desconhecido"),
     ("Professor Auxiliar Convidado em Gestão", "desconhecido"),
     ("INVTERM-FEUP-26-30 - Assistente de investigação: Química", "desconhecido"),
-    ("Bolsa de Investigação (BI) para Estudante de Doutoramento", "desconhecido"),
-    ("Bolsa de Investigação (BI) para doutorando, IEM", "desconhecido"),
-    ("Bolsa de Iniciação à Investigação (BII) para Estudante", "desconhecido"),
     ("SENSOPAD - Sensing On Portable Auxiliary Devices", "desconhecido")])
 def test_grau_no_titulo(titulo, grau):
     assert descobrir_grau("desconhecido", titulo) == grau
@@ -42,6 +47,7 @@ def test_grau_no_titulo(titulo, grau):
 
 def test_o_anuncio_vale_mais_do_que_o_titulo():
     assert descobrir_grau("mestrado", "Bolsa para Licenciado") == "mestrado"
+    assert descobrir_grau("licenciatura", "Bolsa de Iniciação à Investigação") == "licenciatura"
 
 
 @pytest.mark.parametrize("texto, grau", [

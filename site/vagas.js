@@ -27,7 +27,7 @@ function preencherOpcoes(nome, valores) {
 
 // Do grau mais baixo para o mais alto, e não por ordem alfabética.
 function preencherGraus(vagas) {
-  const graus = { licenciatura: "Licenciatura", mestrado: "Mestrado", doutoramento: "Doutoramento", desconhecido: "Não informado" };
+  const graus = { estudante: "Estudante", licenciatura: "Licenciatura", mestrado: "Mestrado", doutoramento: "Doutoramento", desconhecido: "Não informado" };
   for (const [valor, nome] of Object.entries(graus)) {
     const quantas = vagas.filter((vaga) => vaga.grau === valor).length;
     if (!quantas) continue;
@@ -71,7 +71,8 @@ function desenharVaga(vaga) {
   corpo.append(criar("p", [vaga.categoria, local].filter(Boolean).join(" · "), "local"));
 
   const notas = [vaga.areas.map((a) => a === "a confirmar" ? "Área a confirmar" : a).join(", ")];
-  if (vaga.grau !== "desconhecido") notas.push(`grau mínimo: ${vaga.grau}`);
+  if (vaga.grau === "estudante") notas.push("para estudantes");
+  else if (vaga.grau !== "desconhecido") notas.push(`grau mínimo: ${vaga.grau}`);
   if (vaga.abertura > hoje) notas.push(`candidaturas a partir de ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
   if (vaga.calculado) notas.push("prazo calculado por nós, confirme no anúncio");
   if (!vaga.prazo && vaga.abertura) notas.push(`publicada em ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);

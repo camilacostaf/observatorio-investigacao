@@ -908,3 +908,20 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > A coleta crescia com o número de fontes e chegou a 17 minutos. Pus as visitas em paralelo, mantive a pausa por site e deixei a escrita no banco sequencial. O teste em paralelo levou menos de 4 minutos, com as mesmas contagens.
+
+## Etapa 8, parte 5: a categoria "estudante" (23/12/2026)
+
+### O que foi feito
+
+- As bolsas de iniciação, de doutoramento e para estudantes deixaram de aparecer como "não informado". São 20 das 262 vagas reunidas, e 18 das 247 abertas nesse dia.
+- A categoria aparece no filtro, em cada vaga ("para estudantes") e no gráfico por grau.
+
+### Conceitos novos
+
+- **Desconhecido é diferente de outra coisa:** estas vagas diziam a quem se destinam. Guardá-las em "não informado" escondia uma informação que tínhamos.
+- **A ordem das regras decide os empates:** "estudante" é a última regra. Em "estudante licenciado", vale licenciatura, porque é mais precisa.
+- **Reclassificar sem coletar de novo:** o título original está no banco, por isso uma regra nova vale também para as vagas antigas.
+
+### Como eu explicaria numa entrevista
+
+> Separei o dado bruto da classificação. Quando criei uma categoria, bastou acrescentar uma regra, e todo o histórico foi reclassificado. Comparei antes e depois, vaga a vaga, para confirmar que só mudaram as esperadas.

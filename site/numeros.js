@@ -4,7 +4,7 @@ import { criar, formatarData, numero, plural } from "./comum.js";
 const VINCULOS = ["bolsa", "contrato", "docência", "outro"];
 const ORDEM_DOS_TIPOS = [
   "Universidades públicas", "Politécnicos", "Centros e laboratórios", "Privadas e fundações", "Outras"];
-const ORDEM_DOS_GRAUS = ["Licenciatura", "Mestrado", "Doutoramento", "Não informado"];
+const ORDEM_DOS_GRAUS = ["Estudante", "Licenciatura", "Mestrado", "Doutoramento", "Não informado"];
 const MINIMO_PARA_MEDIANA = 5; // com menos vagas, a mediana muda com uma só
 
 const pegar = (id) => document.querySelector(`#${id}`);
@@ -228,7 +228,8 @@ function mostrarGraus(graus, total) {
       `${numero.format(doutores.valores.bolsa)} são bolsas e ${numero.format(doutores.valores.contrato)} são contratos de investigação.` : "";
   const semGrau = graus.find((g) => g.nome === "Não informado")?.total ?? 0;
   pegar("nota-graus").textContent =
-    `Só sabemos o grau de ${numero.format(total - semGrau)} das ${plural(total, "vaga", "vagas")}. ` +
+    `Só sabemos o que é exigido em ${numero.format(total - semGrau)} das ${plural(total, "vaga", "vagas")}. ` +
+    "“Estudante” junta as bolsas de iniciação e as de quem está a tirar um curso, quando o título não diz o grau já concluído. " +
     "Nos professores universitários e na maioria dos contratos, o doutoramento vem da lei. Nas bolsas, só contamos o que o anúncio diz, " +
     "e muitas ficam em \"não informado\". Por isso, não compare o tamanho das barras entre graus.";
 }
