@@ -3,7 +3,7 @@
 import sqlite3
 
 from coletores.comum import CAMPOS, validar
-from limpeza import achar_repetidas, descobrir_areas, descobrir_grau, e_tecnica
+from limpeza import achar_repetidas, descobrir_areas, descobrir_grau, fica_de_fora
 
 ESTRUTURA = """
 CREATE TABLE IF NOT EXISTS fontes (
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS vagas (
 -- coleta. Se uma regra mudar, ela passa a valer também para as vagas antigas.
 CREATE TABLE IF NOT EXISTS classificacao (
     vaga_id      TEXT PRIMARY KEY REFERENCES vagas (id),
-    tecnica      INTEGER NOT NULL,            -- 1 = fora do observatório
+    tecnica      INTEGER NOT NULL,            -- 1 = fora do observatório (ver fica_de_fora)
     repetida_de  TEXT REFERENCES vagas (id)   -- vazio = não é repetida
 );
 
@@ -121,7 +121,7 @@ def guardar(conexao, fonte, data, vagas, aceita_zero=False):
         conexao.execute(
             "INSERT INTO fontes VALUES (?, ?) ON CONFLICT DO NOTHING", (fonte, data))
         for vaga in vagas:
-            if e_tecnica(vaga):
+            if fica_de_fora(vaga):
                 continue
             # No banco, "não sabemos" é NULL, e não um texto vazio.
             conexao.execute(GUARDAR_VAGA, {c: v or None for c, v in vaga.items()})
@@ -143,7 +143,7 @@ def classificar(conexao):
         for vaga in vagas:
             conexao.execute(
                 "INSERT INTO classificacao VALUES (?, ?, ?)",
-                (vaga["id"], e_tecnica(vaga), repetidas.get(vaga["id"])))
+                (vaga["id"], fica_de_fora(vaga), repetidas.get(vaga["id"])))
             conexao.executemany(
                 "INSERT INTO vaga_areas VALUES (?, ?)",
                 [(vaga["id"], area) for area in descobrir_areas(vaga["area"], vaga["titulo"])])

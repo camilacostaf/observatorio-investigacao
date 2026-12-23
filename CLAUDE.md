@@ -78,6 +78,8 @@ O valor pago fica fora da primeira versão.
 - Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
+- **Promoções internas e bolsas que só pagam a propina não entram** (decisão da Camila, 23/12/2026). A regra vale para todas as fontes: `fica_de_fora`, em `limpeza.py`. Só reconhece o que o título diz.
+- **Áreas decididas pela Camila (23/12/2026):** Geografia Física conta como ciências exatas e naturais; no CES e no ICS-ULisboa, a vaga que não diz a área fica em Ciências sociais.
 - **Assistentes de investigação entram, como contrato, em todas as fontes** (decisão da Camila, 22/12/2026). Assistentes técnicos e administrativos não. A regra comum é `DE_INVESTIGACAO`, em `coletores/comum.py`.
 - Site e análises leem a visão `observatorio`, que já exclui técnicas e repetidas, e nunca a tabela `vagas` diretamente.
 - **Fonte nova:** além do coletor em `coletar.py`, acrescentar a descrição em `FONTES`, no `gerar_site.py` (um teste avisa se faltar).

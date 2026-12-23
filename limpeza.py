@@ -85,6 +85,12 @@ TECNICA = re.compile(
     r"técnic[oa]\b|pessoal teg|assistente operacional|dirigente|direção|dirigido"
     r"|administrador", re.I)
 
+# Uma promoção interna só aceita quem já é da casa, e uma bolsa que só paga a propina não é
+# um lugar de investigação. "Concurso" tem de estar escrito, para não apanhar "Medicina Interna".
+SEM_LUGAR_ABERTO = re.compile(
+    r"\bconcurs(o|os|al|ais) (documenta(l|is) )?intern[oa]s?\b|\bintern[oa]s? (de|para) (promoc|progress)"
+    r"|\bbolsas?( de estudo)? (para |de )?(o )?pagamento d[aeo]s? propinas?\b")
+
 
 def simplificar(texto):
     """Tira acentos e maiúsculas, para "Eletrotécnica" e "eletrotecnica" serem iguais."""
@@ -145,6 +151,11 @@ def descobrir_areas(area, titulo):
 def e_tecnica(vaga):
     """Vagas técnicas e administrativas não fazem parte do observatório."""
     return vaga["vinculo"] == "outro" and bool(TECNICA.search(vaga["titulo"]))
+
+
+def fica_de_fora(vaga):
+    """O que o observatório não conta, venha de que fonte vier."""
+    return e_tecnica(vaga) or bool(SEM_LUGAR_ABERTO.search(simplificar(vaga["titulo"])))
 
 
 def so_letras_e_numeros(texto):

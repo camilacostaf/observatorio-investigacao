@@ -925,3 +925,20 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Separei o dado bruto da classificação. Quando criei uma categoria, bastou acrescentar uma regra, e todo o histórico foi reclassificado. Comparei antes e depois, vaga a vaga, para confirmar que só mudaram as esperadas.
+
+## Etapa 8, parte 6: o que conta como vaga (23/12/2026)
+
+### O que foi feito
+
+- Promoções internas e bolsas que só pagam a propina deixam de entrar, em todas as fontes. Nesse dia não havia nenhuma no banco: a regra é preventiva.
+- Ficou confirmado que Geografia Física é ciência natural e que o CES e o ICS ficam em Ciências sociais quando a vaga não diz a área.
+
+### Conceitos novos
+
+- **Definir a população:** antes de contar, é preciso dizer o que se conta. Uma promoção interna parece uma vaga, mas não abre um lugar a quem está de fora.
+- **Regra num lugar só:** a exclusão está na limpeza, e não em cada coletor, por isso vale também para as fontes futuras.
+- **Falsos positivos:** "interna" também aparece em "Medicina Interna". Por isso a regra exige a palavra "concurso" ao lado, ou "interno de promoção", e há um teste para esse caso.
+
+### Como eu explicaria numa entrevista
+
+> Defini os critérios de inclusão antes de acumular histórico, para que os números do início e do fim do período contassem a mesma coisa.

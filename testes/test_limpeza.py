@@ -4,8 +4,8 @@ import pytest
 
 import banco
 from limpeza import (A_CONFIRMAR, AGRARIAS, ENGENHARIA, EXATAS, HUMANIDADES, SAUDE,
-                     SOCIAIS, descobrir_areas)
-from testes.test_banco import vaga
+                     SOCIAIS, descobrir_areas, fica_de_fora)
+from testes.test_banco import FONTE, vaga
 
 DIA = "2027-01-01"
 
@@ -78,3 +78,25 @@ def test_classificar_de_novo_nao_duplica(conexao):
     banco.classificar(conexao)
     areas = {linha["area"] for linha in conexao.execute("SELECT area FROM vaga_areas")}
     assert areas == {SOCIAIS, EXATAS}
+
+
+@pytest.mark.parametrize("titulo, fora", [
+    ("Abertura de concurso interno de promoção para recrutamento de um Professor Coordenador", True),
+    ("Concurso interno para promoção para três postos de trabalho", True),
+    ("Edital para Concurso documental interno de promoção à categoria de professor", True),
+    ("Bolsas para Pagamento da Propina Anual a Estudantes do 3º Ciclo do Doutoramento", True),
+    ("Concurso documental internacional para um professor auxiliar", False),
+    ("Concurso para professor auxiliar convidado de Medicina Interna", False),
+    ("Bolsa de Investigação em promoção da saúde", False),
+    ("Bolsa de doutoramento, com pagamento de propinas", False)])
+def test_promocoes_internas_e_propinas_ficam_de_fora(titulo, fora):
+    assert fica_de_fora({"vinculo": "docência", "titulo": titulo}) is fora
+
+
+def test_o_que_fica_de_fora_nao_entra_no_banco():
+    conexao = banco.abrir(":memory:")
+    banco.guardar(conexao, FONTE, "2027-01-01", [
+        vaga("a", "2027-01-01"),
+        vaga("b", "2027-01-01", titulo="Concurso interno de promoção a professor")])
+    assert banco.contar(conexao) == 1
+    conexao.close()
