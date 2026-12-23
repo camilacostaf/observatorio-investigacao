@@ -2,7 +2,7 @@
 
 **Site: https://camilacostaf.github.io/observatorio-investigacao/**
 
-*Nome provisório. Projeto em construção: sessenta e oito fontes já são coletadas todos os dias.*
+*Nome provisório. Projeto em construção, com 68 fontes ligadas em dezembro de 2026.*
 
 Um site gratuito para:
 
@@ -11,7 +11,7 @@ Um site gratuito para:
 
 O projeto dá atenção especial às ciências sociais, às humanidades, aos politécnicos e às regiões menos cobertas por outros agregadores.
 
-## Como vai funcionar
+## Como funciona
 
 fontes → coletores → dados brutos → limpeza → remoção de repetidas → SQLite → site e análises
 
@@ -26,62 +26,53 @@ fontes → coletores → dados brutos → limpeza → remoção de repetidas →
 ## Como as vagas são classificadas
 
 - **Área:** as 6 grandes áreas da OCDE (FOS), por palavras do anúncio. Uma vaga que aceita várias áreas conta em todas. Sem indicação clara, fica "a confirmar".
-- **Fora do observatório:** vagas técnicas e administrativas.
+- **Grau mínimo:** o que o anúncio ou o título diz e, nos professores universitários e investigadores, o que a lei exige.
+- **Fora do observatório:** vagas técnicas e administrativas, promoções internas e bolsas que só pagam a propina.
 - **Repetidas:** a mesma vaga no Diário da República e no site da universidade conta uma vez.
+
+## Práticas de engenharia e análise de dados
+
+### Engenharia de dados
+
+- **Pipeline de ponta a ponta (ETL):** extração, limpeza, carga em SQLite e publicação, uma vez por dia, no [GitHub Actions](.github/workflows/coleta.yml).
+- **Web scraping e integração de fontes:** páginas HTML, listas em JSON, RSS e editais em PDF, todos convertidos para o [mesmo formato](coletores/comum.py).
+- **Dados brutos separados dos tratados:** o que cada fonte mostrou em cada dia fica em [CSV](dados/brutos), e a classificação pode ser refeita sem coletar de novo.
+- **Carga idempotente e histórico:** repetir a coleta não duplica vagas, e cada uma guarda a [primeira e a última vez em que foi vista](banco.py).
+- **Qualidade dos dados:** validação do formato, avisos para prazos impossíveis e para fontes que devolvem zero, e [deduplicação](limpeza.py) entre fontes.
+- **Tolerância a falhas:** uma fonte com erro não para as outras e tem uma segunda tentativa.
+- **Paralelismo:** até oito fontes [ao mesmo tempo](coletar.py), com uma pausa mínima entre pedidos ao mesmo site.
+- **Observabilidade:** duração e erros de cada fonte no registro, e aviso no site quando uma fonte não é lida.
+- **Testes e CI/CD:** [testes com páginas guardadas](testes), sem internet, a cada mudança no código, e publicação automática do site.
+
+### Análise de dados
+
+- **Consultas em SQL:** [uma por pergunta](consultas), com visões, CTEs, funções de janela (`LAG`) e comparação entre períodos.
+- **Classificação por regras:** área científica segundo a OCDE, vínculo e grau mínimo, a partir de texto livre.
+- **Escolha das medidas:** mediana para os dias de candidatura, porque um prazo muito longo distorce a média.
+- **Controle de viés:** a comparação entre períodos usa só as fontes acompanhadas durante todo o tempo e as vagas surgidas depois de cada uma entrar.
+- **Dados em falta à vista:** os gráficos mostram quantas vagas não têm a informação, em vez de as esconder.
+- **Visualização:** [gráficos](site/numeros.js) em JavaScript, cada um com a sua tabela de números.
+
+### Ética e governança
+
+- O robô identifica-se e não contorna bloqueios, logins nem CAPTCHAs.
+- O balanço descreve vagas publicadas, e não pessoas contratadas.
 
 ## Tecnologias
 
-Python, SQLite, SQL, pytest, GitHub Actions, GitHub Pages, HTML, CSS e JavaScript.
+| Para quê | Ferramentas |
+|---|---|
+| Coleta | Python, httpx, Beautiful Soup, pypdf |
+| Armazenamento e análise | SQLite, SQL |
+| Testes | pytest |
+| Automação e publicação | GitHub Actions, GitHub Pages |
+| Site | HTML, CSS e JavaScript, sem framework |
 
 ## Fontes cobertas
 
-| Fonte | Desde |
-|---|---|
-| Universidade do Porto | 22/12/2026 |
-| Universidade de Coimbra | 22/12/2026 |
-| Diário da República, 2.ª série | 22/12/2026 |
-| FCT (bolsas e emprego científico) | 22/12/2026 |
-| Iscte (universidade) | 22/12/2026 |
-| Iscte Conhecimento e Inovação (centros de investigação) | 22/12/2026 |
-| Instituto de História Contemporânea (NOVA FCSH) | 22/12/2026 |
-| Universidade do Minho (docentes e investigadores) | 22/12/2026 |
-| Centro de Estudos de Comunicação e Sociedade (U.Minho) | 22/12/2026 |
-| Centro Algoritmi, Lab2PT, CBMA e CIPsi (U.Minho) | 22/12/2026 |
-| Universidade de Lisboa | 22/12/2026 |
-| Instituto Superior Técnico (bolsas) | 22/12/2026 |
-| NOVA FCT | 22/12/2026 |
-| UTAD (bolsas) | 22/12/2026 |
-| Universidade da Beira Interior | 22/12/2026 |
-| Universidade de Évora (bolsas) | 22/12/2026 |
-| Universidade dos Açores | 22/12/2026 |
-| Universidade Aberta | 22/12/2026 |
-| Universidade de Leiria e Oeste | 22/12/2026 |
-| Universidade Politécnica de Lisboa | 22/12/2026 |
-| Universidade Politécnica de Coimbra | 22/12/2026 |
-| Universidade Politécnica de Bragança | 22/12/2026 |
-| Universidade Politécnica de Viana do Castelo | 22/12/2026 |
-| Universidade Politécnica de Setúbal | 22/12/2026 |
-| Universidade Politécnica de Santarém | 22/12/2026 |
-| Universidade Politécnica de Castelo Branco | 22/12/2026 |
-| Universidade Politécnica da Guarda | 22/12/2026 |
-| Universidade Politécnica do Cávado e do Ave | 22/12/2026 |
-| INESC TEC | 22/12/2026 |
-| INESC-ID | 22/12/2026 |
-| i3S | 22/12/2026 |
-| GIMM | 22/12/2026 |
-| IEETA (Universidade de Aveiro) | 22/12/2026 |
-| LIP | 22/12/2026 |
-| IPMA | 22/12/2026 |
-| INIAV | 22/12/2026 |
-| Universidade Lusófona | 22/12/2026 |
-| Católica, Instituto de Estudos Políticos | 22/12/2026 |
-| Fundação Calouste Gulbenkian | 22/12/2026 |
-| Fundação Oriente | 22/12/2026 |
-| ULisboa, Faculdade de Letras (bolsas) | 22/12/2026 |
-| ULisboa, Instituto de Educação (bolsas) | 22/12/2026 |
-| ULisboa, Instituto de Geografia e Ordenamento do Território (bolsas) | 22/12/2026 |
-| ULisboa, Faculdade de Medicina (bolsas) | 22/12/2026 |
-| ULisboa, Faculdade de Psicologia (bolsas) | 22/12/2026 |
+Universidades públicas, politécnicos, centros e laboratórios de investigação, universidades privadas e fundações, além do Diário da República e da FCT.
+
+A lista completa está na [página Fontes](https://camilacostaf.github.io/observatorio-investigacao/fontes.html), com o que cada uma cobre, desde quando e a última verificação.
 
 ## Preparar o ambiente (Windows)
 
