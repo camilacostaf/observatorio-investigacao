@@ -4,6 +4,7 @@ import { criar, formatarData } from "./comum.js";
 const VINCULOS = ["bolsa", "contrato", "docência", "outro"];
 const ORDEM_DOS_TIPOS = [
   "Universidades públicas", "Politécnicos", "Centros e laboratórios", "Privadas e fundações", "Outras"];
+const ORDEM_DOS_GRAUS = ["Licenciatura", "Mestrado", "Doutoramento", "Não informado"];
 const MINIMO_PARA_MEDIANA = 5; // com menos vagas, a mediana muda com uma só
 
 const pegar = (id) => document.querySelector(`#${id}`);
@@ -198,6 +199,8 @@ function mostrar(dados, trimestre) {
   pegar("frase-areas").textContent = lider?.valores.contrato
     ? `${lider.nome} aceita ${lider.valores.contrato} dos ${todas.valores.contrato} contratos.` : "";
 
+  mostrarGraus(agrupar(trimestre.graus), todas.total);
+
   const tipos = agrupar(trimestre.instituicoes)
     .sort((a, b) => ORDEM_DOS_TIPOS.indexOf(a.nome) - ORDEM_DOS_TIPOS.indexOf(b.nome));
   desenharBarras(pegar("instituicoes"), "Vagas por tipo de instituição e vínculo", "Tipo", tipos);
@@ -216,6 +219,20 @@ function mostrar(dados, trimestre) {
   pegar("vies").hidden = !cobertura.ja_abertas;
   pegar("ja-abertas").textContent = `${numero.format(cobertura.ja_abertas)} das ${plural(cobertura.vagas, "vaga", "vagas")}`;
   mostrarEvolucao(trimestre);
+}
+
+function mostrarGraus(graus, total) {
+  graus.sort((a, b) => ORDEM_DOS_GRAUS.indexOf(a.nome) - ORDEM_DOS_GRAUS.indexOf(b.nome));
+  desenharBarras(pegar("graus"), "Vagas por grau mínimo e vínculo", "Grau mínimo", graus);
+  const doutores = graus.find((g) => g.nome === "Doutoramento");
+  pegar("frase-graus").textContent = doutores
+    ? `Entre as ${plural(doutores.total, "vaga identificada", "vagas identificadas")} para quem já tem doutoramento, ` +
+      `${numero.format(doutores.valores.bolsa)} são bolsas e ${numero.format(doutores.valores.contrato)} são contratos de investigação.` : "";
+  const semGrau = graus.find((g) => g.nome === "Não informado")?.total ?? 0;
+  pegar("nota-graus").textContent =
+    `Só sabemos o grau de ${numero.format(total - semGrau)} das ${plural(total, "vaga", "vagas")}. ` +
+    "Nos professores universitários e na maioria dos contratos, o doutoramento vem da lei. Nas bolsas, só contamos o que o anúncio diz, " +
+    "e muitas ficam em \"não informado\". Por isso, não compare o tamanho das barras entre graus.";
 }
 
 function mostrarEvolucao({ nome, comparacao }) {

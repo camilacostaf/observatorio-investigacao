@@ -57,6 +57,14 @@ def test_vaga_com_duas_areas_conta_nas_duas_mas_so_uma_vez_no_total(conexao):
         ("Ciências exatas e naturais", 1), ("Ciências sociais", 1)]
 
 
+def test_grau_por_vinculo(conexao):
+    [resumo] = resumir(conexao, vaga("a", DIA, titulo="Bolsa para Licenciado"), vaga("b", DIA),
+                       vaga("c", DIA, vinculo="contrato", titulo="Investigador Doutorado"))
+    linhas = [(linha["grupo"], linha["vinculo"], linha["vagas"]) for linha in resumo["graus"]]
+    assert sorted(linhas) == [("doutoramento", "contrato", 1), ("licenciatura", "bolsa", 1),
+                              ("não informado", "bolsa", 1)]
+
+
 def test_tecnicas_ficam_fora(conexao):
     tecnica = vaga("t", DIA, vinculo="outro", titulo="Técnico Superior")
     [resumo] = resumir(conexao, vaga("a", DIA), tecnica)

@@ -95,8 +95,10 @@ def simplificar(texto):
 # O grau é o mínimo que a pessoa já tem de ter. A ordem importa: se a vaga aceita
 # licenciados e mestres, fica "licenciatura". As expressões estão sem acentos.
 # Nos professores universitários e nos investigadores, o doutoramento é exigido por lei
-# (Estatuto da Carreira Docente Universitária, Estatuto da Carreira de Investigação e
-# Decreto-Lei 57/2016). Nos politécnicos não: o título de especialista também serve.
+# (artigos 40.º a 41.º-A do Estatuto da Carreira Docente Universitária, artigo 10.º do
+# Estatuto da Carreira de Investigação, Lei 55/2025, e Decreto-Lei 57/2016). Nos
+# politécnicos, só no professor coordenador principal: para adjunto e coordenador, o
+# título de especialista também serve.
 GRAUS = [
     ("licenciatura", r"para (o |a |estudantes? )?licenciad[oa]s?\b|\(licenciad[oa]\)|\(bsc\)"
                      r"|\bbil/| - lic - "),
@@ -104,7 +106,8 @@ GRAUS = [
                  r"|\(msc\)|fellowship msc|\bbim/"),
     ("doutoramento", r"\b(investigador\S*|contratad[oa]|para) doutorad[oa]s?\b|\bnivel inicial\b"
                      r"|\bpos-?dout|\bpost-?doc|\bbipd\b"
-                     r"|\binvestigador\S* (auxiliar|principal|coordenador)"
+                     r"|\binvestigador\S*[ -](auxiliar|principal|coordenador)"
+                     r"|\bprofessor\S* coordenador\S* principa(l|is)\b"
                      r"|^it074\S* - (auxiliar|principal|coordenador)\b"
                      r"|\bprofessor\S* (auxiliar(es)?|associad\S*|catedratic\S*)(?! convidad)"),
 ]

@@ -870,3 +870,21 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 ### Como eu explicaria numa entrevista
 
 > Um campo existia no esquema, mas estava quase vazio. Defini o conceito, enriqueci-o a partir do título, da lei e dos documentos, e deixei como desconhecido o que nenhum deles dizia.
+
+## Etapa 8, parte 3: o grau na página Números (23/12/2026)
+
+### O que foi feito
+
+- Uma consulta nova, `consultas/graus.sql`, e um gráfico: que vínculo se oferece a quem tem cada grau.
+- A regra do doutoramento foi conferida nos diplomas: artigos 40.º a 41.º-A do Estatuto da Carreira Docente Universitária e artigo 10.º do Estatuto da Carreira de Investigação (Lei 55/2025). A leitura trouxe uma correção: o professor coordenador principal também exige doutoramento.
+- A coleta de 23/12 foi a primeira de um dia novo com as 68 fontes. Levou 17 minutos, e sete fontes falharam no GitHub, embora respondam ao meu computador. O limite de tempo passou de 30 para 60 minutos.
+
+### Conceitos novos
+
+- **Conferir a regra na fonte:** uma regra escrita de memória pode estar quase certa. Ler a lei custou pouco e corrigiu um caso.
+- **Dado em falta não é ao acaso:** nos professores e em quase todos os contratos, o grau vem da lei. Nas bolsas, depende de o anúncio o dizer. Por isso o gráfico não serve para dizer que há mais vagas para doutorados do que para licenciados.
+- **Bloqueio por origem:** alguns sites desconfiam dos endereços de centros de dados, como os do GitHub, e não dos de uma casa.
+
+### Como eu explicaria numa entrevista
+
+> Publiquei o indicador com a sua limitação escrita ao lado: o grau era conhecido em proporções muito diferentes conforme o vínculo, e comparar totais entre graus levaria a uma conclusão errada.

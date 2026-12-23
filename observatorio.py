@@ -81,6 +81,7 @@ def resumir(conexao, nome, inicio, fim, ultima_coleta):
         "cobertura": consultar(conexao, "cobertura", inicio, fim)[0],
         "vinculos": consultar(conexao, "vinculos", inicio, fim),
         "areas": consultar(conexao, "areas", inicio, fim),
+        "graus": consultar(conexao, "graus", inicio, fim),
         "instituicoes": consultar(conexao, "instituicoes", inicio, fim),
         "dias": consultar(conexao, "dias_para_concorrer", inicio, fim),
         "comparacao": comparar_com_anterior(conexao, inicio, fim, ultima_coleta),
@@ -107,7 +108,7 @@ if __name__ == "__main__":
         resumos = montar_resumos(conexao)
     for resumo in resumos["trimestres"]:
         print(f"\n{resumo['nome']}: {resumo['cobertura']}")
-        for pergunta in ("vinculos", "areas", "instituicoes", "dias"):
+        for pergunta in ("vinculos", "areas", "graus", "instituicoes", "dias"):
             print(f"\n{pergunta}")
             for linha in resumo[pergunta]:
                 print("  ", " | ".join(str(valor) for valor in linha.values()))

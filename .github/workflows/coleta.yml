@@ -21,7 +21,8 @@ concurrency: # nunca duas coletas ao mesmo tempo
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Em 23/12/2026, 68 fontes levaram 17 minutos. Se o limite passar, perde-se o dia todo.
+    timeout-minutes: 60
     env:
       TZ: Europe/Lisbon # a data gravada é a de Portugal
     steps:

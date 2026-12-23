@@ -24,8 +24,12 @@ from limpeza import descobrir_grau
     ("IT074-26-4 - Auxiliar: Civil Engineering", "doutoramento"),
     ("Professor/a Catedrático na área disciplinar de Sistemas", "doutoramento"),
     ("recrutamento de dois Professores Auxiliares, na área", "doutoramento"),
+    ("Professor Coordenador Principal para o Departamento de Matemática", "doutoramento"),
+    ("Recrutamento de um investigador-coordenador", "doutoramento"),
     # Aqui o título não chega para saber.
     ("Lugar de Professor Adjunto para a área de Gestão", "desconhecido"),
+    ("DOCPUB-ESEP-26-8 - Professor Coordenador: Enfermagem", "desconhecido"),
+    ("Contrato de investigador doutorando", "desconhecido"),
     ("Professor Auxiliar Convidado em Gestão", "desconhecido"),
     ("INVTERM-FEUP-26-30 - Assistente de investigação: Química", "desconhecido"),
     ("Bolsa de Investigação (BI) para Estudante de Doutoramento", "desconhecido"),
