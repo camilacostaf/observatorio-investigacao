@@ -950,6 +950,7 @@ O ICS não diz o número do aviso do Diário. Ligo os dois pela época em que su
 - A lista mostrava as 247 vagas de uma vez, cerca de 33 telas no computador. Agora mostra 20 por página, em 13 páginas.
 - O filtro de prazo ganhou intervalos (até 7, 8 a 14, 15 a 30 e mais de 30 dias). Os filtros cabem numa linha no computador e ficam atrás de um botão no celular.
 - As frases curtas e os títulos das vagas passam a usar a largura toda. O limite de largura ficou só nos parágrafos longos, onde ajuda a leitura.
+- Cada área tem uma etiqueta com a sua cor (saúde a verde, humanidades a roxo). O nome vem sempre escrito, para ninguém depender só da cor, e o contraste do texto passa do mínimo recomendado (4,5) em todas.
 
 ### Conceitos novos
 

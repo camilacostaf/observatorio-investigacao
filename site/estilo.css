@@ -78,6 +78,16 @@ button { min-height: 44px; padding: 8px 0; border: 0; background: none; color: v
 .vaga h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
 .local { margin-top: 2px; }
 .notas { margin-top: 2px; font-size: 0.875rem; color: var(--suave); }
+/* Uma cor por área, sempre com o nome escrito. Sem vermelho, que na lista quer dizer prazo a terminar. */
+.areas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.areas li { padding: 2px 8px; border-radius: 4px; font-size: 0.8125rem; background: var(--faixa); color: var(--suave); }
+.areas [data-area="Ciências agrárias e veterinárias"] { background: #f3e8dc; color: #5c3812; }
+.areas [data-area="Ciências exatas e naturais"] { background: #e1f0fc; color: #0f4f85; }
+.areas [data-area="Ciências médicas e da saúde"] { background: #def3e6; color: #0b5a30; }
+.areas [data-area="Ciências sociais"] { background: #fce4ef; color: #8f2459; }
+.areas [data-area="Engenharia e tecnologia"] { background: #fdefcc; color: #6b4700; }
+.areas [data-area="Humanidades e artes"] { background: #ece6f8; color: #47298a; }
+.areas + .notas { margin-top: 6px; }
 .vazio { padding-block: 32px; border-top: 2px solid var(--texto); }
 
 .paginacao { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding-top: 16px; border-top: 2px solid var(--texto); }

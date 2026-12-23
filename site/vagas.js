@@ -76,14 +76,22 @@ function desenharVaga(vaga) {
   const local = [vaga.unidade, vaga.instituicao].filter(Boolean).join(", ");
   corpo.append(criar("p", [vaga.categoria, local].filter(Boolean).join(" · "), "local"));
 
-  const notas = [vaga.areas.map((a) => a === "a confirmar" ? "Área a confirmar" : a).join(", ")];
+  const areas = criar("ul", "", "areas");
+  for (const area of vaga.areas) {
+    const etiqueta = criar("li", area === "a confirmar" ? "Área a confirmar" : area);
+    etiqueta.dataset.area = area; // a cor de cada área está no estilo.css
+    areas.append(etiqueta);
+  }
+  corpo.append(areas);
+
+  const notas = [];
   if (vaga.grau === "estudante") notas.push("para estudantes");
   else if (vaga.grau !== "desconhecido") notas.push(`grau mínimo: ${vaga.grau}`);
   if (vaga.abertura > hoje) notas.push(`candidaturas a partir de ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
   if (vaga.calculado) notas.push("prazo calculado por nós, confirme no anúncio");
   if (!vaga.prazo && vaga.abertura) notas.push(`publicada em ${formatarData(vaga.abertura, { day: "numeric", month: "long" })}`);
   if (vaga.referencia) notas.push(`ref. ${vaga.referencia}`);
-  corpo.append(criar("p", notas.join(" · "), "notas"));
+  if (notas.length) corpo.append(criar("p", maiuscula(notas.join(" · ")), "notas"));
 
   item.append(corpo);
   return item;

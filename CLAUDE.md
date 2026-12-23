@@ -79,6 +79,7 @@ O valor pago fica fora da primeira versão.
 - **Corrigir um arquivo bruto:** a coleta passa de novo ao banco os CSV dos últimos 7 dias (`recarregar`, em `coletar.py`). Corrigir o CSV, fazer commit e enviar dentro desse prazo; nunca mexer no `.db` à mão. Coletor alterado no mesmo dia não refaz o CSV desse dia.
 - Se uma fonte que costuma ter vagas devolver zero, avisar em vez de falhar em silêncio.
 - **Áreas:** as 6 grandes áreas da OCDE (FOS). A vaga fica com todas as que aceita, então a soma das áreas passa do total de vagas. O texto original nunca é alterado.
+- **Cores das áreas** (versão escolhida pela Camila, 23/12/2026): etiquetas de fundo claro na lista de vagas, definidas em `site/estilo.css`. O menu "Área" fica sem cor. Não usar vermelho, reservado ao prazo a terminar.
 - **Vagas técnicas e administrativas não entram no observatório** (decisão da Camila, 22/12/2026).
 - **Promoções internas e bolsas que só pagam a propina não entram** (decisão da Camila, 23/12/2026). A regra vale para todas as fontes: `fica_de_fora`, em `limpeza.py`. Só reconhece o que o título diz.
 - **Áreas decididas pela Camila (23/12/2026):** Geografia Física conta como ciências exatas e naturais; no CES e no ICS-ULisboa, a vaga que não diz a área fica em Ciências sociais.
