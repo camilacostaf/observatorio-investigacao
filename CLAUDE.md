@@ -239,4 +239,4 @@ Fontes novas podem ser acrescentadas a qualquer momento.
 
 O projeto aberto Atalaia (https://github.com/Diogo-JSDias/atalaya, licença MIT) faz algo parecido. Pode ser consultado para entender como uma fonte funciona. Se algum código for reaproveitado, manter o aviso da licença e dar crédito no README.
 
-No README, registrar com transparência que o código foi desenvolvido com o Claude Code.
+No README, registrar com transparência que o código foi desenvolvido com o Claude Code. Os commits não levam a assinatura `Co-Authored-By: Claude` (decisão da Camila, 23/12/2026): a frase do README basta. Não reescrever os commits antigos.
